@@ -30,3 +30,13 @@ expo-env.d.ts
 # Xcode personal files
 xcuserdata/
 *.xcresult
+
+# Android builds
+.gradle/
+.kotlin/
+local.properties
+/guides/android/examples/*/build/
+/guides/android/examples/*/app/build/
+.idea/
+*.jks
+*.keystore

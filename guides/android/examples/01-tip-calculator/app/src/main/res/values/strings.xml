@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tip calculator</string>
+    <string name="bill">Bill</string>
+    <string name="bill_error">Enter an amount such as 850 or %1$s.</string>
+    <string name="tip">Tip</string>
+    <string name="percent">%1$d%%</string>
+    <string name="total">Total</string>
+    <string name="enter_bill">Enter a bill</string>
+</resources>
