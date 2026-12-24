@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="android:Theme.DeviceDefault.DayNight">
-        <item name="android:windowActionBar">false</item>
-        <item name="android:windowNoTitle">true</item>
-    </style>
+    <!-- Only for the moment before the first screen. Colors in the app come from AppTheme in Kotlin. -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>

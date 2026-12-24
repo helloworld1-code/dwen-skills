@@ -22,9 +22,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            // Removes unused code, so the app that people download is smaller and faster.
+            optimization {
+                enable = true
+            }
         }
     }
 
@@ -32,14 +33,14 @@ android {
         compose = true
     }
 
-    // Lets tests on the computer create Android classes, such as SQLiteException.
+    // Lets tests on the computer create Android classes, such as SQLException.
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
 }
 
 // Room writes the shape of the database here. Keep these files in Git, so you can plan changes later.
-room {
+room3 {
     schemaDirectory("$projectDir/schemas")
 }
 
@@ -50,7 +51,7 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
+    implementation(libs.sqlite.framework)
     ksp(libs.room.compiler)
 
     testImplementation(libs.junit)

@@ -51,9 +51,11 @@ jobs:
       fail-fast: false
       matrix:
         app: [01-tip-calculator, 02-task-list]
-        android: [16]
+        android: [8, 16, 17]
         include:
+          - { android: 8, image: "system-images;android-26;google_apis;x86_64" }
           - { android: 16, image: "system-images;android-36;google_apis;x86_64" }
+          - { android: 17, image: "system-images;android-37.0;google_apis;x86_64" }
     defaults:
       run:
         working-directory: guides/android/examples/${{ matrix.app }}
@@ -63,12 +65,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Show versions
+        run: ./gradlew --version && ./gradlew buildEnvironment --console=plain | grep -E 'kotlin-gradle-plugin:|tools.build:gradle:' | sort -u
       - name: Build, test without a phone, and look for common mistakes
         run: ./gradlew assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --console=plain
       - name: Build the bundle for Google Play, unsigned
         run: ./gradlew bundleRelease --console=plain
-      - name: List the newest phone images
-        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -E 'system-images;android-3[67].*x86_64' | cut -d'|' -f1 | sort -u
       - name: Start the phone emulator
         run: $GITHUB_WORKSPACE/.github/android-checks/start-emulator.sh "${{ matrix.image }}"
       - name: Use the app in the emulator

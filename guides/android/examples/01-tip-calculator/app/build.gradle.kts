@@ -20,9 +20,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            // Removes unused code, so the app that people download is smaller and faster.
+            optimization {
+                enable = true
+            }
         }
     }
 

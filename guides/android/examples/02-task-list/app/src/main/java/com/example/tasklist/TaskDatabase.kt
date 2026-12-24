@@ -1,14 +1,15 @@
 package com.example.tasklist
 
 import android.content.Context
-import androidx.room.Dao
-import androidx.room.Database
-import androidx.room.Entity
-import androidx.room.Insert
-import androidx.room.PrimaryKey
-import androidx.room.Query
-import androidx.room.Room
-import androidx.room.RoomDatabase
+import androidx.room3.Dao
+import androidx.room3.Database
+import androidx.room3.Entity
+import androidx.room3.Insert
+import androidx.room3.PrimaryKey
+import androidx.room3.Query
+import androidx.room3.Room
+import androidx.room3.RoomDatabase
+import androidx.sqlite.driver.AndroidSQLiteDriver
 import kotlinx.coroutines.flow.Flow
 
 /** One row in the `tasks` table. */
@@ -46,9 +47,12 @@ abstract class TaskDatabase : RoomDatabase() {
 
         /** Opens the database once, and gives everyone the same one. */
         fun get(context: Context): TaskDatabase = shared ?: synchronized(this) {
-            shared ?: Room.databaseBuilder(context.applicationContext, TaskDatabase::class.java, "tasks.db")
-                .build()
-                .also { shared = it }
+            shared ?: open(context.applicationContext, "tasks.db").also { shared = it }
         }
+
+        fun open(context: Context, fileName: String): TaskDatabase =
+            Room.databaseBuilder<TaskDatabase>(context, fileName)
+                .setDriver(AndroidSQLiteDriver())
+                .build()
     }
 }

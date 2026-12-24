@@ -1,6 +1,6 @@
 package com.example.tasklist
 
-import android.database.sqlite.SQLiteException
+import android.database.SQLException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -23,7 +23,7 @@ private class FakeTaskDao(var broken: Boolean = false) : TaskDao {
     private val rows = MutableStateFlow(emptyList<Task>())
     override fun watchAll(): Flow<List<Task>> = rows
     override suspend fun add(task: Task) {
-        if (broken) throw SQLiteException()
+        if (broken) throw SQLException()
         rows.value += task.copy(id = rows.value.size + 1L)
     }
     override suspend fun setDone(id: Long, done: Boolean) {

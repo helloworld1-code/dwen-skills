@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -19,7 +21,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -39,10 +40,11 @@ private val percents = listOf(0, 5, 10, 15, 20)
 
 @Composable
 fun TipScreen() {
-    var billText by rememberSaveable { mutableStateOf("") }
+    val billField = rememberTextFieldState()
     var percent by rememberSaveable { mutableIntStateOf(10) }
 
     val locale = LocalConfiguration.current.locales[0]
+    val billText = billField.text.toString()
     val bill = parseBill(billText, locale)
     val tip = bill?.let { Tip(it, percent) }
     val showError = billText.isNotBlank() && bill == null
@@ -63,8 +65,7 @@ fun TipScreen() {
             )
 
             OutlinedTextField(
-                value = billText,
-                onValueChange = { billText = it },
+                state = billField,
                 label = { Text(stringResource(R.string.bill)) },
                 isError = showError,
                 supportingText = if (showError) {
@@ -73,7 +74,7 @@ fun TipScreen() {
                     null
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 modifier = Modifier.fillMaxWidth(),
             )
 

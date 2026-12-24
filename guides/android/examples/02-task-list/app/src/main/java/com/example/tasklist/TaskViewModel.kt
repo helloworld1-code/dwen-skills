@@ -1,6 +1,6 @@
 package com.example.tasklist
 
-import android.database.sqlite.SQLiteException
+import android.database.SQLException
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
@@ -46,7 +46,7 @@ class TaskViewModel(private val dao: TaskDao) : ViewModel() {
             _message.value = try {
                 change()
                 null
-            } catch (_: SQLiteException) {
+            } catch (_: SQLException) {
                 R.string.error_save
             }
         }

@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
@@ -23,9 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -47,8 +46,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 fun TaskScreen(viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory)) {
     val tasks by viewModel.tasks.collectAsStateWithLifecycle()
     val message by viewModel.message.collectAsStateWithLifecycle()
-    var text by rememberSaveable { mutableStateOf("") }
-    val add = { viewModel.add(text, onSaved = { text = "" }) }
+    val field = rememberTextFieldState()
+    val add = { viewModel.add(field.text.toString(), onSaved = { field.clearText() }) }
 
     Scaffold { innerPadding ->
         Column(
@@ -62,15 +61,14 @@ fun TaskScreen(viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Fact
             )
 
             OutlinedTextField(
-                value = text,
-                onValueChange = { text = it },
+                state = field,
                 label = { Text(stringResource(R.string.new_task)) },
-                singleLine = true,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.Sentences,
                     imeAction = ImeAction.Done,
                 ),
-                keyboardActions = KeyboardActions(onDone = { add() }),
+                onKeyboardAction = { add() },
                 modifier = Modifier.fillMaxWidth(),
             )
             Button(onClick = add, modifier = Modifier.fillMaxWidth()) {

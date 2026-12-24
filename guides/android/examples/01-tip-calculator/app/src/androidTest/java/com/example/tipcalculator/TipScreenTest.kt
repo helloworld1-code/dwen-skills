@@ -1,6 +1,7 @@
 package com.example.tipcalculator
 
 import android.graphics.Bitmap
+import android.os.Build
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -23,7 +24,8 @@ class TipScreenTest {
 
     @Before
     fun checkAccessibilityToo() {
-        screen.enableAccessibilityChecks()
+        // These checks need Android 14 or newer.
+        if (Build.VERSION.SDK_INT >= 34) screen.enableAccessibilityChecks()
     }
 
     private fun see(text: String) =
@@ -45,7 +47,7 @@ class TipScreenTest {
     fun explainsBadInput() {
         screen.onNodeWithText("Bill").performTextInput("1.2.3")
         see("Enter an amount such as 850 or 99.50.")
-        screen.onRoot().tryPerformAccessibilityChecks()
+        if (Build.VERSION.SDK_INT >= 34) screen.onRoot().tryPerformAccessibilityChecks()
         keepPicture("tip-calculator-error")
     }
 

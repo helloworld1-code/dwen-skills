@@ -1,6 +1,7 @@
 package com.example.tasklist
 
 import android.graphics.Bitmap
+import android.os.Build
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -26,7 +27,8 @@ class TaskScreenTest {
 
     @Before
     fun checkAccessibilityToo() {
-        screen.enableAccessibilityChecks()
+        // These checks need Android 14 or newer.
+        if (Build.VERSION.SDK_INT >= 34) screen.enableAccessibilityChecks()
     }
 
     private fun waitFor(text: String) = screen.waitUntilAtLeastOneExists(hasText(text), 10_000)

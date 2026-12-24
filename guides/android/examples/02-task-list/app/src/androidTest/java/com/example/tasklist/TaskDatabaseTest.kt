@@ -1,7 +1,6 @@
 package com.example.tasklist
 
 import android.content.Context
-import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -13,7 +12,7 @@ import org.junit.Test
 class TaskDatabaseTest {
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
 
-    private fun open() = Room.databaseBuilder(context, TaskDatabase::class.java, "test.db").build()
+    private fun open() = TaskDatabase.open(context, "test.db")
 
     @After
     fun cleanUp() {
