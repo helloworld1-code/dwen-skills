@@ -27,7 +27,7 @@ The finished code is in [`examples/01-tip-calculator`](examples/01-tip-calculato
 
 The app was built and used in the emulator with commands ![](../assets/icons/circle-check.svg). The Android Studio steps below come from its documentation ![](../assets/icons/book-open.svg).
 
-1. Download this repository, if you have not already. You need [Git](../web/01-setup.md#install-the-tools), or use the green **Code** button on GitHub and choose **Download ZIP**:
+1. Download this repository, if you have not already. Without Git, use the green **Code** button on GitHub, choose **Download ZIP** and unpack it. That folder is named `dwen-skills-main`, so use that name in the paths below. On a Mac, move it out of Downloads, for example into your home folder, because macOS protects Documents, Desktop and Downloads. With [Git](../web/01-setup.md#install-the-tools), run this in your home folder:
 
 ```bash
 git clone https://github.com/helloworld1-code/dwen-skills.git
@@ -53,7 +53,7 @@ git clone https://github.com/helloworld1-code/dwen-skills.git
 3. Press **Finish**, wait for the sync, and run the empty app once. If this works, your setup is fine.
 4. Create `Tip.kt` next to `MainActivity.kt`: right-click the package, then **New**, **Kotlin Class/File**. Copy the example's code into it.
 5. Do the same with `TipScreen.kt`.
-6. Copy the words from the example's `strings.xml` into yours.
+6. Open `res/values/strings.xml` in your project and replace everything in it with the example's `strings.xml`. Do not keep both, because a name such as `app_name` may only appear once.
 7. In `MainActivity.kt`, replace what is inside the theme with `TipScreen()`. Android Studio gave your theme its own name, so keep that one.
 8. Run it.
 
@@ -124,7 +124,7 @@ var percent by rememberSaveable { mutableIntStateOf(10) }
 
 1. Add a 25% choice.
 2. Split the total between people. Before you change the screen, write a test for it, including a total that does not divide evenly.
-3. Add a second language: right-click `res`, then **New**, **Android Resource Directory**, and choose **Locale**.
+3. Add a second language: right-click `res`, then **New**, **Android Resource Directory**, and choose **Locale** and a language. Copy `strings.xml` into the new folder and translate the words in it. Then change the phone's language and look.
 4. Remember the last tip after the app closes. See [Settings](06-data.md#settings).
 
 ---

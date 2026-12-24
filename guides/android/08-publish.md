@@ -52,7 +52,7 @@ You do not need to pay to learn. Join when your app is ready for other people.
 
 ## Before you upload
 
-- [ ] An **application ID** you will keep, such as `com.yourname.tips`. It cannot change after the first upload, and `com.example` is not allowed on Google Play
+- [ ] An **application ID** you will keep, such as `com.yourname.tips`. Change `applicationId` in `app/build.gradle.kts`, because the projects here use `com.example`, which Google Play does not allow. It cannot change after the first upload
 - [ ] A higher `versionCode` for each upload
 - [ ] An **icon**, screenshots, and a short and a long description
 - [ ] A **privacy policy** on a public web page, and a link to it inside the app. You need one even if you collect nothing ([Google](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en))
@@ -94,7 +94,7 @@ Internal testing does **not** count for the 12-tester rule. Source: [Set up test
 1. In [Play Console](https://play.google.com/console), choose **Create app**.
 2. Finish every task on the **Dashboard**.
 3. Upload the bundle to **Internal testing** and install it from Google Play. This is the first time you see exactly what other people will get.
-4. Start the **closed test** and invite your testers.
+4. Start the **closed test** and invite your testers. Anyone who joined the internal test must leave it first, or they cannot join this one.
 5. After 14 days, choose **Apply for production** on the Dashboard.
 6. Create the production release and send it for review.
 

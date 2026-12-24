@@ -74,10 +74,10 @@ Open yours:
 
 This part comes from official pages and was not run.
 
-- **Chromebook:** Google has an Android Studio download for ChromeOS, and recommends 8 GB of memory and an Intel i5 or better. The install page says that you can only run your app on a connected phone, not in the emulator ([Google](https://developer.android.com/studio/install)).
+- **Chromebook:** Google has an Android Studio download for ChromeOS, and [recommends](https://chromeos.dev/en/android-environment) 8 GB of memory and an Intel i5 or better. The [install page](https://developer.android.com/studio/install) says that you can only run your app on a connected phone, not in the emulator.
 - **Learn Kotlin in a browser.** [Kotlin Playground](https://play.kotlinlang.org/) needs no install, so you can do [Kotlin basics](02-kotlin.md) on any device.
 - **Borrow a real phone from Google.** Device Streaming runs your app on phones in Google's labs, with 30 free minutes a month ([prices](https://firebase.google.com/docs/test-lab/usage-quotas-pricing)). You still need Android Studio on a computer.
-- **Do not start with Firebase Studio or Android Studio Cloud.** Both close on March 22, 2027, and new sign-ups are already off ([Google](https://firebase.google.com/docs/studio)). Some older guides still suggest them.
+- **Do not start with Firebase Studio or Android Studio Cloud.** Both close on March 22, 2027, and new sign-ups are already off ([Firebase Studio](https://firebase.google.com/docs/studio), [Android Studio Cloud](https://developer.android.com/studio/preview/android-studio-cloud)). Some older guides still suggest them.
 
 </details>
 
@@ -112,7 +112,7 @@ You do not install Kotlin, Gradle or Java yourself. That is the most common begi
    - **Linux:** unpack the `.tar.gz` file, for example in `/opt/`, and run `studio` in `android-studio/bin/`.
 3. Open it and follow the **Setup Wizard**. Read and accept the licences. It then downloads the Android SDK, so use a good connection.
 
-**Add the exact SDK for this guide.** The examples are built with Android **37.1**. Android Studio may offer to install it when you open a project. If not, open **Tools**, **SDK Manager**, **SDK Platforms**, tick **Show Package Details**, choose Android 37.1, and press **Apply**.
+**Add the exact SDK for this guide.** The examples are built with Android **37.1**. Android Studio may offer to install it when you open a project. If not, open **SDK Manager**. From the welcome screen, it is under **More Actions**. With a project open, it is under **Tools**. Then open **SDK Platforms**, tick **Show Package Details**, choose Android 37.1, and press **Apply**.
 
 ## Use a real phone
 
@@ -123,7 +123,7 @@ You do not install Kotlin, Gradle or Java yourself. That is the most common begi
 3. Turn on **USB debugging**.
 4. Connect the phone with a cable that carries data. Some cables only charge.
 5. Unlock the phone and allow this computer when it asks.
-6. In Android Studio, choose your phone in the list next to the **Run** button.
+6. Later, when you have a project open in Android Studio, choose your phone in the list next to the **Run** button. [Project 1](03-first-app.md#run-the-finished-app) shows when.
 
 **On Windows**, the phone may also need a driver from its maker. For a Google Pixel, get **Google USB Driver** in **SDK Manager**, **SDK Tools**. Google [lists the others](https://developer.android.com/studio/run/oem-usb).
 
@@ -154,9 +154,9 @@ Source: [Run apps on a hardware device](https://developer.android.com/studio/run
 
 | System | What it uses | How to turn it on |
 |---|---|---|
-| Windows | WHPX | Turn on virtualization (Intel VT-x or AMD SVM) in the BIOS. Then open **Turn Windows features on or off**, tick **Windows Hypervisor Platform**, and restart |
+| Windows | WHPX | Turn on virtualization (Intel VT-x or AMD SVM) in the BIOS, the settings screen that you open with a key while the computer starts. The help page of your computer's maker names the key. Then open **Turn Windows features on or off**, tick **Windows Hypervisor Platform**, and restart |
 | Mac | Hypervisor.Framework | Nothing to do |
-| Linux | KVM | Turn on virtualization in the BIOS and [install KVM](https://help.ubuntu.com/community/KVM/Installation) |
+| Linux | KVM | Turn on virtualization in the BIOS and [install KVM](https://developer.android.com/studio/run/emulator-acceleration#vm-linux) |
 
 **On Windows, older guides mention HAXM or AEHD.** HAXM is no longer used, and support for AEHD ends on December 31, 2026. Use WHPX ([Google](https://developer.android.com/studio/releases/emulator)).
 
@@ -166,20 +166,25 @@ Source: [Run apps on a hardware device](https://developer.android.com/studio/run
 
 You can skip this. Android Studio does all of it with buttons.
 
-Each project brings its own Gradle, so nothing else is installed. ![](../assets/icons/circle-check.svg) Run this in a project folder:
+First open the project in Android Studio, then **View**, **Tool Windows**, **Terminal**. It starts in the project folder.
+
+The terminal must know two things that Android Studio already knows:
+
+- **Where Java is.** In Android Studio, open **Settings**, **Build, Execution, Deployment**, **Build Tools**, **Gradle**, and copy the folder shown for **Gradle JDK**. Then type one of these, with your folder between the quotes. It lasts until you close that terminal:
+  - Mac or Linux: `export JAVA_HOME="your folder"`
+  - Windows PowerShell: `$env:JAVA_HOME = "your folder"`
+  - Windows Command Prompt: `set "JAVA_HOME=your folder"`
+- **Where the Android SDK is.** Opening the project once in Android Studio writes this into a file named `local.properties`. Do not share that file. It only fits your computer.
+
+The usual SDK folders are `%LocalAppData%\Android\Sdk` on Windows, `~/Library/Android/sdk` on a Mac, and `~/Android/Sdk` on Linux.
+
+Then build. Each project brings its own Gradle, so nothing else is installed. ![](../assets/icons/circle-check.svg)
 
 ```bash
 ./gradlew assembleDebug
 ```
 
-In Command Prompt on Windows, type `gradlew.bat` in place of `./gradlew`.
-
-The terminal must know two things that Android Studio already knows:
-
-- **Where Java is.** Set `JAVA_HOME` to the folder shown in Android Studio under **Settings**, **Build, Execution, Deployment**, **Build Tools**, **Gradle**.
-- **Where the Android SDK is.** Opening the project once in Android Studio writes this into a file named `local.properties`. Do not share that file. It only fits your computer.
-
-The usual SDK folders are `%LocalAppData%\Android\Sdk` on Windows, `~/Library/Android/sdk` on a Mac, and `~/Android/Sdk` on Linux.
+On Windows, type `.\gradlew.bat` in place of `./gradlew`.
 
 ---
 

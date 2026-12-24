@@ -74,9 +74,15 @@ Give each value one owner. Pass the value **down**, and pass what happened **up*
 ```kotlin
 @Composable
 fun AlertSwitch(isOn: Boolean, onChange: (Boolean) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        // The whole row is the switch, so a screen reader says "Alerts" with it.
+        modifier = Modifier
+            .toggleable(value = isOn, role = Role.Switch, onValueChange = onChange)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text("Alerts", Modifier.weight(1f))
-        Switch(checked = isOn, onCheckedChange = onChange)
+        Switch(checked = isOn, onCheckedChange = null)
     }
 }
 

@@ -17,10 +17,10 @@ You can make Android apps on Windows, Mac or Linux. The **emulator**, a pretend 
 
 | Your computer | Write and build apps | Use the emulator |
 |---|---|---|
-| ![](../assets/icons/logos/windows.svg) Windows PC, Intel or AMD | Yes, with 8 GB of memory | With 16 GB of memory |
+| ![](../assets/icons/logos/windows.svg) Windows PC, Intel or AMD | Yes, with 8 GB of memory | With 16 GB of memory and a graphics card with 4 GB of its own |
 | ![](../assets/icons/logos/apple.svg) Mac with Apple silicon | Yes, with 8 GB | With 16 GB |
 | ![](../assets/icons/logos/apple.svg) Mac with Intel | Yes for now. Google is ending support, with no date given | With 16 GB |
-| ![](../assets/icons/logos/linux.svg) Linux PC, Intel or AMD | Yes, with 8 GB | With 16 GB |
+| ![](../assets/icons/logos/linux.svg) Linux PC, Intel or AMD | Yes, with 8 GB | With 16 GB and a graphics card with 4 GB of its own |
 | Chromebook | On some models | Use a real phone |
 | Windows or Linux on ARM | Not supported | Not supported |
 

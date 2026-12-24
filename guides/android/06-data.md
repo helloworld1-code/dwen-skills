@@ -20,7 +20,11 @@ Other apps cannot read your app's own folder. Everything in it is deleted when s
 
 ## Settings
 
-![](../assets/icons/circle-check.svg) The compiler accepted this example. It needs `androidx.datastore:datastore-preferences`, version 1.3.0 on the day this was checked.
+![](../assets/icons/circle-check.svg) The compiler accepted this example. It needs one library. Add this line inside `dependencies { }` in `app/build.gradle.kts`, then press **Sync Now**. You add other libraries the same way:
+
+```text
+implementation("androidx.datastore:datastore-preferences:1.3.0")
+```
 
 ```kotlin
 // Once in the whole app, outside any class.
@@ -36,7 +40,7 @@ suspend fun saveDefaultTip(context: Context, percent: Int) {
 }
 ```
 
-Reading gives a `Flow`, so the screen updates when the setting changes. Call `saveDefaultTip` from a coroutine, such as `viewModelScope.launch { }`.
+Reading gives a `Flow`, so the screen updates when the setting changes. Call `saveDefaultTip` from a coroutine: `viewModelScope.launch { }` in a ViewModel. In a screen without one, such as Project 1, put `val scope = rememberCoroutineScope()` in the composable and use `scope.launch { }` when someone taps.
 
 **Do not store passwords or tokens this way.** It is not encrypted by itself.
 
@@ -84,6 +88,8 @@ suspend fun describeKotlin(): String = try {
     "No connection. Try again."
 } catch (error: HttpException) {
     "The server answered ${error.code()}."
+} catch (_: SerializationException) {
+    "The answer was not what the app expected."
 }
 ```
 
@@ -97,7 +103,7 @@ You must also ask for the internet in `AndroidManifest.xml`, above `<application
 
 What to copy from it:
 
-- **Handle both kinds of failure.** `IOException` means that nothing came back. `HttpException` means that the server said no, such as `404`.
+- **Handle all three kinds of failure.** `IOException` means that the connection failed. `HttpException` means that the server said no, such as `404`. `SerializationException` means that the answer did not have the shape you expected.
 - **`ignoreUnknownKeys`** keeps the app working when the server adds a new field.
 - **`suspend` keeps the screen moving.** Android stops an app that uses the network on the main thread with `NetworkOnMainThreadException`.
 

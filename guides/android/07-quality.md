@@ -19,7 +19,7 @@ A test runs a piece of your code and checks the answer. Android has two kinds:
 
 Write mostly local tests. Add a few device tests for the paths that matter most.
 
-![](../assets/icons/circle-check.svg) This device test is from Project 1. It finds things by the words on the screen, the way a person does:
+![](../assets/icons/circle-check.svg) This is the start of a device test from [Project 1](examples/01-tip-calculator/app/src/androidTest/java/com/example/tipcalculator/TipScreenTest.kt). It finds things by the words on the screen, the way a person does. `see` is a small function in the same file that scrolls to a text and checks that it is visible:
 
 ```kotlin
 @Test
@@ -27,6 +27,7 @@ fun showsTipAndTotal() {
     screen.onNodeWithText("Bill").performTextInput("850")
     see("85.00")
     see("935.00")
+}
 ```
 
 **Copying an older test?** Import the rule from `androidx.compose.ui.test.junit4.v2`. The one without `v2` is retired ([Google](https://developer.android.com/develop/ui/compose/testing/migrate-v2)).
@@ -37,7 +38,7 @@ fun showsTipAndTotal() {
 
 ![](../assets/icons/circle-check.svg) GitHub can build your app and use it in an emulator each time you push. Linux machines are free for public repositories. That is how this guide's examples were tested, without Android Studio.
 
-Copy these two files as a start:
+Copy these two files as a start, and keep them in the same folders. In the first one, delete the job named `pages`, which only checks this guide, and change every `guides/android/...` path and app name to your own:
 
 - [`android-check.yml`](../../.github/workflows/android-check.yml), the list of steps
 - [`start-emulator.sh`](../../.github/android-checks/start-emulator.sh), which starts a pretend phone
@@ -55,7 +56,7 @@ The emulator is quick, but it uses your computer's power and connection. Before 
 - [ ] Use the oldest Android you support. The emulator is fine for this
 - [ ] Try a phone from another brand. Samsung and Xiaomi change parts of Android
 - [ ] Update from the old version with data already saved
-- [ ] Test the **release** build, not only the debug one. They are built differently
+- [ ] Test the **release** build, not only the debug one. They are built differently. A phone only accepts it once it is signed, so do this after [Make the upload file](08-publish.md#make-the-upload-file). The easiest way is the **Internal testing** track
 
 ## Find a bug
 

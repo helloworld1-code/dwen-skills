@@ -14,12 +14,14 @@ androidx.compose.foundation.isSystemInDarkTheme
 androidx.compose.foundation.layout.*
 androidx.compose.foundation.lazy.LazyColumn
 androidx.compose.foundation.lazy.items
+androidx.compose.foundation.selection.toggleable
 androidx.compose.material3.*
 androidx.compose.runtime.*
 androidx.compose.runtime.saveable.rememberSaveable
 androidx.compose.ui.Alignment
 androidx.compose.ui.Modifier
 androidx.compose.ui.platform.LocalContext
+androidx.compose.ui.semantics.Role
 androidx.compose.ui.tooling.preview.Preview
 androidx.compose.ui.unit.dp
 androidx.navigation3.runtime.NavKey
@@ -37,6 +39,7 @@ java.io.IOException
 kotlinx.coroutines.flow.Flow
 kotlinx.coroutines.flow.map
 kotlinx.serialization.Serializable
+kotlinx.serialization.SerializationException
 kotlinx.serialization.json.Json
 okhttp3.MediaType.Companion.toMediaType
 retrofit2.HttpException

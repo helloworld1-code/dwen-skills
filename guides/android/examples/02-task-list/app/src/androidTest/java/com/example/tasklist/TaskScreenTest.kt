@@ -6,6 +6,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -33,6 +34,12 @@ class TaskScreenTest {
 
     private fun waitFor(text: String) = screen.waitUntilAtLeastOneExists(hasText(text), 10_000)
 
+    /** The text stays in the box until the task is saved. So wait until only the list shows it. */
+    private fun waitUntilSaved(title: String) {
+        screen.waitUntilExactlyOneExists(hasText(title) and isToggleable(), 10_000)
+        screen.waitUntilExactlyOneExists(hasText(title), 10_000)
+    }
+
     @Test
     fun addsTicksKeepsAndDeletes() {
         waitFor("No tasks yet.")
@@ -41,9 +48,10 @@ class TaskScreenTest {
 
         screen.onNodeWithText("New task").performTextInput("Buy rice")
         screen.onNodeWithText("Add task").performClick()
-        waitFor("Buy rice")
+        waitUntilSaved("Buy rice")
         screen.onNodeWithText("New task").performTextInput("Call home")
         screen.onNodeWithText("Call home").performImeAction()
+        waitUntilSaved("Call home")
         waitFor("2 left to do")
 
         screen.onNodeWithText("Buy rice").performClick()

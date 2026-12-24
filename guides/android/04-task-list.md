@@ -78,7 +78,7 @@ data class Task(
 ```
 
 1. An **entity** is one row in a table.
-2. A **DAO** holds the questions you ask the table. Room checks the SQL when you build, so a spelling mistake in a column name stops the build and not the app.
+2. A **DAO** holds the questions you ask the table. They are written in **SQL**, the language of databases. Room checks the SQL when you build, so a spelling mistake in a column name stops the build and not the app.
 3. The **database** class joins them.
 
 **Typed text never becomes part of the SQL.** The name after the colon is a safe slot for the value:
