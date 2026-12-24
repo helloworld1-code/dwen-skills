@@ -7,7 +7,9 @@ plugins {
 
 android {
     namespace = "com.example.tasklist"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.example.tasklist"
