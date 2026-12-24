@@ -10,10 +10,14 @@ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sud
 sudo udevadm control --reload-rules
 sudo udevadm trigger --name-match=kvm
 
+# The emulator needs this sound library, even without sound.
+sudo apt-get update -qq
+sudo apt-get install -y -qq libpulse0 > /dev/null
+
 "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null
 "$tools/avdmanager" create avd --force --name phone --package "$image" --device pixel_6
 "$ANDROID_HOME/emulator/emulator" -accel-check
-"$ANDROID_HOME/emulator/emulator" -version | head -1
+"$ANDROID_HOME/emulator/emulator" -version | sed -n 1p
 
 nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
 

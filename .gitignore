@@ -40,3 +40,7 @@ local.properties
 .idea/
 *.jks
 *.keystore
+
+# Copied out of the pages by collect.py
+.github/android-checks/page-code/src/main/java/
+.github/android-checks/page-code/src/test/resources/
