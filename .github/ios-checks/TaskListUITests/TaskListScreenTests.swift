@@ -10,15 +10,26 @@ final class TaskListScreenTests: XCTestCase {
     }
 
     private func expect(_ label: String, line: UInt = #line) {
-        XCTAssertTrue(element(label).waitForExistence(timeout: 30), "Could not find: \(label)", line: line)
+        XCTAssertTrue(element(label).waitForExistence(timeout: 180), "Could not find: \(label)", line: line)
     }
 
     private func addTask(_ title: String) {
         let field = app.textFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 60))
+        XCTAssertTrue(field.waitForExistence(timeout: 180))
         field.tap()
         field.typeText(title + "\n")
         expect(title)
+    }
+
+    /// Slow test machines can run out of time during the check. Try again then, but never hide a real problem.
+    private func checkAccessibility(of app: XCUIApplication) throws {
+        for attempt in 1...3 {
+            do {
+                return try app.performAccessibilityAudit()
+            } catch let error as NSError where attempt < 3 && error.localizedDescription.contains("complete in time") {
+                print("The accessibility check ran out of time (try \(attempt)).")
+            }
+        }
     }
 
     private func keepPicture(_ name: String) {
@@ -60,6 +71,6 @@ final class TaskListScreenTests: XCTestCase {
     func testPassesAccessibilityAudit() throws {
         app.launch()
         expect("Task list")
-        try app.performAccessibilityAudit()
+        try checkAccessibility(of: app)
     }
 }

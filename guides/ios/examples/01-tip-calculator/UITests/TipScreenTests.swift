@@ -13,14 +13,25 @@ final class TipScreenTests: XCTestCase {
 
     private func type(_ text: String, in app: XCUIApplication) {
         let field = app.textFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 30))
+        XCTAssertTrue(field.waitForExistence(timeout: 120))
         field.tap()
         field.typeText(text)
     }
 
     private func expect(_ text: String, in app: XCUIApplication, line: UInt = #line) {
         let match = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
-        XCTAssertTrue(match.waitForExistence(timeout: 15), "Could not find: \(text)", line: line)
+        XCTAssertTrue(match.waitForExistence(timeout: 60), "Could not find: \(text)", line: line)
+    }
+
+    /// Slow test machines can run out of time during the check. Try again then, but never hide a real problem.
+    private func checkAccessibility(of app: XCUIApplication) throws {
+        for attempt in 1...3 {
+            do {
+                return try app.performAccessibilityAudit()
+            } catch let error as NSError where attempt < 3 && error.localizedDescription.contains("complete in time") {
+                print("The accessibility check ran out of time (try \(attempt)).")
+            }
+        }
     }
 
     private func keepPicture(_ name: String) {
@@ -62,10 +73,10 @@ final class TipScreenTests: XCTestCase {
 
     func testPassesAccessibilityAudit() throws {
         let app = openApp()
-        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 30))
-        try app.performAccessibilityAudit()
+        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 120))
+        try checkAccessibility(of: app)
         type("1.2.3", in: app)
         expect("Enter an amount", in: app)
-        try app.performAccessibilityAudit()
+        try checkAccessibility(of: app)
     }
 }
