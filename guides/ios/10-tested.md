@@ -42,7 +42,7 @@ Opened on December 24, 2026.
 - **Devices:** [Macs for macOS 15](https://support.apple.com/en-us/120282), [Macs for macOS 26](https://support.apple.com/en-us/122867), [macOS 27](https://www.apple.com/os/macos/), [iPhones for iOS 27](https://www.apple.com/os/ios/)
 - **Design:** [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 - **Publishing:** [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), [Submitting](https://developer.apple.com/app-store/submitting/), [App Store Connect help](https://developer.apple.com/help/app-store-connect/), [Expo Build](https://docs.expo.dev/build/setup/)
-- **Logos and icons:** technology logos from [Devicon](https://devicon.dev/) ([MIT](../assets/icons/LICENSE-devicon.txt)) and [Simple Icons](https://simpleicons.org/) (CC0). Status icons, and the icons in the banners of pages 6, 7, 9 and 10, from [Lucide](https://lucide.dev/) ([ISC](../assets/icons/LICENSE-lucide.txt)). Sizes and some colours were changed. Logos are trademarks of their owners and are used only to name each technology. The titles use the [Fraunces](https://fonts.google.com/specimen/Fraunces) typeface (SIL Open Font License).
+- **Logos and icons:** technology logos from [Devicon](https://devicon.dev/) ([MIT](../assets/icons/LICENSE-devicon.txt)) and [Simple Icons](https://simpleicons.org/) (CC0). Status icons, and the icons in the banners of pages 6, 7, 9 and 10, from [Lucide](https://lucide.dev/) ([ISC](../assets/icons/LICENSE-lucide.txt)). Sizes and some colours were changed. Logos are trademarks of their owners and are used only to name each technology. The titles use the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License).
 
 ---
 
