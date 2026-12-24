@@ -1,6 +1,6 @@
 Previous: [Project 2: a full web app](04-task-app.md) · [All pages](README.md) · Next: [The server and the database](06-server.md)
 
-# ![](../assets/icons/logos/react.svg) React ideas you need
+# ![React ideas you need](../assets/banners/05-react.svg)
 
 These ideas are explained with the code of the task app from [Project 2](04-task-app.md). Open that folder and read along. You do not need to type anything. The row is in `src/TaskItem.tsx`, the main screen is in `src/App.tsx`, and the code that talks to the server is in `src/api.ts`.
 

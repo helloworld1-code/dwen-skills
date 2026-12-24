@@ -1,6 +1,6 @@
 Previous: [Test, fix and protect your app](07-quality.md) · [All pages](README.md) · Next: [Errors and next steps](09-help.md)
 
-# Put it online
+# ![Put it online](../assets/banners/08-publish.svg)
 
 ## ![](../assets/icons/logos/github.svg) First, save it to GitHub
 

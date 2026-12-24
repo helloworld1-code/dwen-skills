@@ -1,6 +1,6 @@
 Previous: [React ideas you need](05-react.md) · [All pages](README.md) · Next: [Test, fix and protect your app](07-quality.md)
 
-# ![](../assets/icons/logos/nodejs.svg) ![](../assets/icons/logos/express.svg) ![](../assets/icons/logos/sqlite.svg) The server and the database
+# ![The server and the database](../assets/banners/06-server.svg)
 
 This page explains the `server/` folder of the task app from [Project 2](04-task-app.md). Open that folder and read along. You do not need to type anything.
 

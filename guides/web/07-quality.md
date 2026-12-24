@@ -1,6 +1,6 @@
 Previous: [The server and the database](06-server.md) · [All pages](README.md) · Next: [Put it online](08-publish.md)
 
-# Test, fix and protect your app
+# ![Test, fix and protect your app](../assets/banners/07-quality.svg)
 
 Tests, finding bugs, accessibility, speed and security.
 

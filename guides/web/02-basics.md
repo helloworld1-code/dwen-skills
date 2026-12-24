@@ -1,6 +1,6 @@
 Previous: [Set up your computer](01-setup.md) · [All pages](README.md) · Next: [Project 1: your first page](03-first-page.md)
 
-# Web basics
+# ![Web basics](../assets/banners/02-basics.svg)
 
 The languages to learn, and how a page, a server and a database work together.
 
