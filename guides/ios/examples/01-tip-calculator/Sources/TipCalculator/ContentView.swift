@@ -13,27 +13,36 @@ struct ContentView: View {
 
     var body: some View {
         Form {
-            Section("Bill") {
+            Section {
                 billField
                 if tip == nil && !billText.isEmpty {
-                    Text("Enter an amount such as 850 or \(example).")
-                        .foregroundStyle(.red)
+                    Label {
+                        Text("Enter an amount such as 850 or \(example).")
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red)
+                    }
                 }
+            } header: {
+                heading("Bill")
             }
 
-            Section("Tip") {
+            Section {
                 Picker("Tip percent", selection: $percent) {
                     ForEach(choices, id: \.self) { choice in
                         Text("\(choice)%").tag(choice)
                     }
                 }
                 .pickerStyle(.segmented)
+            } header: {
+                heading("Tip")
             }
 
-            Section("Result") {
+            Section {
                 row("Tip", tip?.amount)
                 row("Total", tip?.total)
                     .fontWeight(.bold)
+            } header: {
+                heading("Result")
             }
         }
         .formStyle(.grouped)
@@ -47,13 +56,21 @@ struct ContentView: View {
         #endif
     }
 
+    /// The standard grey headings are a little too faint, so these use the main text color.
+    private func heading(_ title: String) -> some View {
+        Text(title).foregroundStyle(.primary)
+    }
+
     private func row(_ title: String, _ value: Decimal?) -> some View {
         LabeledContent(title) {
-            if let value {
-                Text(value, format: .number.precision(.fractionLength(2)))
-            } else {
-                Text("Enter a bill")
+            Group {
+                if let value {
+                    Text(value, format: .number.precision(.fractionLength(2)))
+                } else {
+                    Text("Enter a bill")
+                }
             }
+            .foregroundStyle(.primary)
         }
     }
 }

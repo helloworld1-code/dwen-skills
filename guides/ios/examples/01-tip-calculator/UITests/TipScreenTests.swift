@@ -64,5 +64,8 @@ final class TipScreenTests: XCTestCase {
         let app = openApp()
         XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 30))
         try app.performAccessibilityAudit()
+        type("1.2.3", in: app)
+        expect("Enter an amount", in: app)
+        try app.performAccessibilityAudit()
     }
 }
