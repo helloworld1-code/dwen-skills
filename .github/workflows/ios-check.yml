@@ -41,11 +41,7 @@ jobs:
       - name: Start the iPhone simulator
         run: $GITHUB_WORKSPACE/.github/ios-checks/start-simulator.sh
       - name: Build the app and use it in the iPhone simulator
-        run: |
-          set -o pipefail
-          xcodebuild test -project TipCalculator.xcodeproj -scheme TipCalculator \
-            -destination "platform=iOS Simulator,id=$DEVICE" \
-            -resultBundlePath "$RUNNER_TEMP/result.xcresult" CODE_SIGNING_ALLOWED=NO | xcbeautify
+        run: $GITHUB_WORKSPACE/.github/ios-checks/ui-test.sh TipCalculator.xcodeproj TipCalculator
       - name: Save the pictures
         if: always()
         run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/pictures"
@@ -97,11 +93,7 @@ jobs:
         run: |
           xcrun simctl install "$DEVICE" "$RUNNER_TEMP"/build/Build/Products/Release-iphonesimulator/*.app
       - name: Use the app in the iPhone simulator
-        run: |
-          set -o pipefail
-          xcodebuild test -project "$GITHUB_WORKSPACE/.github/ios-checks/TaskListUITests.xcodeproj" -scheme TaskListUITests \
-            -destination "platform=iOS Simulator,id=$DEVICE" \
-            -resultBundlePath "$RUNNER_TEMP/result.xcresult" CODE_SIGNING_ALLOWED=NO | xcbeautify
+        run: $GITHUB_WORKSPACE/.github/ios-checks/ui-test.sh "$GITHUB_WORKSPACE/.github/ios-checks/TaskListUITests.xcodeproj" TaskListUITests
       - name: Save the pictures
         if: always()
         run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/pictures"
