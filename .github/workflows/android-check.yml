@@ -2,7 +2,7 @@ name: Android examples
 
 on:
   push:
-    branches: [main, android-check]
+    branches: [main]
     paths: &paths
       - "guides/android/examples/**"
       - "guides/android/*.md"

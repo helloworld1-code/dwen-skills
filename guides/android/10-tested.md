@@ -15,7 +15,7 @@ Tested on December 25, 2026, on GitHub's computers, with Java 21, Gradle 9.9.4, 
 | Built, with the quick tests, on Windows | ![](../assets/icons/circle-check.svg) 4 tests passed | ![](../assets/icons/circle-check.svg) 6 tests passed |
 | The same on a Mac with Apple silicon, macOS 26 | ![](../assets/icons/circle-check.svg) Passed | ![](../assets/icons/circle-check.svg) Passed |
 | The same on a Mac with Intel, macOS 26 | ![](../assets/icons/circle-check.svg) Passed | ![](../assets/icons/circle-check.svg) Passed |
-| The same on Linux, Ubuntu 24.04 | ![](../assets/icons/circle-check.svg) Passed | ![](../assets/icons/circle-check.svg) Passed |
+| The same on Linux, Ubuntu 26.04 | ![](../assets/icons/circle-check.svg) Passed | ![](../assets/icons/circle-check.svg) Passed |
 | Android's lint | ![](../assets/icons/circle-check.svg) No problems | ![](../assets/icons/circle-check.svg) No problems |
 | Used in the emulator: Android 8, 16 and 17 | ![](../assets/icons/circle-check.svg) 3 tests passed on each | ![](../assets/icons/circle-check.svg) 2 tests passed on each |
 | Accessibility checks: Android 16 and 17 | ![](../assets/icons/circle-check.svg) Passed | ![](../assets/icons/circle-check.svg) Passed |

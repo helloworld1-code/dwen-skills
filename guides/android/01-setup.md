@@ -59,7 +59,7 @@ Open yours:
 <details>
 <summary><strong>Linux PC</strong></summary>
 
-**You can do everything in this guide.** The example apps were built, tested and used in the emulator on Ubuntu 24.04 ![](../assets/icons/circle-check.svg). Android Studio itself was not opened.
+**You can do everything in this guide.** The example apps were built, tested and used in the emulator on Ubuntu 26.04 ![](../assets/icons/circle-check.svg). Android Studio itself was not opened.
 
 - **System:** a 64-bit Linux with GNOME, KDE or Unity, and glibc 2.31 or newer.
 - **Processor and graphics:** the same as Windows, above.
