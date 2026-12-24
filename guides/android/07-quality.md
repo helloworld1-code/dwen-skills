@@ -102,7 +102,7 @@ release {
 ![](../assets/icons/book-open.svg)
 
 - **Ask for as little as possible.** The best way to protect data is not to collect it.
-- **Look for a way without a permission.** The [photo picker](https://developer.android.com/training/data-storage/shared/photopicker) lets someone choose a picture without giving your app all of them.
+- **Look for a way without a permission.** The [photo picker](https://developer.android.com/training/data-storage/shared/photo-picker) lets someone choose a picture without giving your app all of them.
 - **Ask at the right moment.** Ask for the camera when someone taps the camera button, not when the app opens.
 - **Keep working after a "no".** Turn off that one feature and explain why.
 - **Know what your libraries collect.** On Google Play, you answer for them too.
@@ -117,7 +117,7 @@ release {
 - [ ] In the manifest, only the screens that other apps must open have `android:exported="true"`
 - [ ] Libraries come from authors you trust, and you keep them up to date
 
-For more, read Google's [security checklist](https://developer.android.com/privacy-and-security/security-tips) and the [OWASP Mobile Top 10](https://owasp.org/www-project-mobile-top-10/), a well-known list of common app risks.
+For more, read Google's [security checklist](https://developer.android.com/privacy-and-security/security-tips) and the [OWASP Mobile Top 10](https://owasp.org/projects/mobile-top-10), a well-known list of common app risks.
 
 ---
 

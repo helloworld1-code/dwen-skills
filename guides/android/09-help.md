@@ -30,6 +30,7 @@ Fixes for common errors, and what to learn next.
 | The phone is listed as unauthorized | Unlock it and allow the computer. If no question appears, choose **Revoke USB debugging authorizations** in Developer options and connect again |
 | You are still stuck | **Tools**, **Troubleshoot Device Connections** in Android Studio |
 | The emulator is very slow, or does not start | [Turn on acceleration](01-setup.md#use-the-emulator), or use a real phone |
+| On Linux: `libpulse.so.0: cannot open shared object file` ![](../assets/icons/circle-check.svg) | `sudo apt-get install libpulse0` |
 | The system image does not fit | Use `x86_64` on Intel and AMD, and `arm64` on Apple silicon |
 | The app cannot be installed because the signatures differ | An older copy, signed with another key, is on the phone. Remove it first. That also deletes its data |
 

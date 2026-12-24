@@ -9,7 +9,7 @@ How to read the labels in this guide:
 - ![](../assets/icons/circle-check.svg) **Run:** I ran this on a real machine or in an Android emulator. [What was tested](10-tested.md#what-was-tested) says which one.
 - ![](../assets/icons/book-open.svg) **From official docs, not run:** taken from the linked official page, but not tried here.
 
-**Please know this first:** both apps were built and used in Google's Android emulator on GitHub's computers. They were **not tried on a real phone**, and the steps inside Android Studio were not clicked through.
+**Please know this first:** both apps were built and used in Google's Android emulator on GitHub's computers, by automatic tests. They were **not tried on a real phone**, and the steps inside Android Studio were not clicked through.
 
 ## Which path is yours?
 
@@ -60,7 +60,7 @@ This guide teaches Kotlin and Compose. For Expo, see [Project 2 in the iOS guide
 | <img src="../assets/screens/android-tip-calculator.png" alt="Tip calculator on an Android phone with a bill of 850, a 10 percent tip of 85.00 and a total of 935.00" width="260"> | <img src="../assets/screens/android-task-list.png" alt="Task list on an Android phone with one finished task, one open task and the text 1 left to do" width="260"> |
 | [Build it](03-first-app.md) | [Build it](04-task-list.md) |
 
-Both pictures come from the Android 16 emulator. The finished code is in [`examples/`](examples/).
+Both pictures come from the Android 17 emulator. The finished code is in [`examples/`](examples/).
 
 ---
 

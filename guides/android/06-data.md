@@ -113,7 +113,7 @@ What to copy from it:
 
 ## Backups
 
-![](../assets/icons/book-open.svg) Android can copy your app's data to the person's Google account and put it back on a new phone. In the examples, `android:allowBackup` decides this. It is on for the task list, and off for the tip calculator, which has nothing to keep.
+![](../assets/icons/book-open.svg) Android can copy your app's data to the person's Google account and put it back on a new phone. In the manifest, `android:allowBackup` turns this on, as in the examples. Since Android 12, a separate file of `dataExtractionRules` decides which data goes along.
 
 Leave login tokens out of the backup. Google explains how in [Back up user data](https://developer.android.com/identity/data/autobackup).
 

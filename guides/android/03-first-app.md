@@ -10,7 +10,7 @@ Build a tip calculator with Kotlin and Jetpack Compose, and run it on a phone.
 
 <img src="../assets/screens/android-tip-calculator.png" alt="Tip calculator on an Android phone with a bill of 850, a 10 percent tip of 85.00 and a total of 935.00" width="300">
 
-You type a bill, choose a tip, and see the total. The picture comes from the Android 16 emulator.
+You type a bill, choose a tip, and see the total. The picture comes from the Android 17 emulator.
 
 The finished code is in [`examples/01-tip-calculator`](examples/01-tip-calculator). These are the files with your own code:
 
