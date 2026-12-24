@@ -16,6 +16,7 @@ Tested on December 24, 2026.
 | Tip calculator | Built-in Chromium browser, laptop and phone sizes | ![](../assets/icons/circle-check.svg) Worked |
 | Task app: install, type check, lint, 13 automated tests, build, `npm start` | macOS 15, Intel, Node.js 26 | ![](../assets/icons/circle-check.svg) Passed |
 | Same task app checks | Linux (Debian) in Docker, Node.js 24 and 26 | ![](../assets/icons/circle-check.svg) Passed |
+| Tip calculator published on GitHub Pages, then updated | Real GitHub repository, opened in the built-in Chromium browser at laptop and phone sizes | ![](../assets/icons/circle-check.svg) Worked. Pages was turned on with GitHub's command-line tool, not the Settings page |
 | Vite's React and TypeScript starter: create, install, start | macOS 15, Intel, Node.js 26 | ![](../assets/icons/circle-check.svg) Started. Questions were skipped by using the defaults |
 | Screenshots of both projects | Google Chrome on macOS, laptop and phone sizes | ![](../assets/icons/circle-check.svg) Taken from the running apps |
 | Adding, ticking, deleting and refreshing by hand | Built-in Chromium browser on macOS | ![](../assets/icons/circle-check.svg) Worked |
@@ -29,7 +30,7 @@ The Mac was an older Intel model that Apple does not officially support on macOS
 - Firefox, the Safari app, and a real phone
 - Screen readers
 - Installing VS Code, Node.js and Git from the start
-- Publishing to GitHub Pages, Render or any other host
+- Publishing to Render or any host other than GitHub Pages
 
 If a step does not work for you, please open an issue with your system, your `node --version` and the full error message.
 

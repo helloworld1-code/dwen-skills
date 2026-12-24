@@ -29,11 +29,24 @@ Read the `git status` list **before** you commit. Then:
 2. Copy the commands under "push an existing repository" and run them in the terminal.
 3. If you are asked to sign in, do it in the browser. Your GitHub password does not work in the terminal ([why](https://docs.github.com/en/get-started/git-basics/about-remote-repositories)).
 
-## ![](../assets/icons/logos/github.svg) Project 1: GitHub Pages, free ![From docs, not run](../assets/icons/book-open.svg)
+## ![](../assets/icons/logos/github.svg) Project 1: GitHub Pages, free
 
-1. Push the three files to a **public** repository. Private ones need a paid plan.
-2. Open **Settings**, then **Pages**.
-3. Under **Source**, choose **Deploy from a branch**, then pick `main` and `/ (root)`, and save.
+1. Push the three files to a **public** repository. Private ones need a paid plan. Keep `index.html` in the main folder, not inside another folder. ![Run](../assets/icons/circle-check.svg)
+2. Open **Settings**, then **Pages**. ![From docs, not run](../assets/icons/book-open.svg)
+3. Under **Source**, choose **Deploy from a branch**, then pick `main` and `/ (root)`, and save. ![From docs, not run](../assets/icons/book-open.svg)
+4. Wait, then open `https://YOUR-NAME.github.io/YOUR-REPOSITORY/`. The first time took about a minute here. GitHub says it can take up to 10 minutes ([source](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)). ![Run](../assets/icons/circle-check.svg)
+
+**See a real one:** the tip calculator is live at [helloworld1-code.github.io/tip-calculator](https://helloworld1-code.github.io/tip-calculator/), from [this repository](https://github.com/helloworld1-code/tip-calculator). For that test, steps 2 and 3 were done with GitHub's command-line tool and the same choices, not by clicking through the Settings page.
+
+**To update your page,** save your changes and push again. GitHub publishes them by itself, which also took about a minute here: ![Run](../assets/icons/circle-check.svg)
+
+```bash
+git add .
+git commit -m "Describe your change"
+git push
+```
+
+If you still see the old page, wait a little and refresh. Browsers may keep a copy for up to 10 minutes.
 
 Limits: the site can be up to 1 GB, with a soft limit of 100 GB of traffic a month, and it may not be used to run an online business or shop ([source](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)).
 
