@@ -17,3 +17,12 @@ dist/
 # System files
 .DS_Store
 *.log
+
+# Swift and Expo builds
+.build/
+.swiftpm/
+.expo/
+web-build/
+expo-env.d.ts
+/guides/ios/examples/02-task-app/ios/
+/guides/ios/examples/02-task-app/android/

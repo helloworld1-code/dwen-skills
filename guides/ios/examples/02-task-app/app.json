@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Task list",
+    "slug": "task-list",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.tasklist"
+    },
+    "plugins": ["expo-sqlite"]
+  }
+}
