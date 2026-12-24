@@ -56,9 +56,10 @@ struct ContentView: View {
         #endif
     }
 
-    /// The standard grey headings are a little too faint, so these use the main text color.
+    /// The standard grey headings are a little too faint. `Color.primary` is the main text color.
+    /// A plain `.primary` would stay grey here, because it follows the style of the heading.
     private func heading(_ title: String) -> some View {
-        Text(title).foregroundStyle(.primary)
+        Text(title).foregroundStyle(Color.primary)
     }
 
     private func row(_ title: String, _ value: Decimal?) -> some View {
@@ -70,7 +71,7 @@ struct ContentView: View {
                     Text("Enter a bill")
                 }
             }
-            .foregroundStyle(.primary)
+            .foregroundStyle(Color.primary)
         }
     }
 }

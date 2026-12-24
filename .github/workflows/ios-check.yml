@@ -25,6 +25,7 @@ jobs:
       matrix:
         include:
           - { name: "Apple silicon, Xcode 27.3", os: xcode-27, xcode: "27.3" }
+          - { name: "Apple silicon, macOS 26, Xcode 26.6", os: macos-26, xcode: "26.6" }
           - { name: "Intel, macOS 15, Xcode 26.3", os: macos-15-intel, xcode: "26.3" }
     env:
       DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
@@ -63,6 +64,7 @@ jobs:
       matrix:
         include:
           - { name: "Apple silicon, Xcode 27.1", os: xcode-27, xcode: "27.1" }
+          - { name: "Apple silicon, macOS 26, Xcode 26.6", os: macos-26, xcode: "26.6" }
           - { name: "Intel, macOS 26, Xcode 26.6", os: macos-26-intel, xcode: "26.6" }
     env:
       DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
