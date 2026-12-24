@@ -17,7 +17,8 @@ Step-by-step development guides, with example projects you can run. Installable 
 | [Web](guides/web/README.md) | Ready |
 | [iOS](guides/ios/README.md) | Ready. Not yet run on an iPhone |
 | Android | Planned |
-| Desktop | Planned |
+| Windows | Planned |
+| macOS | Planned |
 | Game | Planned |
 
 Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested) and [iOS](guides/ios/10-tested.md#what-was-tested).
