@@ -17,7 +17,7 @@ Tested on December 24, 2026, on one Mac: macOS 15, Intel, with Swift 6.1.2 from 
 | Tip calculator: opens as a Mac app | ![](../assets/icons/circle-check.svg) Its window opened and came to the front |
 | Tip calculator: a bill of 850, and the text `abc` | ![](../assets/icons/circle-check.svg) Correct total, and the error message. A small test program filled in the screen, not a person typing |
 | Swift code on [SwiftUI ideas](05-swiftui.md), and the settings example | ![](../assets/icons/circle-check.svg) Accepted by the compiler. The `glassEffect` example was not, because it needs a newer SDK |
-| Task list: type check, 11 automated tests, `expo-doctor` | ![](../assets/icons/circle-check.svg) Passed |
+| Task list: type check, 12 automated tests, `expo-doctor` | ![](../assets/icons/circle-check.svg) Passed |
 | Task list: iPhone code bundle | ![](../assets/icons/circle-check.svg) Built. This is not an app you can install |
 | Task list: adding, ticking and reloading | ![](../assets/icons/circle-check.svg) Worked in a browser copy at phone size. The copy had extra web settings that are not in the example |
 

@@ -22,6 +22,15 @@ test('adds a task and clears the box', async () => {
   expect(screen.getByLabelText('New task').props.value).toBe('');
 });
 
+test('saves the whole title when Return comes right after fast typing', async () => {
+  await render(<TaskScreen />);
+  const box = screen.getByLabelText('New task');
+  await fireEvent.changeText(box, 'B');
+  await fireEvent(box, 'submitEditing', { nativeEvent: { text: 'Buy rice' } });
+
+  expect(await screen.findByRole('checkbox', { name: 'Buy rice' })).toBeOnTheScreen();
+});
+
 test('explains an empty title', async () => {
   await render(<TaskScreen />);
   await fireEvent.press(screen.getByRole('button', { name: 'Add task' }));

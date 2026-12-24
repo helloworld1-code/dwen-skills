@@ -91,7 +91,7 @@ npx expo start --tunnel
 | Command | What it checks |
 |---|---|
 | `npm run typecheck` | The types in the code |
-| `npm test` | 11 automated tests for the rules, the database and the screen |
+| `npm test` | 12 automated tests for the rules, the database and the screen |
 | `npx expo-doctor` | That the package versions fit together |
 | `npm run bundle:ios` | That all the code can be packed for iPhone. It does not make an app you can install |
 
