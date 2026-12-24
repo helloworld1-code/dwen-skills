@@ -1,0 +1,65 @@
+import XCTest
+
+/// Uses the installed Expo app in the iPhone simulator, the way a person would.
+@MainActor
+final class TaskListScreenTests: XCTestCase {
+    private let app = XCUIApplication(bundleIdentifier: "com.example.tasklist")
+
+    private func element(_ label: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+    }
+
+    private func expect(_ label: String, line: UInt = #line) {
+        XCTAssertTrue(element(label).waitForExistence(timeout: 30), "Could not find: \(label)", line: line)
+    }
+
+    private func addTask(_ title: String) {
+        let field = app.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 60))
+        field.tap()
+        field.typeText(title + "\n")
+        expect(title)
+    }
+
+    private func keepPicture(_ name: String) {
+        let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        picture.name = name
+        picture.lifetime = .keepAlways
+        add(picture)
+    }
+
+    func testAddTickReopenAndDelete() {
+        continueAfterFailure = false
+        app.launch()
+        expect("No tasks yet.")
+
+        element("Add task").tap()
+        expect("Write a task first.")
+
+        addTask("Buy rice")
+        addTask("Call home")
+        expect("2 left to do")
+
+        element("Buy rice").tap()
+        expect("1 left to do")
+        keepPicture("task-list")
+
+        // The tasks must still be there after the app is closed.
+        app.terminate()
+        app.launch()
+        expect("Buy rice")
+        expect("Call home")
+        expect("1 left to do")
+
+        element("Delete Buy rice").tap()
+        element("Delete Call home").tap()
+        expect("No tasks yet.")
+        expect("0 left to do")
+    }
+
+    func testPassesAccessibilityAudit() throws {
+        app.launch()
+        expect("Task list")
+        try app.performAccessibilityAudit()
+    }
+}

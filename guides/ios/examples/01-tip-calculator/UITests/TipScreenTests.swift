@@ -1,0 +1,68 @@
+import XCTest
+
+/// Uses the real app in the iPhone simulator, the way a person would.
+@MainActor
+final class TipScreenTests: XCTestCase {
+    private func openApp(extra: [String] = []) -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + extra
+        app.launch()
+        return app
+    }
+
+    private func type(_ text: String, in app: XCUIApplication) {
+        let field = app.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
+        field.tap()
+        field.typeText(text)
+    }
+
+    private func expect(_ text: String, in app: XCUIApplication, line: UInt = #line) {
+        let match = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+        XCTAssertTrue(match.waitForExistence(timeout: 15), "Could not find: \(text)", line: line)
+    }
+
+    private func keepPicture(_ name: String) {
+        let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        picture.name = name
+        picture.lifetime = .keepAlways
+        add(picture)
+    }
+
+    func testShowsTipAndTotal() {
+        let app = openApp()
+        type("850", in: app)
+        expect("85.00", in: app)
+        expect("935.00", in: app)
+        keepPicture("tip-calculator")
+
+        app.buttons["20%"].tap()
+        expect("170.00", in: app)
+        expect("1,020.00", in: app)
+    }
+
+    func testExplainsBadInput() {
+        let app = openApp()
+        type("1.2.3", in: app)
+        expect("Enter an amount such as 850 or 99.50.", in: app)
+        keepPicture("tip-calculator-error")
+    }
+
+    func testWorksSidewaysAndWithLargeText() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        let app = openApp(extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])
+        type("850", in: app)
+        keepPicture("tip-calculator-large-text")
+        app.swipeUp()
+        app.swipeUp()
+        expect("935.00", in: app)
+    }
+
+    func testPassesAccessibilityAudit() throws {
+        let app = openApp()
+        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 30))
+        try app.performAccessibilityAudit()
+    }
+}

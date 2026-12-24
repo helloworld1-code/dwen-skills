@@ -26,3 +26,7 @@ web-build/
 expo-env.d.ts
 /guides/ios/examples/02-task-app/ios/
 /guides/ios/examples/02-task-app/android/
+
+# Xcode personal files
+xcuserdata/
+*.xcresult
