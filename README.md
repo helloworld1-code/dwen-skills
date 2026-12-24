@@ -16,7 +16,7 @@ Step-by-step development guides, with example projects you can run. Installable 
 | Desktop | Planned |
 | Game | Planned |
 
-Each guide marks what was run on a real machine and what comes from official documentation only. The web guide lists [what was tested](guides/web/README.md#18-what-was-tested) and what was not.
+Each guide marks what was run on a real machine and what comes from official documentation only. The web guide lists [what was tested](guides/web/10-tested.md#what-was-tested) and what was not.
 
 ## Example projects
 
