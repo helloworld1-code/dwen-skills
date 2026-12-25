@@ -71,6 +71,10 @@ jobs:
       - name: Use both apps, and check accessibility
         working-directory: .github/windows-checks
         run: dotnet test --project UITests
+      - name: Show crashes, if any
+        if: failure()
+        run: |
+          Get-WinEvent -FilterHashtable @{ LogName = "Application"; Level = 2 } -MaxEvents 8 -ErrorAction SilentlyContinue | Format-List TimeCreated, ProviderName, Message
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -90,7 +94,20 @@ jobs:
           winapp --version
           winapp cert generate --manifest ./Package.appxmanifest
           winapp pack ./TaskList.csproj -c Release --arch x64 --cert ./devcert.pfx
-          Get-ChildItem -Recurse -Filter *.msix* | Select-Object FullName, Length | Format-List
+          Get-ChildItem -Recurse -Filter *.msix | Select-Object FullName, Length | Format-List
+      - name: Trust the test certificate, install the package and start the app
+        working-directory: guides/windows/examples/02-task-list/TaskList
+        run: |
+          $ErrorActionPreference = "Stop"
+          winapp cert install ./devcert.pfx
+          Add-AppxPackage (Get-ChildItem -Recurse -Filter *.msix | Select-Object -First 1).FullName
+          $package = Get-AppxPackage Example.TaskList
+          $package | Format-List Name, Version, Architecture, SignatureKind, Status
+          Start-Process "shell:AppsFolder\$($package.PackageFamilyName)!App"
+          Start-Sleep 10
+          Get-Process TaskList | Format-List Name, MainWindowTitle, Path
+          Stop-Process -Name TaskList
+          Remove-AppxPackage $package.PackageFullName
 
   first-steps:
     name: The first commands of the guide

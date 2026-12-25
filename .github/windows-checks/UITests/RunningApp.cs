@@ -1,10 +1,12 @@
+using System.Runtime.InteropServices;
 using Axe.Windows.Automation;
 using FlaUI.Core;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Capturing;
 using FlaUI.Core.Definitions;
-using FlaUI.Core.Tools;
+using FlaUI.Core.Exceptions;
 using FlaUI.UIA3;
+using Application = FlaUI.Core.Application;
 
 namespace UITests;
 
@@ -22,19 +24,41 @@ public sealed class RunningApp : IDisposable
         _app = Application.Launch(exe);
         Window = _app.GetMainWindow(_automation, TimeSpan.FromSeconds(60))
             ?? throw new InvalidOperationException("The app did not open a window.");
-        if (Window.Patterns.Transform.IsSupported) Window.Patterns.Transform.Pattern.Resize(560, 620);
+        Patiently(() => { Window.Patterns.Transform.Pattern.Resize(560, 620); return true; }, "resize the window");
+    }
+
+    /// <summary>
+    /// Tries again while Windows is still building the window, but never hides a crash:
+    /// if the app has closed, the test stops at once and says so.
+    /// </summary>
+    private T Patiently<T>(Func<T?> look, string what)
+    {
+        var end = DateTime.UtcNow + Patience;
+        Exception? last = null;
+        while (DateTime.UtcNow < end)
+        {
+            if (_app.HasExited) throw new AssertFailedException($"The app closed by itself while trying to {what}.", last!);
+            try
+            {
+                if (look() is { } found && !found.Equals(false)) return found;
+            }
+            catch (Exception error) when (error is COMException or PatternNotSupportedException)
+            {
+                last = error;
+                Console.WriteLine($"Trying again to {what}: {error.Message}");
+            }
+            Thread.Sleep(200);
+        }
+        throw new AssertFailedException($"Could not {what}.", last!);
     }
 
     public AutomationElement Find(string name, ControlType type) =>
-        Retry.WhileNull(() => Window.FindFirstDescendant(c => c.ByName(name).And(c.ByControlType(type))), Patience).Result
-        ?? throw new AssertFailedException($"Could not find the {type} \"{name}\".");
+        Patiently(() => Window.FindFirstDescendant(c => c.ByName(name).And(c.ByControlType(type))), $"find the {type} \"{name}\"");
 
     public void WaitForText(string text) => Find(text, ControlType.Text);
 
     public void WaitUntilGone(string name, ControlType type) =>
-        Assert.IsTrue(
-            Retry.WhileNotNull(() => Window.FindFirstDescendant(c => c.ByName(name).And(c.ByControlType(type))), Patience).Success,
-            $"\"{name}\" is still there.");
+        Patiently(() => Window.FindFirstDescendant(c => c.ByName(name).And(c.ByControlType(type))) is null, $"see \"{name}\" go away");
 
     public void KeepPicture(string name)
     {

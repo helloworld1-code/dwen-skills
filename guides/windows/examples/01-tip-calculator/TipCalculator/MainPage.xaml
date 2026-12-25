@@ -5,54 +5,59 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <ScrollViewer>
-        <StackPanel MaxWidth="480" Padding="24" Spacing="20">
-            <TextBox
-                x:Name="BillBox"
-                Header="Bill"
-                InputScope="Number"
-                PlaceholderText="0.00" />
+        <Grid>
+            <StackPanel MaxWidth="480" Padding="24" Spacing="20">
+                <TextBox
+                    x:Name="BillBox"
+                    Header="Bill"
+                    InputScope="Number"
+                    PlaceholderText="0.00" />
 
-            <TextBlock
-                x:Name="ErrorText"
-                AutomationProperties.LiveSetting="Polite"
-                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                TextWrapping="Wrap"
-                Visibility="Collapsed" />
-
-            <RadioButtons
-                x:Name="PercentChoice"
-                Header="Tip percent"
-                MaxColumns="5"
-                SelectedIndex="2">
-                <x:String>0%</x:String>
-                <x:String>5%</x:String>
-                <x:String>10%</x:String>
-                <x:String>15%</x:String>
-                <x:String>20%</x:String>
-            </RadioButtons>
-
-            <Grid ColumnSpacing="16" RowSpacing="8">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <TextBlock Text="Tip" />
-                <TextBlock x:Name="TipText" Grid.Column="1" />
                 <TextBlock
-                    Grid.Row="1"
-                    Style="{StaticResource SubtitleTextBlockStyle}"
-                    Text="Total" />
-                <TextBlock
-                    x:Name="TotalText"
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    Style="{StaticResource SubtitleTextBlockStyle}" />
-            </Grid>
-        </StackPanel>
+                    x:Name="ErrorText"
+                    AutomationProperties.LiveSetting="Polite"
+                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                    TextWrapping="Wrap"
+                    Visibility="Collapsed" />
+
+                <RadioButtons
+                    x:Name="PercentChoice"
+                    Header="Tip percent"
+                    SelectedIndex="2">
+                    <x:String>0%</x:String>
+                    <x:String>5%</x:String>
+                    <x:String>10%</x:String>
+                    <x:String>15%</x:String>
+                    <x:String>20%</x:String>
+                </RadioButtons>
+
+                <Grid ColumnSpacing="16" RowSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Tip" />
+                    <TextBlock
+                        x:Name="TipText"
+                        Grid.Column="1"
+                        HorizontalAlignment="Right" />
+                    <TextBlock
+                        Grid.Row="1"
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        Text="Total" />
+                    <TextBlock
+                        x:Name="TotalText"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        Style="{StaticResource SubtitleTextBlockStyle}" />
+                </Grid>
+            </StackPanel>
+        </Grid>
     </ScrollViewer>
 </Page>
