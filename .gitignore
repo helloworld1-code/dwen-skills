@@ -26,3 +26,21 @@ web-build/
 expo-env.d.ts
 /guides/ios/examples/02-task-app/ios/
 /guides/ios/examples/02-task-app/android/
+
+# Xcode personal files
+xcuserdata/
+*.xcresult
+
+# Android builds
+.gradle/
+.kotlin/
+local.properties
+/guides/android/examples/*/build/
+/guides/android/examples/*/app/build/
+.idea/
+*.jks
+*.keystore
+
+# Copied out of the pages by collect.py
+.github/android-checks/page-code/src/main/java/
+.github/android-checks/page-code/src/test/resources/

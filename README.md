@@ -12,16 +12,20 @@ Step-by-step development guides, with example projects you can run. Installable 
 
 **[Read the iOS development guide](guides/ios/README.md).** It covers Swift and SwiftUI on a Mac, Expo on any computer, two projects, saving data, testing, and the App Store with its costs and deadlines.
 
+[![Android development guide](guides/assets/android-title.svg)](guides/android/README.md)
+
+**[Read the Android development guide](guides/android/README.md).** It covers Kotlin and Jetpack Compose on Windows, Mac and Linux, two projects, saving data, testing, and Google Play with its costs, its 12-tester rule and coming deadlines.
+
 | Guide | Status |
 |---|---|
 | [Web](guides/web/README.md) | Ready |
 | [iOS](guides/ios/README.md) | Ready. Not yet run on an iPhone |
-| Android | Planned |
+| [Android](guides/android/README.md) | Ready. Not yet run on a real phone |
 | Windows | Planned |
 | macOS | Planned |
 | Game | Planned |
 
-Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested) and [iOS](guides/ios/10-tested.md#what-was-tested).
+Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested) and [Android](guides/android/10-tested.md#what-was-tested).
 
 ## Example projects
 
@@ -31,6 +35,8 @@ Each guide marks what was run on a real machine and what comes from official doc
 | [Task app](guides/web/examples/02-task-app) | A full app with React, Express and SQLite, with tests | Needs Node.js 26, or 24.15 or newer in the 24 line. Run the commands below |
 | [Tip calculator for iPhone](guides/ios/examples/01-tip-calculator) | Swift and SwiftUI, with tests | [Follow page 3 of the iOS guide](guides/ios/03-first-app.md) |
 | [Task list for iPhone](guides/ios/examples/02-task-app) | Expo, React Native and SQLite, with tests | [Follow page 4 of the iOS guide](guides/ios/04-expo.md) |
+| [Tip calculator for Android](guides/android/examples/01-tip-calculator) | Kotlin and Jetpack Compose, with tests | [Follow page 3 of the Android guide](guides/android/03-first-app.md) |
+| [Task list for Android](guides/android/examples/02-task-list) | Kotlin, Jetpack Compose and Room, with tests | [Follow page 4 of the Android guide](guides/android/04-task-list.md) |
 
 To start the web task app, from the main folder of this repository:
 
@@ -47,4 +53,4 @@ Then open the address shown in the terminal.
 
 The guides and code are under the [MIT License](LICENSE).
 
-The logos and icons come from other projects: [Devicon](https://devicon.dev/) ([MIT](guides/assets/icons/LICENSE-devicon.txt)), [Simple Icons](https://simpleicons.org/) (CC0) and [Lucide](https://lucide.dev/) ([ISC](guides/assets/icons/LICENSE-lucide.txt)). Logos are trademarks of their owners and are used only to name each technology.
+The logos and icons come from other projects: [Devicon](https://devicon.dev/) ([MIT](guides/assets/icons/LICENSE-devicon.txt)), [Simple Icons](https://simpleicons.org/) (CC0) and [Lucide](https://lucide.dev/) ([ISC](guides/assets/icons/LICENSE-lucide.txt)). Logos are trademarks of their owners and are used only to name each technology. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
