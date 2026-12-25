@@ -18,10 +18,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <!-- Smaller and faster when you publish. Debug builds stay quick to make. -->
+  <!-- Faster to start when you publish. Debug builds stay quick to make. -->
   <PropertyGroup Condition="'$(Configuration)' != 'Debug'">
     <PublishReadyToRun>true</PublishReadyToRun>
-    <PublishTrimmed>true</PublishTrimmed>
+    <!-- Trimming removes code that looks unused. It also removed code that the list needs, and the app closed at once. -->
+    <PublishTrimmed>false</PublishTrimmed>
   </PropertyGroup>
 
   <ItemGroup>

@@ -32,14 +32,12 @@
                 Style="{StaticResource AccentButtonStyle}" />
         </Grid>
 
-        <TextBlock
-            x:Name="MessageText"
+        <InfoBar
             Grid.Row="1"
-            AutomationProperties.LiveSetting="Polite"
-            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-            Text="{x:Bind ViewModel.Message, Mode=OneWay}"
-            TextWrapping="Wrap"
-            Visibility="{x:Bind ViewModel.HasMessage, Mode=OneWay}" />
+            IsClosable="False"
+            IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}"
+            Message="{x:Bind ViewModel.Message, Mode=OneWay}"
+            Severity="Error" />
 
         <TextBlock
             Grid.Row="2"

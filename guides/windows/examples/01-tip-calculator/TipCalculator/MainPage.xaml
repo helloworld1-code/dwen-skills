@@ -13,12 +13,10 @@
                     InputScope="Number"
                     PlaceholderText="0.00" />
 
-                <TextBlock
-                    x:Name="ErrorText"
-                    AutomationProperties.LiveSetting="Polite"
-                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                    TextWrapping="Wrap"
-                    Visibility="Collapsed" />
+                <InfoBar
+                    x:Name="ErrorBar"
+                    IsClosable="False"
+                    Severity="Error" />
 
                 <RadioButtons
                     x:Name="PercentChoice"

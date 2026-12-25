@@ -1,4 +1,3 @@
-using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Windows.System;
@@ -13,14 +12,6 @@ public sealed partial class MainPage : Page
     public MainPage()
     {
         InitializeComponent();
-        ViewModel.PropertyChanged += (_, change) =>
-        {
-            if (change.PropertyName != nameof(ViewModel.Message)) return;
-
-            // Ask screen readers to read the new message.
-            FrameworkElementAutomationPeer.CreatePeerForElement(MessageText)
-                .RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
-        };
         ViewModel.Load();
     }
 
