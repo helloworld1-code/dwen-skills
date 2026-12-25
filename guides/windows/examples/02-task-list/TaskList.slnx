@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="ARM64" />
+  </Configurations>
+  <Project Path="TaskList/TaskList.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|ARM64" Project="ARM64" />
+    <Deploy />
+  </Project>
+  <Project Path="TaskList.Core/TaskList.Core.csproj" />
+  <Project Path="TaskList.Tests/TaskList.Tests.csproj" />
+</Solution>

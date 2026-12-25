@@ -1,0 +1,107 @@
+name: Windows examples
+
+on:
+  push:
+    branches: [main, windows-check]
+    paths: &paths
+      - "guides/windows/examples/**"
+      - ".github/windows-checks/**"
+      - ".github/workflows/windows-check.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  app:
+    name: Build and use both apps (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: Intel or AMD, platform: x64 }
+          - { os: windows-11-arm, name: Arm, platform: ARM64 }
+    env:
+      PICTURES: ${{ github.workspace }}/pictures
+      TIP_CALCULATOR: ${{ github.workspace }}/out/tip/TipCalculator.exe
+      TASK_LIST: ${{ github.workspace }}/out/task/TaskList.exe
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show versions
+        working-directory: guides/windows/examples/01-tip-calculator
+        run: |
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          dotnet --version
+      - name: Build the whole tip calculator solution
+        working-directory: guides/windows/examples/01-tip-calculator
+        run: dotnet build TipCalculator.slnx -p:Platform=${{ matrix.platform }}
+      - name: Build the whole task list solution
+        working-directory: guides/windows/examples/02-task-list
+        run: dotnet build TaskList.slnx -p:Platform=${{ matrix.platform }}
+      - name: Test the rules of the tip calculator
+        working-directory: guides/windows/examples/01-tip-calculator
+        run: dotnet test --project TipCalculator.Tests
+      - name: Test the rules and the database of the task list
+        working-directory: guides/windows/examples/02-task-list
+        run: dotnet test --project TaskList.Tests
+      - name: Look for packages with known security problems
+        run: |
+          foreach ($project in "01-tip-calculator/TipCalculator", "02-task-list/TaskList") {
+            dotnet package list --project "guides/windows/examples/$project" --vulnerable --include-transitive
+          }
+      - name: Make folders that run without installing anything
+        working-directory: guides/windows/examples
+        run: |
+          $options = "-c", "Release", "-p:Platform=${{ matrix.platform }}", "-p:WindowsPackageType=None", "-p:WindowsAppSDKSelfContained=true", "--self-contained"
+          dotnet publish 01-tip-calculator/TipCalculator @options -o "$env:GITHUB_WORKSPACE/out/tip"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet publish 02-task-list/TaskList @options -o "$env:GITHUB_WORKSPACE/out/task"
+      - name: Use both apps, and check accessibility
+        working-directory: .github/windows-checks
+        run: dotnet test --project UITests
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows-${{ matrix.platform }}
+          path: pictures
+
+  package:
+    name: Make, install and start an MSIX package
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: microsoft/setup-WinAppCli@v0.3
+      - name: Make a test certificate and the package
+        working-directory: guides/windows/examples/02-task-list/TaskList
+        run: |
+          winapp --version
+          winapp cert generate --manifest ./Package.appxmanifest
+          winapp pack ./TaskList.csproj -c Release --arch x64 --cert ./devcert.pfx
+          Get-ChildItem -Recurse -Filter *.msix* | Select-Object FullName, Length | Format-List
+
+  first-steps:
+    name: The first commands of the guide
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: microsoft/setup-WinAppCli@v0.3
+      - name: Make a new app and build it
+        run: |
+          winapp new --name MyWinUIApp --template winui --use-defaults
+          cd MyWinUIApp
+          Get-ChildItem -Recurse -File | Where-Object FullName -NotMatch "\\(bin|obj)\\" | Resolve-Path -Relative
+          Get-Content *.csproj
+          dotnet build
