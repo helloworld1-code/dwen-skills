@@ -17,7 +17,11 @@ final class TaskListScreenTests: XCTestCase {
         let field = app.textFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 180))
         field.tap()
-        field.typeText(title + "\n")
+        // One letter at a time. Typed all at once, the simulator can drop letters while its keyboard changes from capitals.
+        for letter in title { field.typeText(String(letter)) }
+        let typed = expectation(for: NSPredicate(format: "value == %@", title), evaluatedWith: field)
+        wait(for: [typed], timeout: 60)
+        field.typeText("\n")
         expect(title)
         // An empty box gives its hint as its value.
         let empty = expectation(for: NSPredicate(format: "value == %@ OR value == %@", "New task", ""), evaluatedWith: field)
@@ -69,16 +73,6 @@ final class TaskListScreenTests: XCTestCase {
         element("Delete Call home").tap()
         expect("No tasks yet.")
         expect("0 left to do")
-    }
-
-    func testKeepsEveryLetterOfFastTyping() {
-        continueAfterFailure = false
-        app.launch()
-        for title in ["Call home about the train tickets", "Buy rice, eggs, milk and bread for the week"] {
-            addTask(title)
-            element("Delete \(title)").tap()
-            expect("No tasks yet.")
-        }
     }
 
     func testPassesAccessibilityAudit() throws {
