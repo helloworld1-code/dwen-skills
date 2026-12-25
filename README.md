@@ -27,6 +27,7 @@ Step-by-step development guides, with example projects you can run. Installable 
 | [Android](guides/android/README.md) | Ready. Not yet run on a real phone |
 | [Windows](guides/windows/README.md) | Ready. Run on GitHub's Windows computers, not yet on an ordinary PC |
 | macOS | Planned |
+| Linux | Being written |
 | Game | Planned |
 
 Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested), [Android](guides/android/10-tested.md#what-was-tested) and [Windows](guides/windows/10-tested.md#what-was-tested).
