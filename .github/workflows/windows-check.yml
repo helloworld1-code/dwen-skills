@@ -72,8 +72,11 @@ jobs:
         run: |
           # GitHub's Arm computers can start with this screen on top. It would catch the typed keys.
           Get-Process | Where-Object MainWindowTitle | Format-Table Name, MainWindowTitle
-          Get-Process -Name WWAHost, CloudExperienceHost*, UserOOBEBroker, WebExperienceHostApp -ErrorAction SilentlyContinue |
-            ForEach-Object { "Closing $($_.Name)"; Stop-Process $_ -Force }
+          Get-Process -Name WWAHost -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 5
+          # Windows opens the Start menu after that. It starts again by itself, closed.
+          Get-Process -Name StartMenuExperienceHost, SearchHost -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 5
       - name: Use both apps, and check accessibility
         working-directory: .github/windows-checks
         run: dotnet test --project UITests
@@ -114,6 +117,13 @@ jobs:
           Get-Process TaskList | Format-List Name, MainWindowTitle, Path
           Stop-Process -Name TaskList
           Remove-AppxPackage $package.PackageFullName
+      - name: Make one unsigned file for the Store, for both kinds of PC
+        working-directory: guides/windows/examples/02-task-list/TaskList
+        run: |
+          winapp pack ./TaskList.csproj -c Release --arch x64 --arch arm64 --no-sign
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-ChildItem -Recurse -Filter *.msixbundle | Format-List FullName, Length
+          if (-not (Get-ChildItem -Recurse -Filter *.msixbundle)) { exit 1 }
 
   first-steps:
     name: The first commands of the guide
@@ -127,6 +137,10 @@ jobs:
           cd MyWinUIApp
           Get-ChildItem -Recurse -File | Where-Object FullName -NotMatch "\\(bin|obj)\\" | Resolve-Path -Relative
           Get-Content *.csproj
+          dotnet build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet new winui-page -n AboutPage --project ./MyWinUIApp.csproj
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet build
       - uses: actions/checkout@v7
         with:
@@ -143,6 +157,8 @@ jobs:
             Start-Sleep 10
             Get-Process $app.Name -ErrorAction Stop | Format-List Name, MainWindowTitle, Path
             Stop-Process -Name $app.Name
+            winapp unregister
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
             Pop-Location
           }
 

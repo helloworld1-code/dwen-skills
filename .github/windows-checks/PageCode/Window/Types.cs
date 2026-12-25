@@ -16,7 +16,9 @@ public partial class CounterViewModel : ObservableObject
     private void Add() => Count++;
 }
 
-public record Recipe(string Name, int Minutes)
+public class Recipe(string name, int minutes)
 {
+    public string Name { get; } = name;
+    public int Minutes { get; } = minutes;
     public override string ToString() => Name; // Screen readers read this for each line.
 }

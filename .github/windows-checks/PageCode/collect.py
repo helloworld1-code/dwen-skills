@@ -41,7 +41,7 @@ using Microsoft.UI.Xaml.Controls;
 namespace PageCode;
 """
 code = blocks("05-winui.md", "csharp")
-whole = [b for b in code if re.match(r"public (partial class|record) ", b)]
+whole = [b for b in code if re.match(r"public (partial )?(class|record) ", b)]
 save("Window/Types.cs", usings + "\n".join(whole))
 save("Window/Samples.xaml.cs", usings + "public sealed partial class Samples : Page\n{\n    public Samples() => InitializeComponent();\n"
      + "\n".join(b for b in code if b not in whole) + "}\n")

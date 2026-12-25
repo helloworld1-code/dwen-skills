@@ -5,6 +5,8 @@ using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Capturing;
 using FlaUI.Core.Definitions;
 using FlaUI.Core.Exceptions;
+using FlaUI.Core.Input;
+using FlaUI.Core.WindowsAPI;
 using FlaUI.UIA3;
 using Application = FlaUI.Core.Application;
 
@@ -58,10 +60,14 @@ public sealed class RunningApp : IDisposable
     /// <summary>Typed keys go to the window in front, so this makes sure that it is ours.</summary>
     public void Focus(AutomationElement element) => Patiently(() =>
     {
-        Window.SetForeground();
+        if (GetForegroundWindow() != Window.Properties.NativeWindowHandle.Value)
+        {
+            Keyboard.Press(VirtualKeyShort.ESCAPE); // Closes the Start menu, if it is open.
+            Window.SetForeground();
+        }
         element.Focus();
-        Thread.Sleep(200);
-        return element.Properties.HasKeyboardFocus.Value;
+        Thread.Sleep(300);
+        return GetForegroundWindow() == Window.Properties.NativeWindowHandle.Value && element.Properties.HasKeyboardFocus.Value;
     }, "bring the app to the front");
 
     public void WaitForText(string text) => Find(text, ControlType.Text);
@@ -87,6 +93,9 @@ public sealed class RunningApp : IDisposable
             .ToList();
         Assert.IsEmpty(problems, string.Join(Environment.NewLine, problems));
     }
+
+    [DllImport("user32.dll")]
+    private static extern nint GetForegroundWindow();
 
     public void Dispose()
     {
