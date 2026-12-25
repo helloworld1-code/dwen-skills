@@ -1,0 +1,6 @@
+{
+  "profiles": {
+    "TaskList (Package)": { "commandName": "MsixPackage" },
+    "TaskList (Unpackaged)": { "commandName": "Project" }
+  }
+}

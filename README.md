@@ -16,16 +16,20 @@ Step-by-step development guides, with example projects you can run. Installable 
 
 **[Read the Android development guide](guides/android/README.md).** It covers Kotlin and Jetpack Compose on Windows, Mac and Linux, two projects, saving data, testing, and Google Play with its costs, its 12-tester rule and coming deadlines.
 
+[![Windows development guide](guides/assets/windows-title.svg)](guides/windows/README.md)
+
+**[Read the Windows development guide](guides/windows/README.md).** It covers C# and WinUI 3 on Windows PCs with Intel, AMD or Arm chips, two projects, saving data, testing, and sharing your app or putting it in the Microsoft Store. It is not affiliated with, authorized, sponsored or approved by Microsoft Corporation.
+
 | Guide | Status |
 |---|---|
 | [Web](guides/web/README.md) | Ready |
 | [iOS](guides/ios/README.md) | Ready. Not yet run on an iPhone |
 | [Android](guides/android/README.md) | Ready. Not yet run on a real phone |
-| Windows | Planned |
+| [Windows](guides/windows/README.md) | Ready. Run on GitHub's Windows computers, not yet on an ordinary PC |
 | macOS | Planned |
 | Game | Planned |
 
-Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested) and [Android](guides/android/10-tested.md#what-was-tested).
+Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested), [Android](guides/android/10-tested.md#what-was-tested) and [Windows](guides/windows/10-tested.md#what-was-tested).
 
 ## Example projects
 
@@ -37,6 +41,8 @@ Each guide marks what was run on a real machine and what comes from official doc
 | [Task list for iPhone](guides/ios/examples/02-task-app) | Expo, React Native and SQLite, with tests | [Follow page 4 of the iOS guide](guides/ios/04-expo.md) |
 | [Tip calculator for Android](guides/android/examples/01-tip-calculator) | Kotlin and Jetpack Compose, with tests | [Follow page 3 of the Android guide](guides/android/03-first-app.md) |
 | [Task list for Android](guides/android/examples/02-task-list) | Kotlin, Jetpack Compose and Room, with tests | [Follow page 4 of the Android guide](guides/android/04-task-list.md) |
+| [Tip calculator for Windows](guides/windows/examples/01-tip-calculator) | C# and WinUI 3, with tests | [Follow page 3 of the Windows guide](guides/windows/03-first-app.md) |
+| [Task list for Windows](guides/windows/examples/02-task-list) | C#, WinUI 3 and SQLite, with tests | [Follow page 4 of the Windows guide](guides/windows/04-task-list.md) |
 
 To start the web task app, from the main folder of this repository:
 

@@ -1,0 +1,187 @@
+name: Windows examples
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "guides/windows/**"
+      - ".github/windows-checks/**"
+      - ".github/workflows/windows-check.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  app:
+    name: Build and use both apps (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: Intel or AMD, platform: x64 }
+          - { os: windows-11-arm, name: Arm, platform: ARM64 }
+    env:
+      PICTURES: ${{ github.workspace }}/pictures
+      TIP_CALCULATOR: ${{ github.workspace }}/out/tip/TipCalculator.exe
+      TASK_LIST: ${{ github.workspace }}/out/task/TaskList.exe
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show versions
+        working-directory: guides/windows/examples/01-tip-calculator
+        run: |
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          dotnet --version
+      - name: Build the whole tip calculator solution
+        working-directory: guides/windows/examples/01-tip-calculator
+        run: dotnet build TipCalculator.slnx -p:Platform=${{ matrix.platform }}
+      - name: Build the whole task list solution
+        working-directory: guides/windows/examples/02-task-list
+        run: dotnet build TaskList.slnx -p:Platform=${{ matrix.platform }}
+      - name: Test the rules of the tip calculator
+        working-directory: guides/windows/examples/01-tip-calculator
+        run: dotnet test --project TipCalculator.Tests
+      - name: Test the rules and the database of the task list
+        working-directory: guides/windows/examples/02-task-list
+        run: dotnet test --project TaskList.Tests
+      - name: Look for packages with known security problems
+        run: |
+          foreach ($project in "01-tip-calculator/TipCalculator", "02-task-list/TaskList") {
+            dotnet package list --project "guides/windows/examples/$project" --vulnerable --include-transitive
+          }
+      - name: Make folders that run without installing anything
+        working-directory: guides/windows/examples
+        run: |
+          $options = "-c", "Release", "-p:Platform=${{ matrix.platform }}", "-p:WindowsPackageType=None", "-p:WindowsAppSDKSelfContained=true", "--self-contained"
+          dotnet publish 01-tip-calculator/TipCalculator @options -o "$env:GITHUB_WORKSPACE/out/tip"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet publish 02-task-list/TaskList @options -o "$env:GITHUB_WORKSPACE/out/task"
+      - name: Close the first-time setup screen of Windows
+        run: |
+          # GitHub's Arm computers can start with this screen on top. It would catch the typed keys.
+          Get-Process | Where-Object MainWindowTitle | Format-Table Name, MainWindowTitle
+          Get-Process -Name WWAHost -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 5
+          # Windows opens the Start menu after that. It starts again by itself, closed.
+          Get-Process -Name StartMenuExperienceHost, SearchHost -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 5
+      - name: Use both apps, and check accessibility
+        working-directory: .github/windows-checks
+        run: dotnet test --project UITests
+      - name: Show crashes, if any
+        if: failure()
+        run: |
+          Get-WinEvent -FilterHashtable @{ LogName = "Application"; Level = 2 } -MaxEvents 8 -ErrorAction SilentlyContinue | Format-List TimeCreated, ProviderName, Message
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows-${{ matrix.platform }}
+          path: pictures
+
+  package:
+    name: Make, install and start an MSIX package
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: microsoft/setup-WinAppCli@v0.3
+      - name: Make a test certificate and the package
+        working-directory: guides/windows/examples/02-task-list/TaskList
+        run: |
+          winapp --version
+          winapp cert generate --manifest ./Package.appxmanifest
+          winapp pack ./TaskList.csproj -c Release --arch x64 --cert ./devcert.pfx
+          Get-ChildItem -Recurse -Filter *.msix | Select-Object FullName, Length | Format-List
+      - name: Trust the test certificate, install the package and start the app
+        working-directory: guides/windows/examples/02-task-list/TaskList
+        run: |
+          $ErrorActionPreference = "Stop"
+          winapp cert install ./devcert.pfx
+          Add-AppxPackage (Get-ChildItem -Recurse -Filter *.msix | Select-Object -First 1).FullName
+          $package = Get-AppxPackage Example.TaskList
+          $package | Format-List Name, Version, Architecture, SignatureKind, Status
+          Start-Process "shell:AppsFolder\$($package.PackageFamilyName)!App"
+          Start-Sleep 10
+          Get-Process TaskList | Format-List Name, MainWindowTitle, Path
+          Stop-Process -Name TaskList
+          Remove-AppxPackage $package.PackageFullName
+      - name: Make one unsigned file for the Store, for both kinds of PC
+        working-directory: guides/windows/examples/02-task-list/TaskList
+        run: |
+          winapp pack ./TaskList.csproj -c Release --arch x64 --arch arm64 --no-sign
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-ChildItem -Recurse -Filter *.msixbundle | Format-List FullName, Length
+          if (-not (Get-ChildItem -Recurse -Filter *.msixbundle)) { exit 1 }
+
+  first-steps:
+    name: The first commands of the guide
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: microsoft/setup-WinAppCli@v0.3
+      - name: Make a new app and build it
+        run: |
+          winapp new --name MyWinUIApp --template winui --use-defaults
+          cd MyWinUIApp
+          Get-ChildItem -Recurse -File | Where-Object FullName -NotMatch "\\(bin|obj)\\" | Resolve-Path -Relative
+          Get-Content *.csproj
+          dotnet build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet new winui-page -n AboutPage --project ./MyWinUIApp.csproj
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet build
+      - uses: actions/checkout@v7
+        with:
+          path: guide
+      - name: Start both apps the way the guide says
+        run: |
+          reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f
+          foreach ($app in @{ Folder = "MyWinUIApp"; Name = "MyWinUIApp" },
+                           @{ Folder = "guide/guides/windows/examples/01-tip-calculator/TipCalculator"; Name = "TipCalculator" },
+                           @{ Folder = "guide/guides/windows/examples/02-task-list/TaskList"; Name = "TaskList" }) {
+            Push-Location $app.Folder
+            winapp run --detach
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            Start-Sleep 10
+            Get-Process $app.Name -ErrorAction Stop | Format-List Name, MainWindowTitle, Path
+            Stop-Process -Name $app.Name
+            winapp unregister
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            Pop-Location
+          }
+
+  pages:
+    name: Code on the pages
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: .github/windows-checks/PageCode
+    steps:
+      - uses: actions/checkout@v7
+      - name: Take the code out of the pages
+        run: python collect.py
+      - name: Run the C# basics, and compare what they print
+        working-directory: .github/windows-checks/PageCode/Basics
+        run: |
+          $printed = dotnet run basics.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $printed
+          $different = Compare-Object (Get-Content expected.txt) $printed
+          if ($different) { $different | Format-Table; exit 1 }
+      - name: Build the WinUI pieces
+        run: dotnet build Window
+      - name: Save a setting, and ask GitHub
+        run: dotnet test --project Data

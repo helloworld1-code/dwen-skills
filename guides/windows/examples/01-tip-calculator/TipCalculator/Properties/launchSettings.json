@@ -1,0 +1,6 @@
+{
+  "profiles": {
+    "TipCalculator (Package)": { "commandName": "MsixPackage" },
+    "TipCalculator (Unpackaged)": { "commandName": "Project" }
+  }
+}

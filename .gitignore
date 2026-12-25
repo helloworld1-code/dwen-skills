@@ -44,3 +44,16 @@ local.properties
 # Copied out of the pages by collect.py
 .github/android-checks/page-code/src/main/java/
 .github/android-checks/page-code/src/test/resources/
+
+# Windows builds
+bin/
+obj/
+.vs/
+*.pfx
+*.msix
+*.msixbundle
+.github/windows-checks/PageCode/Basics/
+.github/windows-checks/PageCode/Data/Code.cs
+.github/windows-checks/PageCode/Window/Samples.xaml
+.github/windows-checks/PageCode/Window/Samples.xaml.cs
+.github/windows-checks/PageCode/Window/Types.cs
