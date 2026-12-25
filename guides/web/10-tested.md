@@ -43,7 +43,7 @@ All opened on December 24, 2026.
 - **Quality:** [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/), [Web Vitals](https://web.dev/articles/vitals)
 - **Security:** [OWASP Top 10](https://owasp.org/Top10/2025/), [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/), [Helmet](https://helmet.js.org/)
 - **Hosting:** [GitHub Pages](https://docs.github.com/en/pages), [Render](https://render.com/docs), [Cloudflare Workers](https://developers.cloudflare.com/workers/), [Netlify](https://docs.netlify.com/), [Vercel](https://vercel.com/docs)
-- **Logos and icons:** technology logos from [Devicon](https://devicon.dev/) ([MIT](../assets/icons/LICENSE-devicon.txt)) and [Simple Icons](https://simpleicons.org/) (CC0). Status icons, and the icons in the banners of pages 9 and 10, from [Lucide](https://lucide.dev/) ([ISC](../assets/icons/LICENSE-lucide.txt)). Sizes and some colours were changed. Logos are trademarks of their owners and are used only to name each technology. The titles use the [Fraunces](https://fonts.google.com/specimen/Fraunces) typeface (SIL Open Font License).
+- **Logos and icons:** technology logos from [Devicon](https://devicon.dev/) ([MIT](../assets/icons/LICENSE-devicon.txt)) and [Simple Icons](https://simpleicons.org/) (CC0). The Chrome and Edge logos in the title come from [SVG Logos](https://github.com/gilbarbara/logos) (CC0), and the Safari one was redrawn. Status icons, and the icons in the banners of pages 9 and 10, from [Lucide](https://lucide.dev/) ([ISC](../assets/icons/LICENSE-lucide.txt)). Sizes and some colours were changed. Logos are trademarks of their owners and are used only to name each technology. The titles use the [Fraunces](https://fonts.google.com/specimen/Fraunces) typeface (SIL Open Font License).
 
 ---
 
