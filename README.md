@@ -4,7 +4,7 @@ Step-by-step development guides, with example projects you can run. Installable 
 
 ## Guides
 
-[![Web development guide](guides/assets/web-title.svg)](guides/web/README.md)
+<a href="guides/web/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="guides/assets/web-title-dark.svg"><img src="guides/assets/web-title.svg" alt="Web development guide"></picture></a>
 
 **[Read the web development guide](guides/web/README.md).** It covers what to download, which languages to learn, how to set up your computer, two projects, testing, security and putting your work online. It also has a section for each kind of device, including Intel Macs and Macs with Apple silicon.
 

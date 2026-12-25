@@ -1,4 +1,4 @@
-# ![Web development guide](../assets/web-title.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/web-title-dark.svg"><img src="../assets/web-title.svg" alt="Web development guide"></picture>
 
 Build a web page, then a full web app with a server and a database, then put it online.
 
