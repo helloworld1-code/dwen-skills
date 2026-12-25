@@ -1,0 +1,47 @@
+name: Windows crash hunt (temporary)
+on:
+  push:
+    branches: [windows-check]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: pwsh
+jobs:
+  hunt:
+    name: ${{ matrix.name }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Debug, options: "-c Debug" }
+          - { name: Release not trimmed, options: "-c Release -p:PublishTrimmed=false" }
+          - { name: Release trimmed, options: "-c Release" }
+    env:
+      CRASH: ${{ github.workspace }}/crash.txt
+      TIP_CALCULATOR: ${{ github.workspace }}/out/tip/TipCalculator.exe
+      TASK_LIST: ${{ github.workspace }}/out/task/TaskList.exe
+    steps:
+      - uses: actions/checkout@v7
+      - name: Record every exception
+        run: |
+          foreach ($f in "01-tip-calculator/TipCalculator", "02-task-list/TaskList") {
+            $p = "guides/windows/examples/$f/App.xaml.cs"
+            (Get-Content $p -Raw).Replace("public App() => InitializeComponent();", 'public App() { System.AppDomain.CurrentDomain.FirstChanceException += (_, e) => { try { System.IO.File.AppendAllText(System.Environment.GetEnvironmentVariable("CRASH")!, "FIRST " + System.Environment.ProcessPath + " " + e.Exception + "\n" + System.Environment.StackTrace + "\n\n"); } catch { } }; UnhandledException += (_, e) => System.IO.File.AppendAllText(System.Environment.GetEnvironmentVariable("CRASH")!, "UNHANDLED " + e.Message + " " + e.Exception + "\n\n"); InitializeComponent(); }') | Set-Content $p
+          }
+      - name: Publish
+        working-directory: guides/windows/examples
+        run: |
+          $o = "${{ matrix.options }}".Split(" ") + "-p:Platform=x64", "-p:WindowsPackageType=None", "-p:WindowsAppSDKSelfContained=true", "--self-contained"
+          dotnet publish 01-tip-calculator/TipCalculator @o -o "$env:GITHUB_WORKSPACE/out/tip"
+          dotnet publish 02-task-list/TaskList @o -o "$env:GITHUB_WORKSPACE/out/task"
+      - name: Use both apps
+        working-directory: .github/windows-checks
+        run: dotnet test --project UITests
+      - name: Show what went wrong
+        if: always()
+        run: |
+          if (Test-Path $env:CRASH) { Get-Content $env:CRASH -TotalCount 220 }
+          Get-WinEvent -LogName Application -ErrorAction SilentlyContinue | Where-Object ProviderName -In ".NET Runtime", "Application Error" | Select-Object -First 6 | Format-List ProviderName, Message
