@@ -69,6 +69,7 @@ final class TipScreenTests: XCTestCase {
         app.swipeUp()
         app.swipeUp()
         expect("935.00", in: app)
+        keepPicture("tip-calculator-large-text-total")
     }
 
     func testPassesAccessibilityAudit() throws {

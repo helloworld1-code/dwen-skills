@@ -40,7 +40,7 @@ struct ContentView: View {
             Section {
                 row("Tip", tip?.amount)
                 row("Total", tip?.total)
-                    .fontWeight(.bold)
+                    .font(.body.bold()) // A named text style grows with the text size that people choose.
             } header: {
                 heading("Result")
             }
