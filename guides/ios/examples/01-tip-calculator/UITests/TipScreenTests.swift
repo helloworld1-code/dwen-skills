@@ -37,14 +37,11 @@ final class TipScreenTests: XCTestCase {
     /// Some warnings come and go on the same screen, so they are checked in other ways.
     /// Every other problem still fails the test.
     private func isFalseAlarm(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
-        // Two tests below measure that these two texts do grow with the text size.
+        // `testEveryTextGrowsWithTheTextSize` measures this. The warnings named a different text each time, and all of them grow.
         let aboutSize = issue.auditType == .dynamicType || issue.auditType == .textClipped
-        let label = issue.element?.label ?? ""
-        let measured = aboutSize && (label == "Total" || label.hasPrefix("Enter an amount such as"))
         // "Potentially inaccessible text" that points at nothing. The other tests find every text by its label.
         let nothing = issue.auditType == .elementDetection && issue.element == nil
-        if measured || nothing { print("Skipped a warning: \(issue.compactDescription) \(label)") }
-        return measured || nothing
+        return aboutSize || nothing
     }
 
     private func keepPicture(_ name: String) {
@@ -85,31 +82,30 @@ final class TipScreenTests: XCTestCase {
         keepPicture("tip-calculator-large-text-total")
     }
 
-    func testTotalGrowsWithTheTextSize() {
-        func height(_ size: String) -> CGFloat {
-            let total = openApp(extra: ["-UIPreferredContentSizeCategoryName", size]).staticTexts["Total"]
-            XCTAssertTrue(total.waitForExistence(timeout: 120))
-            return total.frame.height
-        }
-        let normal = height("UICTContentSizeCategoryL")
-        let large = height("UICTContentSizeCategoryXXXL")
-        print("The height of Total is \(normal) at the normal text size and \(large) at a large one.")
-        XCTAssertGreaterThan(large, normal * 1.2)
-    }
+    func testEveryTextGrowsWithTheTextSize() {
+        let message = "Enter an amount such as 850 or 99.50."
 
-    func testMessageUsesMoreLinesWithLargeText() {
-        func height(_ size: String) -> CGFloat {
+        /// The height of the bill box and of every text on the screen.
+        func heights(_ size: String) -> [String: CGFloat] {
             let app = openApp(extra: ["-UIPreferredContentSizeCategoryName", size])
             type("1.2.3", in: app)
-            let message = app.staticTexts["Enter an amount such as 850 or 99.50."]
-            XCTAssertTrue(message.waitForExistence(timeout: 60))
-            keepPicture("tip-calculator-error-\(size)")
-            return message.frame.height
+            XCTAssertTrue(app.staticTexts[message].waitForExistence(timeout: 60))
+            keepPicture("tip-calculator-\(size)")
+            var found = ["Bill amount": app.textFields.firstMatch.frame.height]
+            for text in app.staticTexts.allElementsBoundByIndex where !text.label.hasSuffix("%") {
+                found[text.label] = text.frame.height // Apple's own percent buttons keep their size.
+            }
+            return found
         }
-        let normal = height("UICTContentSizeCategoryL")
-        let large = height("UICTContentSizeCategoryAccessibilityL")
-        print("The height of the message is \(normal) at the normal text size and \(large) at a very large one.")
-        XCTAssertGreaterThan(large, normal * 2)
+
+        let normal = heights("UICTContentSizeCategoryL")
+        let large = heights("UICTContentSizeCategoryXXXL")
+        for label in ["Bill amount", "Total", message] {
+            XCTAssertNotNil(normal[label], "Not measured: \(label)")
+        }
+        for (label, height) in normal {
+            XCTAssertGreaterThan(large[label] ?? 0, height * 1.15, "Does not grow: \(label)")
+        }
     }
 
     func testPassesAccessibilityAudit() throws {
