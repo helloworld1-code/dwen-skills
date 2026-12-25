@@ -41,8 +41,24 @@ public class DataTests
     [TestMethod]
     public async Task ExplainsFailures()
     {
-        Assert.AreEqual("The server answered 404.", await GitHub.DescribeAsync("https://github.com/helloworld1-code/no-such-page-here"));
+        // A small server on this computer, so a problem at a real server cannot change the result.
+        using var server = new System.Net.HttpListener();
+        server.Prefixes.Add("http://localhost:5081/");
+        server.Start();
+        var answers = Task.Run(async () =>
+        {
+            for (var i = 0; i < 2; i++)
+            {
+                var context = await server.GetContextAsync();
+                context.Response.StatusCode = context.Request.Url!.AbsolutePath == "/missing" ? 404 : 200;
+                context.Response.Close("This is not JSON."u8.ToArray(), willBlock: true);
+            }
+        });
+
+        Assert.AreEqual("The server answered 404.", await GitHub.DescribeAsync("http://localhost:5081/missing"));
+        Assert.AreEqual("The answer was not what the app expected.", await GitHub.DescribeAsync("http://localhost:5081/text"));
+        await answers;
+
         Assert.AreEqual("No connection. Try again.", await GitHub.DescribeAsync("https://no-such-server.invalid/"));
-        Assert.AreEqual("The answer was not what the app expected.", await GitHub.DescribeAsync("https://raw.githubusercontent.com/dotnet/runtime/main/README.md"));
     }
 }
