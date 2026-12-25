@@ -18,6 +18,7 @@ struct ContentView: View {
                 if tip == nil && !billText.isEmpty {
                     Label {
                         Text("Enter an amount such as 850 or \(example).")
+                            .fixedSize(horizontal: false, vertical: true) // Use more lines, never cut the text off.
                     } icon: {
                         Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red)
                     }

@@ -34,15 +34,17 @@ final class TipScreenTests: XCTestCase {
         }
     }
 
-    /// Two warnings come and go on the same screen, so they are checked in other ways.
+    /// Some warnings come and go on the same screen, so they are checked in other ways.
     /// Every other problem still fails the test.
     private func isFalseAlarm(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
-        // `testTotalGrowsWithTheTextSize` measures that this text does grow.
-        let totalSize = issue.auditType == .dynamicType && issue.element?.label == "Total"
+        // Two tests below measure that these two texts do grow with the text size.
+        let aboutSize = issue.auditType == .dynamicType || issue.auditType == .textClipped
+        let label = issue.element?.label ?? ""
+        let measured = aboutSize && (label == "Total" || label.hasPrefix("Enter an amount such as"))
         // "Potentially inaccessible text" that points at nothing. The other tests find every text by its label.
         let nothing = issue.auditType == .elementDetection && issue.element == nil
-        if totalSize || nothing { print("Skipped a warning: \(issue.compactDescription)") }
-        return totalSize || nothing
+        if measured || nothing { print("Skipped a warning: \(issue.compactDescription) \(label)") }
+        return measured || nothing
     }
 
     private func keepPicture(_ name: String) {
@@ -93,6 +95,21 @@ final class TipScreenTests: XCTestCase {
         let large = height("UICTContentSizeCategoryXXXL")
         print("The height of Total is \(normal) at the normal text size and \(large) at a large one.")
         XCTAssertGreaterThan(large, normal * 1.2)
+    }
+
+    func testMessageUsesMoreLinesWithLargeText() {
+        func height(_ size: String) -> CGFloat {
+            let app = openApp(extra: ["-UIPreferredContentSizeCategoryName", size])
+            type("1.2.3", in: app)
+            let message = app.staticTexts["Enter an amount such as 850 or 99.50."]
+            XCTAssertTrue(message.waitForExistence(timeout: 60))
+            keepPicture("tip-calculator-error-\(size)")
+            return message.frame.height
+        }
+        let normal = height("UICTContentSizeCategoryL")
+        let large = height("UICTContentSizeCategoryAccessibilityL")
+        print("The height of the message is \(normal) at the normal text size and \(large) at a very large one.")
+        XCTAssertGreaterThan(large, normal * 2)
     }
 
     func testPassesAccessibilityAudit() throws {

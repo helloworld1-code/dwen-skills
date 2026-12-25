@@ -19,6 +19,9 @@ final class TaskListScreenTests: XCTestCase {
         field.tap()
         field.typeText(title + "\n")
         expect(title)
+        // An empty box gives its hint as its value.
+        let empty = expectation(for: NSPredicate(format: "value == %@ OR value == %@", "New task", ""), evaluatedWith: field)
+        wait(for: [empty], timeout: 60)
     }
 
     /// Slow test machines can run out of time during the check. Try again then, but never hide a real problem.
@@ -66,6 +69,16 @@ final class TaskListScreenTests: XCTestCase {
         element("Delete Call home").tap()
         expect("No tasks yet.")
         expect("0 left to do")
+    }
+
+    func testKeepsEveryLetterOfFastTyping() {
+        continueAfterFailure = false
+        app.launch()
+        for title in ["Call home about the train tickets", "Buy rice, eggs, milk and bread for the week"] {
+            addTask(title)
+            element("Delete \(title)").tap()
+            expect("No tasks yet.")
+        }
     }
 
     func testPassesAccessibilityAudit() throws {

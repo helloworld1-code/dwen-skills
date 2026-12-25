@@ -1,6 +1,6 @@
 import { useSQLiteContext, type SQLiteDatabase } from 'expo-sqlite';
-import { useCallback, useEffect, useState } from 'react';
-import { AccessibilityInfo, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, type TextInputInstance, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { checkTitle, leftToDo, type Task } from './taskRules';
 import { addTask, deleteTask, listTasks, setDone } from './taskStore';
@@ -8,7 +8,9 @@ import { addTask, deleteTask, listTasks, setDone } from './taskStore';
 export function TaskScreen() {
   const db = useSQLiteContext();
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [text, setText] = useState('');
+  // The box keeps its own text. Passing `value` back to it can lose letters when someone types fast on a slow phone.
+  const box = useRef<TextInputInstance>(null);
+  const typed = useRef('');
   const [message, setMessage] = useState('');
 
   const reload = useCallback(async () => {
@@ -47,7 +49,10 @@ export function TaskScreen() {
       setMessage(checked.error);
       return;
     }
-    if (await save((db) => addTask(db, checked.title))) setText('');
+    if (await save((db) => addTask(db, checked.title))) {
+      typed.current = '';
+      box.current?.clear();
+    }
   }
 
   return (
@@ -57,16 +62,15 @@ export function TaskScreen() {
 
         <TextInput
           accessibilityLabel="New task"
-          onChangeText={setText}
-          // Use the text in the box: after fast typing, `text` can still be a few letters behind.
+          onChangeText={(text) => { typed.current = text; }}
           onSubmitEditing={(event) => add(event.nativeEvent.text)}
           placeholder="New task"
           placeholderTextColor="#5b6470"
+          ref={box}
           returnKeyType="done"
           style={styles.input}
-          value={text}
         />
-        <Pressable accessibilityRole="button" onPress={() => add(text)} style={styles.addButton}>
+        <Pressable accessibilityRole="button" onPress={() => add(typed.current)} style={styles.addButton}>
           <Text style={styles.addText}>Add task</Text>
         </Pressable>
 
