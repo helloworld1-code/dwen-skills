@@ -1,0 +1,42 @@
+<Page x:Class="PageCode.Samples"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PageCode">
+<StackPanel>
+<Grid ColumnSpacing="8">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    <TextBox Header="Search" />
+    <Button Grid.Column="1" VerticalAlignment="Bottom" Content="Find" />
+</Grid>
+
+<Button Command="{x:Bind Counter.AddCommand}" Content="{x:Bind Counter.Label, Mode=OneWay}" />
+
+<ListView ItemsSource="{x:Bind Recipes}">
+    <ListView.ItemTemplate>
+        <DataTemplate x:DataType="local:Recipe">
+            <TextBlock Text="{x:Bind Name}" TextWrapping="Wrap" />
+        </DataTemplate>
+    </ListView.ItemTemplate>
+</ListView>
+
+<NavigationView IsSettingsVisible="False" SelectionChanged="Menu_SelectionChanged">
+    <NavigationView.MenuItems>
+        <NavigationViewItem Content="Recipes" Tag="Recipes" />
+        <NavigationViewItem Content="About" Tag="About" />
+    </NavigationView.MenuItems>
+    <Frame x:Name="MenuFrame" />
+</NavigationView>
+
+<Border Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+    <TextBlock Foreground="{ThemeResource TextFillColorPrimaryBrush}" Text="I follow light and dark mode" />
+</Border>
+
+<StackPanel Spacing="8">
+    <Button x:Name="CountButton" Click="CountButton_Click" Content="Count prime numbers" />
+    <TextBlock x:Name="ResultText" />
+</StackPanel>
+</StackPanel>
+</Page>

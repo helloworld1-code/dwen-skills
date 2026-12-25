@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, windows-check]
     paths: &paths
-      - "guides/windows/examples/**"
+      - "guides/windows/**"
       - ".github/windows-checks/**"
       - ".github/workflows/windows-check.yml"
   pull_request:
@@ -68,6 +68,12 @@ jobs:
           dotnet publish 01-tip-calculator/TipCalculator @options -o "$env:GITHUB_WORKSPACE/out/tip"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet publish 02-task-list/TaskList @options -o "$env:GITHUB_WORKSPACE/out/task"
+      - name: Close the first-time setup screen of Windows
+        run: |
+          # GitHub's Arm computers can start with this screen on top. It would catch the typed keys.
+          Get-Process | Where-Object MainWindowTitle | Format-Table Name, MainWindowTitle
+          Get-Process -Name WWAHost, CloudExperienceHost*, UserOOBEBroker, WebExperienceHostApp -ErrorAction SilentlyContinue |
+            ForEach-Object { "Closing $($_.Name)"; Stop-Process $_ -Force }
       - name: Use both apps, and check accessibility
         working-directory: .github/windows-checks
         run: dotnet test --project UITests
@@ -122,3 +128,42 @@ jobs:
           Get-ChildItem -Recurse -File | Where-Object FullName -NotMatch "\\(bin|obj)\\" | Resolve-Path -Relative
           Get-Content *.csproj
           dotnet build
+      - uses: actions/checkout@v7
+        with:
+          path: guide
+      - name: Start both apps the way the guide says
+        run: |
+          reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f
+          foreach ($app in @{ Folder = "MyWinUIApp"; Name = "MyWinUIApp" },
+                           @{ Folder = "guide/guides/windows/examples/01-tip-calculator/TipCalculator"; Name = "TipCalculator" },
+                           @{ Folder = "guide/guides/windows/examples/02-task-list/TaskList"; Name = "TaskList" }) {
+            Push-Location $app.Folder
+            winapp run --detach
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            Start-Sleep 10
+            Get-Process $app.Name -ErrorAction Stop | Format-List Name, MainWindowTitle, Path
+            Stop-Process -Name $app.Name
+            Pop-Location
+          }
+
+  pages:
+    name: Code on the pages
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: .github/windows-checks/PageCode
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the C# basics, and compare what they print
+        working-directory: .github/windows-checks/PageCode/Basics
+        run: |
+          $printed = dotnet run basics.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $printed
+          $different = Compare-Object (Get-Content expected.txt) $printed
+          if ($different) { $different | Format-Table; exit 1 }
+      - name: Build the WinUI pieces
+        run: dotnet build Window
+      - name: Save a setting, and ask GitHub
+        run: dotnet test --project Data

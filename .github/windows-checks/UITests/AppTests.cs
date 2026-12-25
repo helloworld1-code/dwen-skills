@@ -55,7 +55,7 @@ public class AppTests
             app.Find("Buy rice", ControlType.CheckBox);
 
             // The second task uses the keyboard only.
-            box.Focus();
+            app.Focus(box);
             Keyboard.Type("Call home");
             Keyboard.Press(VirtualKeyShort.ENTER);
             app.Find("Call home", ControlType.CheckBox);

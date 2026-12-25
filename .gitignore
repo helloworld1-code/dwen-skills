@@ -51,3 +51,8 @@ obj/
 .vs/
 *.pfx
 *.msix
+.github/windows-checks/PageCode/Basics/
+.github/windows-checks/PageCode/Data/Code.cs
+.github/windows-checks/PageCode/Window/Samples.xaml
+.github/windows-checks/PageCode/Window/Samples.xaml.cs
+.github/windows-checks/PageCode/Window/Types.cs

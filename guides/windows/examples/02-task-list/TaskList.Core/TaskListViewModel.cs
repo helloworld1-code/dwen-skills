@@ -40,12 +40,12 @@ public partial class TaskListViewModel(ITaskStore store) : ObservableObject
         var title = NewTitle.Trim();
         if (title.Length == 0)
         {
-            Message = "Write a task first.";
+            Explain("Write a task first.");
             return;
         }
         if (title.Length > MaxTitle)
         {
-            Message = $"Use {MaxTitle} characters or fewer.";
+            Explain($"Use {MaxTitle} characters or fewer.");
             return;
         }
 
@@ -74,6 +74,13 @@ public partial class TaskListViewModel(ITaskStore store) : ObservableObject
         LeftToDo = $"{Tasks.Count(task => !task.IsDone)} left to do";
     }
 
+    /// <summary>Emptying the message first closes and reopens the bar, so screen readers read it every time.</summary>
+    private void Explain(string problem)
+    {
+        Message = "";
+        Message = problem;
+    }
+
     private bool Try(string problem, Action change)
     {
         try
@@ -84,7 +91,7 @@ public partial class TaskListViewModel(ITaskStore store) : ObservableObject
         }
         catch (Exception error) when (error is SqliteException or IOException or UnauthorizedAccessException)
         {
-            Message = problem;
+            Explain(problem);
             return false;
         }
     }

@@ -55,6 +55,15 @@ public sealed class RunningApp : IDisposable
     public AutomationElement Find(string name, ControlType type) =>
         Patiently(() => Window.FindFirstDescendant(c => c.ByName(name).And(c.ByControlType(type))), $"find the {type} \"{name}\"");
 
+    /// <summary>Typed keys go to the window in front, so this makes sure that it is ours.</summary>
+    public void Focus(AutomationElement element) => Patiently(() =>
+    {
+        Window.SetForeground();
+        element.Focus();
+        Thread.Sleep(200);
+        return element.Properties.HasKeyboardFocus.Value;
+    }, "bring the app to the front");
+
     public void WaitForText(string text) => Find(text, ControlType.Text);
 
     public void WaitUntilGone(string name, ControlType type) =>
