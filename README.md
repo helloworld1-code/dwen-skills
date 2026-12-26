@@ -23,7 +23,7 @@ Step-by-step development guides, with example projects you can run. Installable 
 | Guide | Status |
 |---|---|
 | [Web](guides/web/README.md) | Ready |
-| [iOS](guides/ios/README.md) | Ready. Not yet run on an iPhone |
+| [iOS](guides/ios/README.md) | Ready. Run in Apple's iPhone simulator, not yet on a real iPhone |
 | [Android](guides/android/README.md) | Ready. Not yet run on a real phone |
 | [Windows](guides/windows/README.md) | Ready. Run on GitHub's Windows computers, not yet on an ordinary PC |
 | macOS | Planned |

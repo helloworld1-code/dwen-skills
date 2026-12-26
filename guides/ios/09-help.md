@@ -11,6 +11,8 @@ Fixes for common errors, and what to learn next.
 | Problem | Try this |
 |---|---|
 | `xcodebuild` requires Xcode ![](../assets/icons/circle-check.svg) | Your Mac is using the Command Line Tools. Install Xcode, then [point your Mac at it](01-setup.md#install-the-tools) |
+| Plugin for `SwiftUIMacros` not found ![](../assets/icons/circle-check.svg) | You have version 27 of the Command Line Tools without Xcode. Install Xcode, or on an Intel Mac version 26.6 or older of the tools |
+| `no such module 'Testing'` ![](../assets/icons/circle-check.svg) | This happened with version 26 of the Command Line Tools. Use the [longer command](#tests-without-xcode-on-version-26) |
 | Plugin for `SwiftDataMacros` not found ![](../assets/icons/circle-check.svg) | SwiftData needs the full Xcode. The Command Line Tools are not enough |
 | The first `swift run` seems stuck ![](../assets/icons/circle-check.svg) | Wait. The first build took over 5 minutes on an old, busy Mac |
 | The App Store will not install Xcode | Your macOS is too old, or your Mac has Intel. [Find the right version](01-setup.md#pick-your-device) |
@@ -19,7 +21,16 @@ Fixes for common errors, and what to learn next.
 | The bundle identifier is not available | Someone else uses it. Choose a more personal one |
 | Developer Mode is not in Settings | Connect the iPhone to your Mac and open Xcode first |
 | Your app stopped opening after a week | A free account's app lasts 7 days. Run it from Xcode again |
-| Xcode does not support the iPhone's iOS version | The iPhone is newer than your Xcode. Update Xcode, or use a simulator |
+| Xcode does not support the iPhone's iOS version | The iPhone is newer than your Xcode. Update Xcode, or use a simulator. An Intel Mac cannot go past Xcode 26.6, so use the simulator there |
+
+### Tests without Xcode, on version 26
+
+![](../assets/icons/circle-check.svg) The test library is there, but Swift did not find it. This command says where it is. It worked on GitHub's Mac with macOS 26, in two similar projects:
+
+```bash
+F=/Library/Developer/CommandLineTools/Library/Developer
+swift test -Xswiftc -F$F/Frameworks -Xlinker -F$F/Frameworks -Xlinker -rpath -Xlinker $F/Frameworks -Xlinker -rpath -Xlinker $F/usr/lib
+```
 
 ## Expo
 
@@ -29,6 +40,7 @@ Fixes for common errors, and what to learn next.
 | Expo Go asks you to sign in | Sign in to the same account in the app and with `npx expo login` |
 | The project uses a different SDK than Expo Go | Update Expo Go. If the project is older, [upgrade it](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/) |
 | Packages do not fit together | Run `npx expo install --check` |
+| Unable to install the CocoaPods CLI | Install [Homebrew](https://brew.sh), run `brew install cocoapods`, then try `npx expo run:ios` again |
 | Old code still shows | Stop the project and run `npx expo start --clear` |
 | A test says it took too long ![](../assets/icons/circle-check.svg) | React Native is slow to load the first time. This project allows 30 seconds |
 | `npm install` reports moderate problems ![](../assets/icons/circle-check.svg) | On the day of testing there were 3, all in one build tool. `npm audit fix --force` offered to install Expo 52, which would break this project. Wait for an Expo update |

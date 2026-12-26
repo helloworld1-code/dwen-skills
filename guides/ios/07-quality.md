@@ -4,7 +4,7 @@ Previous: [Save and load data](06-data.md) · [All pages](README.md) · Next: [P
 
 Find problems before other people do.
 
-**On this page:** [Automated tests](#automated-tests) · [Test on a real iPhone](#test-on-a-real-iphone) · [Find a bug](#find-a-bug) · [Accessibility](#accessibility) · [Speed](#speed) · [Privacy](#privacy) · [Security](#security)
+**On this page:** [Automated tests](#automated-tests) · [Let GitHub test it](#let-github-test-it) · [Test on a real iPhone](#test-on-a-real-iphone) · [Find a bug](#find-a-bug) · [Accessibility](#accessibility) · [Speed](#speed) · [Privacy](#privacy) · [Security](#security)
 
 ## Automated tests
 
@@ -26,7 +26,17 @@ A test runs a piece of your code and checks the answer. Test the rules first: ma
 | A screen | A UI test, with XCUIAutomation | React Native Testing Library |
 | How to run | `swift test`, or **Command + U** in Xcode | `npm test` |
 
+In Project 1 these are two different sets. `swift test` runs the maths tests, and **Command + U** in `TipCalculator.xcodeproj` runs the screen tests. Run both.
+
 **XCTest** is Apple's older test tool. It still works, and Apple still recommends it for speed tests. From Xcode 27.3, UI tests can use Swift Testing too. In older versions, use XCTest for those ([release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)).
+
+## Let GitHub test it
+
+![](../assets/icons/circle-check.svg) GitHub can build your app on its Macs and use it in the iPhone simulator each time you push. That is free for public repositories ([GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions)). It also works if you have no Mac.
+
+This guide does that with both example apps. As a start, look at [`ios-check.yml`](../../.github/workflows/ios-check.yml), the folder [`ios-checks`](../../.github/ios-checks) and [`TipScreenTests.swift`](examples/01-tip-calculator/UITests/TipScreenTests.swift). The tests look for the words of these two apps, so write your own.
+
+**What these tests taught us:** a machine can also check accessibility, with `performAccessibilityAudit()`. It found headings that were too faint in the tip calculator, and they were fixed. It also gave warnings that came and went on the same screen. Look at each one before you change your code or ignore it.
 
 ## Test on a real iPhone
 

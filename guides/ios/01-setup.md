@@ -23,7 +23,7 @@ Open yours:
 <details>
 <summary><strong>Mac with Apple silicon (M1 or newer)</strong></summary>
 
-**You can do everything in this guide.** This part comes from official pages and was not run on Apple silicon.
+**You can do everything in this guide.** Both example apps were built and tested on GitHub's Macs with Apple silicon. The steps inside Xcode come from official pages.
 
 - **Update macOS first.** The current Xcode needs macOS 26.6 or newer. Every Mac with Apple silicon can run macOS 27 ([Apple](https://www.apple.com/os/macos/)).
 - **Storage:** Xcode's download is about 3.2 GB, and the iPhone simulator is a separate download. Apple gives no total. I suggest keeping at least 40 GB free, which is my own estimate.
@@ -43,18 +43,20 @@ Learning and testing on your own iPhone are not affected by that rule.
 |---|---|---|
 | MacBook Pro 16-inch (2019), MacBook Pro 13-inch with four ports (2020), iMac 27-inch (2020), Mac Pro (2019) | 26 | 26.6 |
 | MacBook Pro 2018 to 2020 (other models), MacBook Air 2020, iMac 2019, iMac Pro 2017, Mac mini 2018 | 15 | 26.3 |
-| MacBook Pro 2017, MacBook Air 2019 and older | 14 or older | None that Apple still accepts for uploads |
+| MacBook Air 2018 and 2019 | 14 | 16.2. Too old for uploads. It may open Project 1, but this was not tested |
+| MacBook Pro 2017, MacBook 2017, iMac 2017 | 13 | 15.2. Too old for uploads and for Project 1 |
 
-Sources: Apple's lists for macOS [26](https://support.apple.com/en-us/122867) and [15](https://support.apple.com/en-us/120282). Apple does not name a last Xcode for Intel. This table comes from combining those lists with the Xcode requirements.
+Sources: Apple's lists for macOS [26](https://support.apple.com/en-us/122867), [15](https://support.apple.com/en-us/120282), [14](https://support.apple.com/en-us/105113) and [13](https://support.apple.com/en-us/102861). Apple does not name a last Xcode for Intel. This table comes from combining those lists with the Xcode requirements.
 
 **What works on an Intel Mac**
 
 | Task | Works? |
 |---|---|
-| Write and test Swift, and run Project 1 as a Mac app | Yes, without Xcode, on macOS 14 or newer. A MacBook Pro 2017 officially stops before that. Tested on macOS 15 ![](../assets/icons/circle-check.svg) |
-| Run Project 1 on an iPhone | Yes, with an Xcode from the table ![](../assets/icons/book-open.svg) |
+| Write and test Swift, and run Project 1 as a Mac app | Yes, on macOS 14 or newer, without Xcode if your Command Line Tools are version 26.6 or older. A MacBook Pro 2017 officially stops before macOS 14. Tested on macOS 15 ![](../assets/icons/circle-check.svg) |
+| Run Project 1 in the iPhone simulator | Yes, with an Xcode from the first two rows. Tested with Xcode 26.3 on macOS 15 ![](../assets/icons/circle-check.svg) |
+| Run Project 1 on a real iPhone | Yes, if that Xcode supports your iPhone's iOS version. An iPhone with iOS 27 may be too new for Xcode 26. If so, use the simulator ![](../assets/icons/book-open.svg) |
 | Run Project 2 on an iPhone with the Expo Go app | Yes, without Xcode ![](../assets/icons/book-open.svg) |
-| Build an Expo app on this Mac | Only with Xcode 26.4 or newer, so macOS 26 is needed ([Expo](https://docs.expo.dev/versions/latest/)) |
+| Build an Expo app on this Mac | Only with Xcode 26.4 or newer, so macOS 26 is needed ([Expo](https://docs.expo.dev/versions/latest/)). Tested with Xcode 26.6 ![](../assets/icons/circle-check.svg) |
 | Build an app in the cloud | Yes, see [Put it on the App Store](08-publish.md#build-without-a-new-mac) ![](../assets/icons/book-open.svg) |
 
 **What to do**
@@ -102,7 +104,7 @@ Get only the row for your path.
 | iOS platform, inside Xcode | The iPhone simulator, and the parts needed to build for iOS | Everyone who uses Xcode | Free |
 | ![](../assets/icons/logos/swift.svg) Command Line Tools | Swift, Git and the Mac parts of SwiftUI, without Xcode | Macs without Xcode | Free |
 | ![](../assets/icons/logos/nodejs.svg) [Node.js 26 LTS](https://nodejs.org/en/download) | Runs the Expo tools | Project 2 | Free |
-| ![](../assets/icons/logos/vscode.svg) [Visual Studio Code](https://code.visualstudio.com/) | Code editor | Project 2, or Swift without Xcode | Free |
+| ![](../assets/icons/logos/vscode.svg) [Visual Studio Code](https://code.visualstudio.com/) | Code editor | Project 2, or Swift without Xcode. New versions need macOS 15 or newer | Free |
 | ![](../assets/icons/logos/expo.svg) [Expo Go](https://apps.apple.com/us/app/expo-go/id982107779) | Opens your Expo project on an iPhone. Needs iOS 16.4 or newer | Project 2 | Free |
 | Apple Account | Signing in to Xcode | Running a Swift app on your own iPhone | Free |
 | [Apple Developer Program](https://developer.apple.com/programs/) | TestFlight and the App Store | Only when you publish | 99 USD a year |
@@ -114,7 +116,7 @@ Get only the row for your path.
 ### ![](../assets/icons/logos/xcode.svg) Xcode ![](../assets/icons/book-open.svg)
 
 1. **Current Xcode:** open the Mac App Store, search for **Xcode** and choose **Get**.
-   **Older Xcode:** sign in to [Apple's downloads page](https://developer.apple.com/download/all/) with a free Apple Account and choose the version from the table above.
+   **Older Xcode:** sign in to [Apple's downloads page](https://developer.apple.com/download/all/) with a free Apple Account and choose the version from the table above. Double-click the downloaded `.xip` file and wait while it unpacks. Then drag Xcode into your **Applications** folder.
 2. Open Xcode once. Accept the licence and let it finish installing.
 3. Open **Xcode**, **Settings**, **Components** and get the **iOS** platform. You cannot build an iPhone app until it is installed ([Apple](https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components)).
 4. Check it in the Terminal app:
@@ -146,6 +148,8 @@ swift --version
 ```
 
 This gives you Swift and the Mac parts of SwiftUI. It does not include the iPhone simulator or anything that builds for an iPhone.
+
+**Version 27 of these tools cannot build SwiftUI by itself.** It stops with `plugin for module 'SwiftUIMacros' not found`. ![](../assets/icons/circle-check.svg) On a Mac with Apple silicon, install Xcode. On an Intel Mac, get version 26.6 or older from [Apple's downloads page](https://developer.apple.com/download/all/).
 
 ### ![](../assets/icons/logos/nodejs.svg) Node.js, for Project 2
 

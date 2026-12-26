@@ -8,9 +8,9 @@ Run a task list on your iPhone from a Mac, Windows or Linux computer. No Xcode n
 
 ## How it works
 
-<img src="../assets/screens/ios-task-app.png" alt="Task list with two finished tasks, two open tasks and the text 2 left to do, at phone size" width="280">
+<img src="../assets/screens/ios-task-app.png" alt="Task list on an iPhone with one finished task, one open task and the text 1 left to do" width="280">
 
-The picture shows the app in a browser at phone size.
+The picture comes from the iPhone simulator.
 
 - **React Native** lets you write phone apps with React. It draws real iPhone controls, not a web page.
 - **Expo** is a set of tools around React Native. It starts, tests and builds your app.
@@ -80,7 +80,13 @@ npm start
 npx expo start --tunnel
 ```
 
-**Have a Mac with Xcode?** Press **i** in the terminal to open the app in the iPhone simulator instead.
+**Have a Mac with Xcode?** Press **i** in the terminal to open the app in the iPhone simulator instead. ![](../assets/icons/book-open.svg)
+
+You can also build your own copy of the app and run it there, without Expo Go. You need Xcode 26.4 or newer, and **CocoaPods**, a tool that adds the native packages. To get it, install [Homebrew](https://brew.sh), then run `brew install cocoapods`. The first build is slow: ![](../assets/icons/book-open.svg)
+
+```bash
+npx expo run:ios
+```
 
 **About Expo's setup page:** on the day this was checked, one Expo page said that Expo Go on an iPhone needs a paid Apple membership. Other Expo pages say to install it from the App Store, and the App Store lists it for SDK 58. Try the free App Store version first.
 
@@ -91,7 +97,7 @@ npx expo start --tunnel
 | Command | What it checks |
 |---|---|
 | `npm run typecheck` | The types in the code |
-| `npm test` | 11 automated tests for the rules, the database and the screen |
+| `npm test` | 12 automated tests for the rules, the database and the screen |
 | `npx expo-doctor` | That the package versions fit together |
 | `npm run bundle:ios` | That all the code can be packed for iPhone. It does not make an app you can install |
 

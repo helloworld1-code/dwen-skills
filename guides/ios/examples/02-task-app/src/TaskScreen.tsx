@@ -41,8 +41,8 @@ export function TaskScreen() {
     }
   }
 
-  async function add() {
-    const checked = checkTitle(text);
+  async function add(title: string) {
+    const checked = checkTitle(title);
     if ('error' in checked) {
       setMessage(checked.error);
       return;
@@ -58,14 +58,15 @@ export function TaskScreen() {
         <TextInput
           accessibilityLabel="New task"
           onChangeText={setText}
-          onSubmitEditing={add}
+          // Use the text in the box: after fast typing, `text` can still be a few letters behind.
+          onSubmitEditing={(event) => add(event.nativeEvent.text)}
           placeholder="New task"
           placeholderTextColor="#5b6470"
           returnKeyType="done"
           style={styles.input}
           value={text}
         />
-        <Pressable accessibilityRole="button" onPress={add} style={styles.addButton}>
+        <Pressable accessibilityRole="button" onPress={() => add(text)} style={styles.addButton}>
           <Text style={styles.addText}>Add task</Text>
         </Pressable>
 

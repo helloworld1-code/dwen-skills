@@ -2,14 +2,16 @@
 
 Build an iPhone app with Swift, build another one from any computer, then learn how to put an app on the App Store.
 
-**Last checked:** December 24, 2026 · **Level:** beginner to intermediate · **Cost to learn:** free · **Cost to publish:** 99 USD a year
+**Last checked:** December 26, 2026 · **Level:** beginner to intermediate · **Cost to learn:** free · **Cost to publish:** 99 USD a year
+
+**"iOS development" is an independent guide and has not been authorized, sponsored, or otherwise approved by Apple Inc.**
 
 How to read the labels in this guide:
 
 - ![](../assets/icons/circle-check.svg) **Run:** I ran this on a real machine. [What was tested](10-tested.md#what-was-tested) says which one.
 - ![](../assets/icons/book-open.svg) **From official docs, not run:** taken from the linked official page, but not tried here.
 
-**Please know this first:** the example code was run on a Mac and in automated tests, but **not yet on an iPhone or in Apple's iPhone simulator**. The Mac used is too old for the current Xcode. Steps that need one are marked as not run.
+**Please know this first:** both example apps were built with Xcode on GitHub's Macs and used by automated tests in Apple's **iPhone simulator**. They were **not yet run on a real iPhone**, and nobody clicked through the steps inside Xcode. Those steps are marked as not run.
 
 ## Which path is yours?
 
@@ -57,9 +59,13 @@ There are two good ways to make an iPhone app. This guide teaches both, because 
 
 | Tip calculator (Swift) | Task list (Expo) |
 |---|---|
-| <img src="../assets/screens/ios-tip-calculator.png" alt="Tip calculator with a bill of 850, a 10 percent tip of 85.00 and a total of 935.00, shown as a Mac window" width="420"> | <img src="../assets/screens/ios-task-app.png" alt="Task list with two finished tasks, two open tasks and the text 2 left to do, at phone size" width="260"> |
-| [Build it](03-first-app.md). The picture shows it running on a Mac. | [Run it](04-expo.md). The picture shows it in a browser at phone size. |
+| <img src="../assets/screens/ios-tip-calculator.png" alt="Tip calculator on an iPhone with a bill of 850, a 10 percent tip of 85.00 and a total of 935.00" width="260"> | <img src="../assets/screens/ios-task-app.png" alt="Task list on an iPhone with one finished task, one open task and the text 1 left to do" width="260"> |
+| [Build it](03-first-app.md) | [Run it](04-expo.md) |
 
-On an iPhone, the same code uses iPhone controls, so it will look a little different.
+Both pictures come from Apple's iPhone simulator.
 
 The finished code for both is in [`examples/`](examples/).
+
+---
+
+Apple, iPhone, iPad, Mac, macOS, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries.
