@@ -92,8 +92,11 @@ final class TipScreenTests: XCTestCase {
             XCTAssertTrue(app.staticTexts[message].waitForExistence(timeout: 60))
             keepPicture("tip-calculator-\(size)")
             var found = ["Bill amount": app.textFields.firstMatch.frame.height]
-            for text in app.staticTexts.allElementsBoundByIndex where !text.label.hasSuffix("%") {
-                found[text.label] = text.frame.height // Apple's own percent buttons keep their size.
+            for text in app.staticTexts.allElementsBoundByIndex {
+                let label = text.label
+                // Empty texts show nothing, and Apple's own percent buttons keep their size.
+                if label.isEmpty || label.hasSuffix("%") { continue }
+                found[label] = text.frame.height
             }
             return found
         }
@@ -104,7 +107,8 @@ final class TipScreenTests: XCTestCase {
             XCTAssertNotNil(normal[label], "Not measured: \(label)")
         }
         for (label, height) in normal {
-            XCTAssertGreaterThan(large[label] ?? 0, height * 1.15, "Does not grow: \(label)")
+            // Points, not percent: some of these are whole rows, and the space around their text stays the same.
+            XCTAssertGreaterThan(large[label] ?? 0, height + 3, "Does not grow: \(label)")
         }
     }
 
