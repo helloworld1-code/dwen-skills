@@ -28,6 +28,10 @@ Step-by-step development guides, with example projects you can run. Installable 
 
 **[Read the Linux development guide](guides/linux/README.md).** It covers Python, GTK 4 and libadwaita on Ubuntu, Debian, Fedora and Arch, ways to get Linux on a Windows PC, Mac, Raspberry Pi or Chromebook, two projects, saving data, testing, and sharing your app as a Flatpak. It is an independent guide.
 
+[![Game development guide](guides/assets/game-title.jpg)](guides/game/README.md)
+
+**[Read the game development guide](guides/game/README.md).** It covers Godot and how it compares with Unity, Unreal, Phaser and Babylon.js, two small games, and how to bring a game to browsers, phones, computers, Steam Deck, consoles and stores, with their costs and rules. It is an independent guide.
+
 | Guide | Status |
 |---|---|
 | [Web](guides/web/README.md) | Ready |
@@ -36,9 +40,9 @@ Step-by-step development guides, with example projects you can run. Installable 
 | [Windows](guides/windows/README.md) | Ready. Run on GitHub's Windows computers, not yet on an ordinary PC |
 | [macOS](guides/macos/README.md) | Ready. Used on one Intel Mac, and built on GitHub's Macs. Not yet used by hand on macOS 26 or 27 |
 | [Linux](guides/linux/README.md) | Written from official documentation. The app windows have not been run on Linux yet |
-| Game | Planned |
+| [Game](guides/game/README.md) | Both example games were tested on an Intel Mac and in a Chromium browser. The other devices and stores were checked only against official pages |
 
-Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested), [Android](guides/android/10-tested.md#what-was-tested), [Windows](guides/windows/10-tested.md#what-was-tested), [macOS](guides/macos/10-tested.md#what-was-tested) and [Linux](guides/linux/10-tested.md#what-was-tested).
+Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested), [Android](guides/android/10-tested.md#what-was-tested), [Windows](guides/windows/10-tested.md#what-was-tested), [macOS](guides/macos/10-tested.md#what-was-tested), [Linux](guides/linux/10-tested.md#what-was-tested) and [game](guides/game/22-tested.md#what-was-tested).
 
 ## Example projects
 
@@ -56,6 +60,8 @@ Each guide marks what was run on a real machine and what comes from official doc
 | [Task list for Mac](guides/macos/examples/02-task-list) | Swift, SwiftUI and SQLite, with tests | [Follow page 4 of the macOS guide](guides/macos/04-task-list.md) |
 | [Tip calculator for Linux](guides/linux/examples/01-tip-calculator) | Python and GTK 4, with tests | [Follow page 3 of the Linux guide](guides/linux/03-first-app.md) |
 | [Task list for Linux](guides/linux/examples/02-task-list) | Python, GTK 4 and SQLite, with tests | [Follow page 4 of the Linux guide](guides/linux/04-task-list.md) |
+| [Five Taps](guides/game/examples/01-five-taps) | Godot and GDScript, with tests | [Follow page 1 of the game guide](guides/game/01-engines.md#project-1-five-taps) |
+| [Star Catcher](guides/game/examples/02-star-catcher) | Godot and GDScript, with sounds, a saved record and tests | [Follow page 20 of the game guide](guides/game/20-production.md#build-star-catcher) |
 
 To start the web task app, from the main folder of this repository:
 
@@ -72,4 +78,4 @@ Then open the address shown in the terminal.
 
 The guides and code are under the [MIT License](LICENSE).
 
-The logos and icons come from other projects: [Devicon](https://devicon.dev/) ([MIT](guides/assets/icons/LICENSE-devicon.txt)), [Simple Icons](https://simpleicons.org/) (CC0) and [Lucide](https://lucide.dev/) ([ISC](guides/assets/icons/LICENSE-lucide.txt)). Logos are trademarks of their owners and are used only to name each technology. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries. Tux was drawn by Larry Ewing (lewing@isc.tamu.edu) with The GIMP.
+The logos and icons come from other projects: [Devicon](https://devicon.dev/) ([MIT](guides/assets/icons/LICENSE-devicon.txt)), [Simple Icons](https://simpleicons.org/) (CC0) and [Lucide](https://lucide.dev/) ([ISC](guides/assets/icons/LICENSE-lucide.txt)). Logos are trademarks of their owners and are used only to name each technology. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries. Tux was drawn by Larry Ewing (lewing@isc.tamu.edu) with The GIMP. The credits for the game banners are at the end of the [game guide](guides/game/README.md).
