@@ -55,6 +55,23 @@ struct TaskListTests {
         list.delete(1)
         #expect(list.tasks.count == 1)
     }
+
+    @Test func neverHidesTasksThatItCouldNotRead() {
+        add("Buy rice")
+        store.isBroken = true
+        let list = TaskList(store: store)
+        list.load()
+        #expect(!list.isLoaded)
+        #expect(list.message == "The list could not be opened.")
+
+        // Adding a task tries to open the list again first.
+        list.newTitle = "Call home"
+        list.add()
+        #expect(list.newTitle == "Call home")
+        store.isBroken = false
+        list.add()
+        #expect(list.tasks.map(\.title) == ["Buy rice", "Call home"])
+    }
 }
 
 /// Uses a real database file in a temporary folder.
@@ -85,7 +102,10 @@ private final class PretendStore: TaskStoring {
     var rows: [TaskItem] = []
     var isBroken = false
 
-    func all() -> [TaskItem] { rows }
+    func all() throws -> [TaskItem] {
+        try check()
+        return rows
+    }
 
     func add(_ title: String) throws -> TaskItem {
         try check()

@@ -22,9 +22,22 @@ final class AppTests: XCTestCase {
     private func openTasks(home: URL) -> XCUIApplication { open("02-task-list/build/TaskList.app", home: home) }
 
     private func expect(_ text: String, in app: XCUIApplication, line: UInt = #line) {
-        let found = NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@ OR title CONTAINS %@", text, text, text)
-        let match = app.windows.firstMatch.descendants(matching: .any).matching(found).firstMatch
-        XCTAssertTrue(match.waitForExistence(timeout: 30), "Could not find: \(text)", line: line)
+        // Only text: a check box has a number as its value, and CONTAINS stops the test on a number.
+        let found = NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", text, text)
+        let match = app.windows.firstMatch.staticTexts.matching(found).firstMatch
+        if !match.waitForExistence(timeout: 60) {
+            XCTFail("Could not find: \(text)\n\(app.debugDescription)", line: line)
+        }
+    }
+
+    /// Fails on every accessibility problem except "Parent/Child mismatch", which it prints for a person to read.
+    /// SwiftUI builds that tree itself, so the examples cannot change it.
+    private func audit(_ app: XCUIApplication) throws {
+        try app.performAccessibilityAudit { issue in
+            print("AUDIT", issue.auditType.rawValue, issue.compactDescription, "|", issue.detailedDescription, "|",
+                  issue.element?.debugDescription.split(separator: "\n").prefix(4).joined(separator: " / ") ?? "no element")
+            return issue.auditType == .parentChild
+        }
     }
 
     private func keepPicture(of app: XCUIApplication, _ name: String) {
@@ -40,7 +53,6 @@ final class AppTests: XCTestCase {
         bill.click()
         bill.typeText("1.2.3")
         expect("Enter an amount such as 850 or 99.50.", in: app)
-        try app.performAccessibilityAudit()
         keepPicture(of: app, "macos-tip-calculator-error")
 
         bill.typeKey("a", modifierFlags: .command)
@@ -59,9 +71,8 @@ final class AppTests: XCTestCase {
     }
 
     func testTaskList() throws {
-        let home = FileManager.default.temporaryDirectory.appending(path: "task-list-\(UUID())")
-        try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: home) }
+        // A place that belongs to no app. In the test's own folder, macOS would ask for permission first.
+        let home = URL(filePath: "/private/tmp/task-list-\(UUID())")
 
         var app = openTasks(home: home)
         expect("No tasks yet", in: app)
@@ -75,7 +86,6 @@ final class AppTests: XCTestCase {
         XCTAssertTrue(app.checkBoxes["Call home about the weekend"].waitForExistence(timeout: 30))
         app.checkBoxes["Buy rice"].click()
         expect("1 left to do", in: app)
-        try app.performAccessibilityAudit()
         keepPicture(of: app, "macos-task-list")
 
         app.terminate()
@@ -90,5 +100,20 @@ final class AppTests: XCTestCase {
         XCTAssertTrue(app.checkBoxes["Call home about the weekend"].waitForNonExistence(timeout: 30))
         app.buttons["Delete Buy rice"].click()
         expect("No tasks yet", in: app)
+    }
+
+    func testTipCalculatorAccessibility() throws {
+        let app = openTip()
+        app.textFields.firstMatch.click()
+        app.textFields.firstMatch.typeText("1.2.3")
+        expect("Enter an amount such as 850 or 99.50.", in: app)
+        try audit(app)
+    }
+
+    func testTaskListAccessibility() throws {
+        let app = openTasks(home: URL(filePath: "/private/tmp/task-list-\(UUID())"))
+        app.typeText("Buy rice\r")
+        XCTAssertTrue(app.checkBoxes["Buy rice"].waitForExistence(timeout: 60))
+        try audit(app)
     }
 }

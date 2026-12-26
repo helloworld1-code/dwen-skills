@@ -34,6 +34,8 @@ git clone https://github.com/helloworld1-code/dwen-skills.git
 
 **In Terminal** ![](../assets/icons/circle-check.svg)
 
+Terminal starts in your home folder. If you downloaded the ZIP, open it in Finder, then type `cd ~/Downloads` first.
+
 ```bash
 cd dwen-skills/guides/macos/examples/01-tip-calculator
 ```
@@ -47,6 +49,10 @@ The first build took about three minutes on an old Intel Mac. Later ones are muc
 **As an app that you can double-click** ![](../assets/icons/circle-check.svg)
 
 Go one folder up, to `examples`, and run the script. It makes `TipCalculator.app` in the folder `01-tip-calculator/build`:
+
+```bash
+cd ..
+```
 
 ```bash
 ./make-app.sh 01-tip-calculator

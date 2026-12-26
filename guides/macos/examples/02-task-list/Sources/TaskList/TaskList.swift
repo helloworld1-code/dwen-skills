@@ -10,6 +10,8 @@ final class TaskList {
     var newTitle = ""
     private(set) var tasks: [TaskItem] = []
     private(set) var message: String?
+    /// False until the saved tasks were read, so the window never says "No tasks yet" when it does not know.
+    private(set) var isLoaded = false
 
     private let store: TaskStoring
 
@@ -24,6 +26,7 @@ final class TaskList {
     func load() {
         attempt("The list could not be opened.") {
             tasks = try store.all()
+            isLoaded = true
         }
     }
 
@@ -37,6 +40,8 @@ final class TaskList {
             message = "Use \(Self.maxTitle) characters or fewer."
             return
         }
+        if !isLoaded { load() }
+        guard isLoaded else { return }
         // The text stays in the box unless the task is safely stored.
         attempt("The task could not be saved. Try again.") {
             tasks.append(try store.add(title))

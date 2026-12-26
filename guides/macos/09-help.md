@@ -15,6 +15,7 @@ Fixes for common errors, and what to learn next.
 | `xcrun: error: invalid active developer path` | The tools are missing, often after a macOS update. Run `xcode-select --install` |
 | `xcodebuild` requires Xcode | See the Xcode steps in [Install the tools](01-setup.md#install-the-tools) |
 | The App Store does not let you install Xcode | Your macOS or chip is too old for the current one. Use [your row in the table](01-setup.md#pick-your-device) |
+| `no such file or directory` after `cd` | Terminal is in another folder. Type `cd`, a space, then drag the folder from Finder into the window and press **Return** |
 | `make-app.sh`: permission denied | Run `chmod +x make-app.sh` once. This can happen after a ZIP download |
 
 ## Building
@@ -36,7 +37,7 @@ Fixes for common errors, and what to learn next.
 | Problem | Try this |
 |---|---|
 | `swift run` starts, but the window stays behind or does not accept typing | Keep the two `NSApplication` lines from the [first window](01-setup.md#way-1-without-xcode) |
-| Another copy of `swift run` is waiting | Close the first app. Only one can use the build folder at a time |
+| `Another instance of SwiftPM is already running` | Another build or test still works in this folder, perhaps in your editor. Wait, or stop it with **Control + C** in its Terminal window |
 | Apple cannot check the app, or the developer cannot be verified | The app is not notarized. See [Share it with a friend](08-publish.md#share-it-with-a-friend) |
 | The app "is damaged and can't be opened" | It changed after it was signed, or the download is broken. Make it again, and zip it with `ditto` |
 | "You can't open the application because it is not supported on this type of Mac" | It was built only for the other chip. Make it [universal](08-publish.md#intel-and-apple-silicon) |

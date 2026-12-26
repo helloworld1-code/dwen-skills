@@ -17,14 +17,18 @@ else
     kinds=("$(uname -m)")
 fi
 programs=()
+mkdir -p build
 for kind in "${kinds[@]}"; do
     swift build -c release --arch "$kind"
-    programs+=("$(swift build -c release --arch "$kind" --show-bin-path)/$name")
+    # Newer Swift versions use one folder for every kind, so copy the program out before the next build.
+    cp "$(swift build -c release --arch "$kind" --show-bin-path)/$name" "build/$name-$kind"
+    programs+=("build/$name-$kind")
 done
 
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 lipo -create "${programs[@]}" -output "$app/Contents/MacOS/$name"
+rm "${programs[@]}"
 
 # The icon is optional. AppIcon.png must be 1024 by 1024 pixels.
 if [ -f AppIcon.png ]; then

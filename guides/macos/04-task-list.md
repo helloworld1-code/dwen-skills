@@ -33,7 +33,7 @@ The same ways as [Project 1](03-first-app.md#run-the-finished-app): go to the fo
 swift test
 ```
 
-It runs 6 tests: the rules with a pretend store, and the store with a real database file. The tests use a temporary folder. They never touch your own list.
+It runs 7 tests: the rules with a pretend store, and the store with a real database file. The tests use a temporary folder. They never touch your own list.
 
 ## How the parts fit
 
@@ -101,6 +101,8 @@ attempt("The task could not be saved. Try again.") {
     newTitle = ""
 }
 ```
+
+**It never says "No tasks yet" when it does not know.** If the file could not be read, `isLoaded` stays `false`, the message stays, and adding a task tries to read the file again first. Without this, people would think that their tasks are gone.
 
 **The store is a promise, not a fixed type.** `TaskList` asks for anything that follows the protocol `TaskStoring`. The app gives it the real database. A test gives it a pretend store that can break on purpose, which is hard to do with a real disk.
 

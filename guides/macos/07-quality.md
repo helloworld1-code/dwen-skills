@@ -14,7 +14,7 @@ A test runs a piece of your code and checks the answer. There are two kinds:
 |---|---|---|
 | Runs | In seconds, without a window | The real app, in a minute or more |
 | Good for | Maths, input checks, rules, the database | The paths that matter most |
-| Made with | [Swift Testing](https://developer.apple.com/documentation/testing) | XCTest, which can click and type |
+| Made with | [Swift Testing](https://developer.apple.com/documentation/testing) | XCTest, which can click and type. From Xcode 27.3, Swift Testing can do this too |
 | Needs Xcode | No | Yes |
 
 Write mostly quick tests. ![](../assets/icons/circle-check.svg) This one is from [Project 1](examples/01-tip-calculator/Tests/TipCalculatorTests/TipTests.swift):
@@ -34,7 +34,7 @@ Run all of them with `swift test`. Older code uses XCTest for quick tests too, w
 ## Let GitHub test it
 
 <!-- github-check -->
-![](../assets/icons/book-open.svg) GitHub can build and use your app on its Macs each time you push. That is free for public repositories ([GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
+![](../assets/icons/book-open.svg) GitHub can build your code and run its tests on its Macs each time you push. That is free for public repositories ([GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
 
 | Label in `runs-on` | Mac |
 |---|---|
@@ -61,7 +61,9 @@ jobs:
       - run: swift test
 ```
 
-This also helps if you have a Windows or Linux computer. You write the code, and GitHub's Mac builds it.
+This also helps if you have a Windows or Linux computer: GitHub's Mac builds your code and tells you if a test fails. You do not see the window. For that you need a Mac, your own or a rented one.
+
+This guide's own check goes further. It opens both apps, clicks and types in them, and takes pictures: [`macos-check.yml`](../../.github/workflows/macos-check.yml).
 
 ## Test it yourself
 
@@ -95,7 +97,7 @@ Do not log passwords, tokens or personal data.
 
 Many people use a Mac with a screen reader, only a keyboard, or strong contrast. The built-in controls already do much of this work, so use them where you can.
 
-- [ ] **Keyboard:** turn on **Full Keyboard Access** in **System Settings**, **Accessibility**, **Keyboard**. **Tab** should reach everything, in an order that makes sense
+- [ ] **Keyboard:** turn on **Full Keyboard Access** in **System Settings**, **Accessibility**, **Keyboard**. **Tab** should reach every control or group, in an order that makes sense. Inside a group, such as a list, use the arrow keys. **Space** presses the chosen item
 - [ ] **VoiceOver:** press **Command + F5** and use your app without looking. Press it again to stop
 - [ ] **Names:** each control needs words, also when it only shows an icon. In a list, say which line: "Delete Buy rice", not "Delete"
 - [ ] **Contrast:** at least 4.5 to 1 for normal text, in light and dark mode

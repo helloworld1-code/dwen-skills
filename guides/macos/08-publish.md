@@ -41,9 +41,9 @@ It builds the release version, makes the folders, writes `Info.plist`, makes the
 | `CFBundleShortVersionString` | The version that people see, such as `1.0.0` |
 | `CFBundleVersion` | The build number. Raise it for every build that you give to others |
 | `LSMinimumSystemVersion` | The oldest macOS that can open it |
-| `LSApplicationCategoryType` | The category, only for the App Store |
+| `LSApplicationCategoryType` | The category, only for the App Store. The script does not add it |
 
-**Change `com.example`** to a name of your own before you share an app.
+**Change `com.example`** to a name of your own before you share an app. Without Xcode, edit the line `CFBundleIdentifier` in `make-app.sh` and run it again. In the task list, also change the folder name in `TaskListApp.swift`. The app then starts with an empty list, because it looks in a new folder.
 
 ## The icon
 
@@ -112,19 +112,25 @@ Xcode signs the app and sends it for notarization ([Apple](https://developer.app
 The Command Line Tools have everything you need.
 
 1. Make a **Developer ID Application** certificate. Only the Account Holder of the membership can do this ([Apple](https://developer.apple.com/help/account/certificates/create-developer-id-certificates)).
-2. Sign the app. `-o runtime` turns on the Hardened Runtime:
+2. Go to the folder that has the app:
+
+```bash
+cd 01-tip-calculator/build
+```
+
+3. Sign the app. `-o runtime` turns on the Hardened Runtime:
 
 ```bash
 codesign -s "Developer ID Application" -f --timestamp -o runtime TipCalculator.app
 ```
 
-3. Save your login once. Use an **app-specific password**, not your normal one. This asks you for the details, so nothing secret stays in your command history:
+4. Save your login once. Have your Apple Account email, your **Team ID** from your developer account, and an [app-specific password](https://support.apple.com/en-us/102654) ready. Do not use your normal password. The command asks for the details, so nothing secret stays in your command history:
 
 ```bash
 xcrun notarytool store-credentials "my-notary-login"
 ```
 
-4. Zip the app and send it. Most take under 5 minutes:
+5. Zip the app and send it. Most take under 5 minutes:
 
 ```bash
 ditto -c -k --keepParent TipCalculator.app TipCalculator.zip
@@ -134,13 +140,13 @@ ditto -c -k --keepParent TipCalculator.app TipCalculator.zip
 xcrun notarytool submit TipCalculator.zip --keychain-profile "my-notary-login" --wait
 ```
 
-5. Attach the answer to the app, so that it also opens without the internet:
+6. Attach the answer to the app, so that it also opens without the internet:
 
 ```bash
 xcrun stapler staple TipCalculator.app
 ```
 
-6. **Make the zip again**, because the first one has the app without the answer.
+7. **Make the zip again**, because the first one has the app without the answer. Then go back to `examples` with `cd ../..`
 
 If Apple refuses it, `xcrun notarytool log` followed by the ID and `--keychain-profile "my-notary-login"` tells you why ([Apple](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow)).
 
@@ -171,12 +177,12 @@ To give it to strangers, sign and notarize the disk image too ([Apple](https://d
 1. **Join** the [Apple Developer Program](https://developer.apple.com/programs/enroll/).
 2. **Turn on the sandbox** in Xcode, with only the permissions you need. See [The sandbox](06-data.md#the-sandbox).
 3. **Make the app's page** in [App Store Connect](https://appstoreconnect.apple.com/): **Apps**, **+**, **New App**, **macOS**. Use the same bundle ID as the app.
-4. **Fill it in:** description, category, age questions, privacy answers and at least one picture. Mac pictures must be 1280 x 800, 1440 x 900, 2560 x 1600 or 2880 x 1800 pixels ([Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)).
+4. **Fill it in:** description, keywords, category, copyright, age questions, privacy answers and at least one picture. You also need two web pages that are already online: a **privacy policy**, and a **support page** with a way to contact you ([Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)). Mac pictures must be 1280 x 800, 1440 x 900, 2560 x 1600 or 2880 x 1800 pixels ([Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)).
 5. **Upload:** in Xcode, **Product**, **Archive**, **Distribute App**, **App Store Connect**. This guide's packages need an Xcode app project first.
 6. **Test with TestFlight:** up to 100 people from your team and 10,000 others. A build works for 90 days ([Apple](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/)).
 7. **Send it for review.**
 
-**Extra rules for Mac apps** ([guideline 2.4.5](https://developer.apple.com/app-store/review/guidelines/)): the app is complete in one bundle, does not download more code, does not start at login without asking, does not ask for administrator rights, has no licence keys, and updates only through the Store.
+**Extra rules for Mac apps** ([guideline 2.4.5](https://developer.apple.com/app-store/review/guidelines/)): the app runs on the current macOS, is complete in one bundle, does not download more code, does not start at login without asking, does not ask for administrator rights, has no licence keys, and updates only through the Store.
 
 **Trader status in the EU.** You must say whether you are a trader, even if you do not share the app in the EU. If you are, the Store shows your address, phone number and email there ([Apple](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/)). Decide this before you publish.
 
@@ -202,7 +208,7 @@ To give it to strangers, sign and notarize the disk image too ([Apple](https://d
 |---|---|
 | Building apps for yourself, Xcode, sharing without notarization | Free |
 | Apple Developer Program: notarization, TestFlight and the Store | 99 USD a year, or your local price |
-| Apple's part of each sale in the Store | 30%, or 15% in the [Small Business Program](https://developer.apple.com/app-store/small-business-program/), which you must join |
+| Apple's part of each sale in the Store | 30%, or 15% in the [Small Business Program](https://developer.apple.com/app-store/small-business-program/), which you must join and which is for up to 1 million USD a year. Some countries, such as Japan and those in the EU, can have [other rates](https://developer.apple.com/programs/whats-included/) |
 | Sales outside the Store | Nothing to Apple. Your payment service takes a part |
 
 Some non-profits, schools and government bodies can ask for a [fee waiver](https://developer.apple.com/help/account/membership/fee-waivers/). Single persons cannot. To sell apps, you must also sign the Paid Apps Agreement and give tax and bank details.
@@ -211,6 +217,7 @@ Some non-profits, schools and government bodies can ask for a [fee waiver](https
 
 | Date | What happens |
 |---|---|
+| January 12, 2027 | Every Store app must have answered the new age questions about shared location and dating ([Apple](https://developer.apple.com/news/?id=yxkh08us)) |
 | April 2027 | New SDK rule for iPhone, iPad, watch, TV and Vision Pro apps. [Apple's page](https://developer.apple.com/app-store/submitting/) does **not** name Mac apps |
 | September 2027 | Homebrew stops working on Intel Macs ([Homebrew](https://brew.sh/2026/09/13/homebrew-7.0.0/)) |
 | November 29, 2027 | GitHub removes its macOS 15 computers ([GitHub](https://github.com/actions/runner-images/issues/15456)) |

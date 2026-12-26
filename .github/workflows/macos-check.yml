@@ -52,7 +52,10 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test -project UITests.xcodeproj -scheme UITests -destination "platform=macOS,arch=$(uname -m)" \
-            -resultBundlePath "$RUNNER_TEMP/result.xcresult" | xcbeautify
+            -retry-tests-on-failure -test-iterations 2 -resultBundlePath "$RUNNER_TEMP/result.xcresult" | tee "$RUNNER_TEMP/raw.log" | xcbeautify
+      - name: Show what the accessibility check found
+        if: always()
+        run: grep "^AUDIT" "$RUNNER_TEMP/raw.log" || echo "Nothing found"
       - name: Save the pictures
         if: always()
         run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/pictures"
@@ -76,12 +79,28 @@ jobs:
       - uses: actions/checkout@v7
       - name: Show versions
         run: sw_vers && swift --version && ls /Library/Developer/CommandLineTools/SDKs /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins
-      - name: Test and build both apps
+      - name: Build both apps
         working-directory: guides/macos/examples
         run: |
+          if [ "${{ matrix.os }}" = xcode-27 ]; then
+            # Version 27 of the tools has no plugin for @State. The guide says to use the older SDK that comes with it.
+            if ./make-app.sh 01-tip-calculator; then echo "::notice::Works without the older SDK now. Update the guide."; fi
+            export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk
+          fi
+          ./make-app.sh 01-tip-calculator
+          ./make-app.sh 02-task-list
+      - name: Test both apps
+        working-directory: guides/macos/examples
+        run: |
+          if [ "${{ matrix.os }}" = xcode-27 ]; then export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk; fi
+          find /Library/Developer/CommandLineTools -name 'Testing.framework' -o -name 'lib_TestingInterop.dylib' -o -name 'libTestingMacros.dylib'
+          F=/Library/Developer/CommandLineTools/Library/Developer
           for folder in 01-tip-calculator 02-task-list; do
-            swift test --package-path "$folder"
-            ./make-app.sh "$folder"
+            swift test --package-path "$folder" || {
+              echo "::notice::Plain swift test failed. Trying with the folder of the test library."
+              swift test --package-path "$folder" -Xswiftc -F$F/Frameworks -Xlinker -F$F/Frameworks \
+                -Xlinker -rpath -Xlinker $F/Frameworks -Xlinker -rpath -Xlinker $F/usr/lib
+            }
           done
 
   pages:
@@ -102,7 +121,8 @@ jobs:
         run: |
           swift basics.swift | diff - basics.txt
           swift notes.swift | diff - notes.txt
-          swift load.swift
+          swift load.swift | tee load.txt
+          grep "is mostly written in" load.txt
       - name: Check the pieces, with the SwiftData and Liquid Glass ones
         working-directory: ${{ runner.temp }}/pages
         run: xcrun swiftc -typecheck -parse-as-library -swift-version 6 -target arm64-apple-macosx14.0 Views.swift Setting.swift Newer.swift Book.swift

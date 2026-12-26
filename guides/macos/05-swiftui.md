@@ -257,8 +257,8 @@ struct WordCount: View {
 }
 ```
 
-- `.task` starts the work when the view appears, and cancels it when the view goes away.
-- `Task.detached` runs away from the main actor. The window stays usable.
+- `.task` starts when the view appears, and is cancelled when the view goes away.
+- `Task.detached` runs away from the main actor, so the window stays usable. It is **not** cancelled with the view: it runs to its end. That is fine for short work like this.
 - Loading from the internet with `await` does not need this. It already waits without freezing the window.
 
 New Xcode app projects put your code on the main actor by default. A package, as in this guide, does not. That is why the examples write `@MainActor` where it matters ([Apple](https://developer.apple.com/videos/play/wwdc2025/268/)).
@@ -282,7 +282,7 @@ struct CupsApp: App {
 }
 ```
 
-To hide the app from the Dock, set `LSUIElement` to true in `Info.plist` ([Apple](https://developer.apple.com/documentation/swiftui/menubarextra)). Then add a Quit button, because there is no other place to quit.
+To hide the app from the Dock, set `LSUIElement` to true in `Info.plist` ([Apple](https://developer.apple.com/documentation/swiftui/menubarextra)). Without Xcode, add `<key>LSUIElement</key><true/>` to the list in [`make-app.sh`](examples/make-app.sh). Also remove the line `setActivationPolicy(.regular)`, because it brings the Dock icon back. Then add a Quit button, because there is no other place to quit.
 
 ## When you need AppKit
 

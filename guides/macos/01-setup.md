@@ -40,7 +40,7 @@ Sources: Apple's lists for macOS [26](https://support.apple.com/en-us/122867), [
 
 - **Xcode 27 does not run on Intel.** Use the version in the table, or work without Xcode as this guide does.
 - **You can build for both kinds of Mac**, but you cannot run the Apple silicon part on an Intel Mac. Ask a friend, or let [GitHub test it](07-quality.md#let-github-test-it).
-- **Publishing still works.** From April 2027, Apple asks for its newest SDKs for iPhone, iPad, watch, TV and Vision Pro apps. That list does **not** name Mac apps ([Apple](https://developer.apple.com/app-store/submitting/)). Apple can change this, so check before you pay.
+- **By today's rules, you can still publish from Intel.** From April 2027, Apple asks for its newest SDKs for iPhone, iPad, watch, TV and Vision Pro apps. That list does **not** name Mac apps ([Apple](https://developer.apple.com/app-store/submitting/)). Apple can change this, so check before you pay. A Store app must also run on the **current** macOS, now 27, which your Mac cannot run ([guideline 2.4.5](https://developer.apple.com/app-store/review/guidelines/)). Test it on a friend's Mac or on GitHub first.
 
 **About unofficial upgrades.** [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) can put a newer macOS on an older Intel Mac. Apple does not support it, and an update can break it. Its stable version covers macOS 11 to 15. Support for macOS 26 is only a test version, which warns of crashes and possible data loss, and there are no plans for macOS 27. This guide was tested on such a Mac, with macOS 15. Back up first if you choose this.
 
@@ -55,7 +55,7 @@ Sources: Apple's lists for macOS [26](https://support.apple.com/en-us/122867), [
 - **Do not install macOS on a normal PC.** Apple's licence only allows Apple-branded computers ([macOS 27 licence](https://www.apple.com/legal/sla/docs/macOS27.pdf)).
 - **GitHub can build and test your app** on its Macs. That is free for public repositories ([GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
 - **You can rent a real Mac.** Amazon's have a minimum of 24 hours, because of Apple's licence ([AWS](https://aws.amazon.com/ec2/instance-types/mac/)).
-- **To make an app for your own system**, use the [Windows guide](../windows/README.md).
+- **To make an app for Windows**, use the [Windows guide](../windows/README.md).
 
 </details>
 
@@ -84,7 +84,7 @@ You need **one** of the first two.
 | Tool | What it is for | Who needs it | Cost |
 |---|---|---|---|
 | ![](../assets/icons/logos/swift.svg) Command Line Tools | Swift, Git, SwiftUI for the Mac, and signing | The small start. Everything in the two projects works with it on macOS 15 | Free |
-| ![](../assets/icons/logos/xcode.svg) [Xcode](https://apps.apple.com/us/app/xcode/id497799835) | The full tool: editor, previews, debugger, tests of real windows, uploads | Most people who want to publish, and everyone on macOS 26 or 27 | Free |
+| ![](../assets/icons/logos/xcode.svg) [Xcode](https://apps.apple.com/us/app/xcode/id497799835) | The full tool: editor, previews, debugger, tests of real windows, uploads | Most people who want to publish, and anyone whose Command Line Tools are version 27 | Free |
 | ![](../assets/icons/logos/vscode.svg) [Visual Studio Code](https://code.visualstudio.com/) with the [Swift extension](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) | An editor for when you work without Xcode | Optional. New versions need macOS 15 or newer | Free |
 | [Apple Developer Program](https://developer.apple.com/programs/) | Apps that open without a warning, and the Mac App Store | Only when you publish | 99 USD a year |
 
@@ -112,7 +112,13 @@ swift --version
 
 You need Swift 6.0 or newer.
 
-**On macOS 26 or 27, read this.** People report that the Command Line Tools **27** alone cannot build a SwiftUI window. The error says `plugin for module 'SwiftUIMacros' not found` ([one report](https://github.com/tony-schumacher/ghostty-bar/issues/2)). The cause is a change in how SwiftUI's `@State` works ([Apple](https://developer.apple.com/documentation/swiftui/state)). Install Xcode in that case. See [Errors](09-help.md#building) for another way.
+**On macOS 26 or 27, check which version of the tools you have:**
+
+```bash
+pkgutil --pkg-info=com.apple.pkg.CLTools_Executables
+```
+
+If the version starts with **27**, the tools alone cannot build a SwiftUI window. The error says `plugin for module 'SwiftUIMacros' not found`. The cause is a change in how SwiftUI's `@State` works ([Apple](https://developer.apple.com/documentation/swiftui/state)). Install Xcode, or use the other way in [Errors](09-help.md#building). On an Intel Mac, get version 26.6 of the tools from [Apple's downloads page](https://developer.apple.com/download/all/).
 
 ### ![](../assets/icons/logos/xcode.svg) Xcode ![](../assets/icons/book-open.svg)
 
@@ -134,6 +140,8 @@ sudo xcode-select --switch /Applications/Xcode.app
 ## Your first window
 
 ### Way 1: without Xcode
+
+**Use a code editor**, such as Visual Studio Code, to write the files. In TextEdit, choose **Format**, **Make Plain Text** first, and check that the name ends in `.swift`, not `.rtf` or `.txt`.
 
 ![](../assets/icons/circle-check.svg) Make the folders:
 

@@ -14,13 +14,13 @@ struct ContentView: View {
             if let selection { list.delete(selection) }
         }
         .overlay {
-            if list.tasks.isEmpty {
+            if list.isLoaded && list.tasks.isEmpty {
                 ContentUnavailableView("No tasks yet", systemImage: "checklist", description: Text("Write one above and press Return."))
             }
         }
         .safeAreaInset(edge: .top, spacing: 0) { newTask }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            Text(list.leftToDo)
+            Text(list.isLoaded ? list.leftToDo : " ")
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(12)
                 .background(.bar)
