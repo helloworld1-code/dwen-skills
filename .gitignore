@@ -57,3 +57,10 @@ obj/
 .github/windows-checks/PageCode/Window/Samples.xaml
 .github/windows-checks/PageCode/Window/Samples.xaml.cs
 .github/windows-checks/PageCode/Window/Types.cs
+
+# Python
+__pycache__/
+*.pyc
+
+# Mac app bundles
+/guides/macos/examples/*/build/

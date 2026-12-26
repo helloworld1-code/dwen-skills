@@ -20,17 +20,21 @@ Step-by-step development guides, with example projects you can run. Installable 
 
 **[Read the Windows development guide](guides/windows/README.md).** It covers C# and WinUI 3 on Windows PCs with Intel, AMD or Arm chips, two projects, saving data, testing, and sharing your app or putting it in the Microsoft Store. It is not affiliated with, authorized, sponsored or approved by Microsoft Corporation.
 
+[![macOS development guide](guides/assets/macos-title.svg)](guides/macos/README.md)
+
+**[Read the macOS development guide](guides/macos/README.md).** It covers Swift and SwiftUI on Macs with Apple silicon or Intel, with or without Xcode, two projects, saving data, testing, and sharing your app or putting it in the Mac App Store. It is an independent guide and has not been authorized, sponsored, or otherwise approved by Apple Inc.
+
 | Guide | Status |
 |---|---|
 | [Web](guides/web/README.md) | Ready |
 | [iOS](guides/ios/README.md) | Ready. Run in Apple's iPhone simulator, not yet on a real iPhone |
 | [Android](guides/android/README.md) | Ready. Not yet run on a real phone |
 | [Windows](guides/windows/README.md) | Ready. Run on GitHub's Windows computers, not yet on an ordinary PC |
-| macOS | Planned |
+| [macOS](guides/macos/README.md) | Ready. Used on one Intel Mac, and built on GitHub's Macs. Not yet used by hand on macOS 26 or 27 |
 | Linux | Being written |
 | Game | Planned |
 
-Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested), [Android](guides/android/10-tested.md#what-was-tested) and [Windows](guides/windows/10-tested.md#what-was-tested).
+Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested), [Android](guides/android/10-tested.md#what-was-tested), [Windows](guides/windows/10-tested.md#what-was-tested) and [macOS](guides/macos/10-tested.md#what-was-tested).
 
 ## Example projects
 
@@ -44,6 +48,8 @@ Each guide marks what was run on a real machine and what comes from official doc
 | [Task list for Android](guides/android/examples/02-task-list) | Kotlin, Jetpack Compose and Room, with tests | [Follow page 4 of the Android guide](guides/android/04-task-list.md) |
 | [Tip calculator for Windows](guides/windows/examples/01-tip-calculator) | C# and WinUI 3, with tests | [Follow page 3 of the Windows guide](guides/windows/03-first-app.md) |
 | [Task list for Windows](guides/windows/examples/02-task-list) | C#, WinUI 3 and SQLite, with tests | [Follow page 4 of the Windows guide](guides/windows/04-task-list.md) |
+| [Tip calculator for Mac](guides/macos/examples/01-tip-calculator) | Swift and SwiftUI, with tests | [Follow page 3 of the macOS guide](guides/macos/03-first-app.md) |
+| [Task list for Mac](guides/macos/examples/02-task-list) | Swift, SwiftUI and SQLite, with tests | [Follow page 4 of the macOS guide](guides/macos/04-task-list.md) |
 
 To start the web task app, from the main folder of this repository:
 
