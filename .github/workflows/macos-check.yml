@@ -1,0 +1,108 @@
+name: macOS examples
+
+on:
+  push:
+    branches: [main, macos-check]
+    paths: &paths
+      - "guides/macos/**"
+      - ".github/macos-checks/**"
+      - ".github/workflows/macos-check.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apps:
+    name: Build and use both apps (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Apple silicon, macOS 27", os: xcode-27, xcode: "27.3" }
+          - { name: "Apple silicon, macOS 26", os: macos-26, xcode: "26.6" }
+          - { name: "Intel, macOS 26", os: macos-26-intel, xcode: "26.6" }
+          - { name: "Intel, macOS 15", os: macos-15-intel, xcode: "26.3" }
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show versions
+        run: sw_vers && uname -m && xcodebuild -version && swift --version
+      - name: Test the rules of the tip calculator
+        run: swift test --package-path guides/macos/examples/01-tip-calculator
+      - name: Test the rules and the database of the task list
+        run: swift test --package-path guides/macos/examples/02-task-list
+      - name: Make both apps, for Intel and Apple silicon
+        working-directory: guides/macos/examples
+        run: |
+          ./make-app.sh 01-tip-calculator universal
+          ./make-app.sh 02-task-list universal
+          for app in */build/*.app; do lipo -archs "$app"/Contents/MacOS/*; done
+      - name: Use both apps, and check accessibility
+        working-directory: .github/macos-checks
+        run: |
+          set -o pipefail
+          xcodebuild test -project UITests.xcodeproj -scheme UITests -destination "platform=macOS,arch=$(uname -m)" \
+            -resultBundlePath "$RUNNER_TEMP/result.xcresult" | xcbeautify
+      - name: Save the pictures
+        if: always()
+        run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/pictures"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: macos-${{ matrix.os }}
+          path: ${{ runner.temp }}/pictures
+
+  without-xcode:
+    name: Command Line Tools only (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [xcode-27, macos-26, macos-15]
+    env:
+      DEVELOPER_DIR: /Library/Developer/CommandLineTools
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show versions
+        run: sw_vers && swift --version && ls /Library/Developer/CommandLineTools/SDKs /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins
+      - name: Test and build both apps
+        working-directory: guides/macos/examples
+        run: |
+          for folder in 01-tip-calculator 02-task-list; do
+            swift test --package-path "$folder"
+            ./make-app.sh "$folder"
+          done
+
+  pages:
+    name: Code on the pages
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - name: Take the code out of the pages
+        run: python3 .github/macos-checks/PageCode/collect.py "$RUNNER_TEMP/pages"
+      - name: Build the first window
+        working-directory: ${{ runner.temp }}/pages/HelloMac
+        run: swift build
+      - name: Run the whole files, and compare what they print
+        working-directory: ${{ runner.temp }}/pages
+        run: |
+          swift basics.swift | diff - basics.txt
+          swift notes.swift | diff - notes.txt
+          swift load.swift
+      - name: Check the pieces, with the SwiftData and Liquid Glass ones
+        working-directory: ${{ runner.temp }}/pages
+        run: xcrun swiftc -typecheck -parse-as-library -swift-version 6 -target arm64-apple-macosx14.0 Views.swift Setting.swift Newer.swift Book.swift
