@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.example.TaskList</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Task list</name>
+  <summary>Keep a short list of things to do</summary>
+  <developer id="com.example">
+    <name>Your name</name>
+  </developer>
+  <description>
+    <p>Write down what you need to do, tick it when it is done, and find it again tomorrow. Your tasks stay on your computer.</p>
+  </description>
+  <launchable type="desktop-id">com.example.TaskList.desktop</launchable>
+  <url type="homepage">https://github.com/helloworld1-code/dwen-skills</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-26"/>
+  </releases>
+</component>

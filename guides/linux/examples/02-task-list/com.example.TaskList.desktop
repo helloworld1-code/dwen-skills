@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Task list
+Comment=Keep a short list of tasks
+Exec=task-list
+Icon=com.example.TaskList
+Terminal=false
+Categories=Utility;
+Keywords=todo;tasks;list;
+StartupNotify=true

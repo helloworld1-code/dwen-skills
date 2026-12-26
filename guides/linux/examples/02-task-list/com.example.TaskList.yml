@@ -1,0 +1,36 @@
+# Builds the task list as a Flatpak. Change "com.example" to your own name first.
+id: com.example.TaskList
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: task-list
+finish-args:
+  # Only what a window needs. There is no access to the internet or to your files.
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+modules:
+  - name: task-list
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 task-list /app/bin/task-list
+      - install -Dm644 -t /app/share/task-list main.py tasks.py
+      - install -Dm644 -t /app/share/applications com.example.TaskList.desktop
+      - install -Dm644 -t /app/share/metainfo com.example.TaskList.metainfo.xml
+      - install -Dm644 -t /app/share/icons/hicolor/scalable/apps com.example.TaskList.svg
+    sources:
+      - type: script
+        dest-filename: task-list
+        commands:
+          - exec python3 /app/share/task-list/main.py "$@"
+      - type: file
+        path: main.py
+      - type: file
+        path: tasks.py
+      - type: file
+        path: com.example.TaskList.desktop
+      - type: file
+        path: com.example.TaskList.metainfo.xml
+      - type: file
+        path: com.example.TaskList.svg
