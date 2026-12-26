@@ -1,6 +1,6 @@
 Previous: [Android](04-android.md) · [All pages](README.md) · Next: [macOS](06-macos.md)
 
-# ![Windows](../assets/banners/game/05-windows.jpg)
+# ![Windows](../assets/banners/game/05-windows.svg)
 
 Turn your Godot game into a program that runs on any Windows 10 or 11 PC.
 

@@ -1,6 +1,6 @@
 [All pages](README.md) · Next: [Original PSP](02-psp.md)
 
-# ![Game engines](../assets/banners/game/01-engines.jpg)
+# ![Game engines](../assets/banners/game/01-engines.svg)
 
 A **game engine** is a program that draws pictures, plays sounds and reads controls, so you can work on the game. This page helps you choose one, install it and make your first game.
 
@@ -247,13 +247,13 @@ After four taps you should see `4 of 5`. The fifth shows your time, and the sixt
 
 ### Godot
 
-![Godot](../assets/banners/game/engine-godot.jpg)
+![Godot](../assets/banners/game/engine-godot.svg)
 
 You keep everything you earn. You must [include Godot's licence text](https://godotengine.org/license/) with your game. A link to `godotengine.org/license` in the credits is enough. Godot has no long-term versions, so start a project with the newest stable one, and update small steps at a time. Make a copy or a Git commit first.
 
 ### Unity
 
-![Unity](../assets/banners/game/engine-unity.jpg)
+![Unity](../assets/banners/game/engine-unity.svg)
 
 1. Install [Unity Hub](https://docs.unity.com/en-us/hub/install-hub), sign in, and add **Unity 6.7 LTS**. Add the modules for the devices you want.
 2. In **Projects** choose **New project** and a template.
@@ -270,7 +270,7 @@ You keep everything you earn. You must [include Godot's licence text](https://go
 
 ### Unreal Engine
 
-![Unreal Engine](../assets/banners/game/engine-unreal.jpg)
+![Unreal Engine](../assets/banners/game/engine-unreal.svg)
 
 1. Install the [Epic Games Launcher](https://www.unrealengine.com/en-US/download) on Windows or a Mac, sign in, and install the engine. Linux has [its own download](https://dev.epicgames.com/documentation/unreal-engine/linux-development-quickstart-for-unreal-engine).
 2. Choose **Games**, then **Third Person**, then **Blueprint**. Press **Play**.
@@ -286,7 +286,7 @@ You keep everything you earn. You must [include Godot's licence text](https://go
 
 ### Phaser
 
-![Phaser](../assets/banners/game/engine-phaser.jpg)
+![Phaser](../assets/banners/game/engine-phaser.svg)
 
 You need [Node.js and an editor](../web/01-setup.md). This makes a starter game:
 
@@ -298,7 +298,7 @@ Phaser 4 is mostly for 2D. Many lessons are about Phaser 3, and [that code may n
 
 ### Babylon.js
 
-![Babylon.js](../assets/banners/game/engine-babylon.jpg)
+![Babylon.js](../assets/banners/game/engine-babylon.svg)
 
 In a web project:
 

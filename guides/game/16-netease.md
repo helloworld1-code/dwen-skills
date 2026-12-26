@@ -1,6 +1,6 @@
 Previous: [itch.io](15-itch-io.md) · [All pages](README.md) · Next: [Gamesoft](17-gamesoft.md)
 
-# ![NetEase Games](../assets/banners/game/16-netease.jpg)
+# ![NetEase Games](../assets/banners/game/16-netease.svg)
 
 A very large studio group that makes many online games. Learn from its public talks, then build a tiny online game of your own.
 

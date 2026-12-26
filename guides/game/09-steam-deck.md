@@ -1,6 +1,6 @@
 Previous: [Browser games](08-browser.md) · [All pages](README.md) · Next: [PlayStation](10-playstation.md)
 
-# ![Steam Deck](../assets/banners/game/09-steam-deck.jpg)
+# ![Steam Deck](../assets/banners/game/09-steam-deck.svg)
 
 Make your game work well on a small screen with a controller. What you do here also helps on every other device.
 

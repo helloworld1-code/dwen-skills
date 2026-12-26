@@ -1,6 +1,6 @@
 Previous: [NetEase Games](16-netease.md) · [All pages](README.md) · Next: [Gameloft](18-gameloft.md)
 
-# ![Gamesoft](../assets/banners/game/17-gamesoft.jpg)
+# ![Gamesoft](../assets/banners/game/17-gamesoft.svg)
 
 A small studio with one known puzzle game on Steam. Learn how one clear idea can carry a game, then build a puzzle room of your own.
 

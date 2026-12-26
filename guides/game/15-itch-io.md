@@ -1,6 +1,6 @@
 Previous: [Epic Games Store](14-epic-games-store.md) · [All pages](README.md) · Next: [NetEase Games](16-netease.md)
 
-# ![itch.io](../assets/banners/game/15-itch-io.jpg)
+# ![itch.io](../assets/banners/game/15-itch-io.svg)
 
 The easiest place for a first game. It is free, needs no approval before you start, and people can play in the browser.
 

@@ -1,6 +1,6 @@
 Previous: [PlayStation](10-playstation.md) · [All pages](README.md) · Next: [Nintendo Switch](12-nintendo-switch.md)
 
-# ![Xbox](../assets/banners/game/11-xbox.jpg)
+# ![Xbox](../assets/banners/game/11-xbox.svg)
 
 Microsoft lets you learn on a normal Xbox, and has a program for small studios that want to sell games.
 

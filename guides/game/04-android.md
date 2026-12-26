@@ -1,6 +1,6 @@
 Previous: [iOS and iPadOS](03-ios.md) · [All pages](README.md) · Next: [Windows](05-windows.md)
 
-# ![Android](../assets/banners/game/04-android.jpg)
+# ![Android](../assets/banners/game/04-android.svg)
 
 Put your Godot game on an Android phone, then prepare it for Google Play.
 

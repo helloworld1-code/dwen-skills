@@ -28,7 +28,7 @@ Step-by-step development guides, with example projects you can run. Installable 
 
 **[Read the Linux development guide](guides/linux/README.md).** It covers Python, GTK 4 and libadwaita on Ubuntu, Debian, Fedora and Arch, ways to get Linux on a Windows PC, Mac, Raspberry Pi or Chromebook, two projects, saving data, testing, and sharing your app as a Flatpak. It is an independent guide.
 
-[![Game development guide](guides/assets/game-title.jpg)](guides/game/README.md)
+[![Game development guide](guides/assets/game-title.svg)](guides/game/README.md)
 
 **[Read the game development guide](guides/game/README.md).** It covers Godot and how it compares with Unity, Unreal, Phaser and Babylon.js, two small games, and how to bring a game to browsers, phones, computers, Steam Deck, consoles and stores, with their costs and rules. It is an independent guide.
 

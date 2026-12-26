@@ -1,6 +1,6 @@
 Previous: [Xbox](11-xbox.md) · [All pages](README.md) · Next: [Steam](13-steam.md)
 
-# ![Nintendo Switch](../assets/banners/game/12-nintendo-switch.jpg)
+# ![Nintendo Switch](../assets/banners/game/12-nintendo-switch.svg)
 
 Nintendo lets single people register, but you need its approval before you can make a Switch game.
 

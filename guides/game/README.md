@@ -1,4 +1,4 @@
-# ![Game development guide](../assets/game-title.jpg)
+# ![Game development guide](../assets/game-title.svg)
 
 Make two small games with Godot, play them in a browser, and learn how to bring a game to phones, computers, consoles and stores.
 

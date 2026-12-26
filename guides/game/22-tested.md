@@ -1,6 +1,6 @@
 Previous: [Errors and next steps](21-help.md) · [All pages](README.md)
 
-# ![What was tested](../assets/banners/game/22-tested.jpg)
+# ![What was tested](../assets/banners/game/22-tested.svg)
 
 What ran, what did not, and the official pages used.
 

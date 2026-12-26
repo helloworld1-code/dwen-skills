@@ -1,6 +1,6 @@
 Previous: [Windows](05-windows.md) · [All pages](README.md) · Next: [Linux and Arch Linux](07-linux.md)
 
-# ![macOS](../assets/banners/game/06-macos.jpg)
+# ![macOS](../assets/banners/game/06-macos.svg)
 
 Turn your Godot game into a Mac app, for Intel Macs, Apple silicon Macs, or both.
 

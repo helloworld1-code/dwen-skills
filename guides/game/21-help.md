@@ -1,6 +1,6 @@
 Previous: [Game production](20-production.md) · [All pages](README.md) · Next: [What was tested, and sources](22-tested.md)
 
-# ![Errors and next steps](../assets/banners/game/21-help.jpg)
+# ![Errors and next steps](../assets/banners/game/21-help.svg)
 
 Find your message or problem, then try the fix.
 

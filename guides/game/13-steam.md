@@ -1,6 +1,6 @@
 Previous: [Nintendo Switch](12-nintendo-switch.md) · [All pages](README.md) · Next: [Epic Games Store](14-epic-games-store.md)
 
-# ![Steam](../assets/banners/game/13-steam.jpg)
+# ![Steam](../assets/banners/game/13-steam.svg)
 
 Steam is the largest shop for PC games. It costs US$100 for each game, and takes weeks to prepare. Read this page before you pay.
 

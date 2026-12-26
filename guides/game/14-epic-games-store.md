@@ -1,6 +1,6 @@
 Previous: [Steam](13-steam.md) · [All pages](README.md) · Next: [itch.io](15-itch-io.md)
 
-# ![Epic Games Store](../assets/banners/game/14-epic-games-store.jpg)
+# ![Epic Games Store](../assets/banners/game/14-epic-games-store.svg)
 
 A PC shop that takes a small part of your sales. It has fewer steps than Steam, and a few rules of its own.
 

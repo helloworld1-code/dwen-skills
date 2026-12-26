@@ -1,6 +1,6 @@
 Previous: [Game engines](01-engines.md) · [All pages](README.md) · Next: [iOS and iPadOS](03-ios.md)
 
-# ![Original PSP](../assets/banners/game/02-psp.jpg)
+# ![Original PSP](../assets/banners/game/02-psp.svg)
 
 Make a small program for the original PlayStation Portable, with free tools made by its community. This is a hobby path: you cannot sell the result through Sony.
 

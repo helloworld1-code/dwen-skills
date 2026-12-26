@@ -1,6 +1,6 @@
 Previous: [Original PSP](02-psp.md) · [All pages](README.md) · Next: [Android](04-android.md)
 
-# ![iOS and iPadOS](../assets/banners/game/03-ios.jpg)
+# ![iOS and iPadOS](../assets/banners/game/03-ios.svg)
 
 Put your Godot game on an iPhone or iPad, test it with friends, and send it to the App Store.
 

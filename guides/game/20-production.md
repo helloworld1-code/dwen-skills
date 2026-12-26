@@ -1,6 +1,6 @@
 Previous: [Supercell](19-supercell.md) · [All pages](README.md) · Next: [Errors and next steps](21-help.md)
 
-# ![Game production](../assets/banners/game/20-production.jpg)
+# ![Game production](../assets/banners/game/20-production.svg)
 
 A game is more than code. This page builds the second game, **Star Catcher**, the way a small team would: rules first, then the screen, then tests, versions and release.
 

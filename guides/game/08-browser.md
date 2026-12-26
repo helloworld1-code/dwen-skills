@@ -1,6 +1,6 @@
 Previous: [Linux and Arch Linux](07-linux.md) · [All pages](README.md) · Next: [Steam Deck](09-steam-deck.md)
 
-# ![Browser games](../assets/banners/game/08-browser.jpg)
+# ![Browser games](../assets/banners/game/08-browser.svg)
 
 Put your game on a web page. Players click a link and play, with nothing to install. This is the best first release.
 

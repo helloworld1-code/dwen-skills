@@ -1,6 +1,6 @@
 Previous: [Gameloft](18-gameloft.md) · [All pages](README.md) · Next: [Game production](20-production.md)
 
-# ![Supercell](../assets/banners/game/19-supercell.jpg)
+# ![Supercell](../assets/banners/game/19-supercell.svg)
 
 A studio known for phone games with short matches. Learn how to make a small choice interesting, then build a match that takes two minutes.
 

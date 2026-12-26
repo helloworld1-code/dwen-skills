@@ -1,6 +1,6 @@
 Previous: [Gamesoft](17-gamesoft.md) · [All pages](README.md) · Next: [Supercell](19-supercell.md)
 
-# ![Gameloft](../assets/banners/game/18-gameloft.jpg)
+# ![Gameloft](../assets/banners/game/18-gameloft.svg)
 
 A studio group known for phone games, with racing games that run on many devices. Learn how one game can fit a phone and a computer, then build a small race.
 
