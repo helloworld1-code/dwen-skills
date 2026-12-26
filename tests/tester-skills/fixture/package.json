@@ -1,0 +1,10 @@
+{
+  "name": "order-totals-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:orders": "node test/save-order.check.js",
+    "test:e2e": "node e2e/checkout.e2e.js"
+  }
+}

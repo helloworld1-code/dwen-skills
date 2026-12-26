@@ -1,0 +1,7 @@
+[
+  {
+    "id": 1,
+    "items": [{ "name": "Barako beans", "price": 320, "quantity": 2 }],
+    "total": 720
+  }
+]

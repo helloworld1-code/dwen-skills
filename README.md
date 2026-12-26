@@ -1,6 +1,6 @@
 # dwen-skills
 
-Step-by-step development guides, with example projects you can run. Installable skills for AI coding tools are planned next.
+Step-by-step development guides, with example projects you can run, and installable skills for AI coding tools.
 
 ## Guides
 
@@ -43,6 +43,19 @@ Step-by-step development guides, with example projects you can run. Installable 
 | [Game](guides/game/README.md) | Both example games were tested on an Intel Mac and in a Chromium browser. The other devices and stores were checked only against official pages |
 
 Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested), [Android](guides/android/10-tested.md#what-was-tested), [Windows](guides/windows/10-tested.md#what-was-tested), [macOS](guides/macos/10-tested.md#what-was-tested), [Linux](guides/linux/10-tested.md#what-was-tested) and [game](guides/game/22-tested.md#what-was-tested).
+
+## Skills
+
+[![Dwen Skills](skills/assets/dwen-skills.svg)](skills/README.md)
+
+**[See the skills and how to install them](skills/README.md).** A skill is a folder of instructions that an AI coding tool reads when a task fits. Each one works alone.
+
+| Skill | Status |
+|---|---|
+| [UI/UX](skills/ui-ux-skills/README.md) | First version. Designs and reviews screens |
+| [Tester](skills/tester-skills/README.md) | First version. Tests code and pages, and checks a website before launch |
+
+Eight more are planned. [What was tested, and what was not](tests/README.md).
 
 ## Example projects
 

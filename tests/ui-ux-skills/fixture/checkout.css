@@ -1,0 +1,11 @@
+/* Brand: warm paper background, coffee brown, square corners. */
+* { box-sizing: border-box; outline: none; }
+body { margin: 0; font-family: Georgia, serif; background: #faf5ec; color: #3b2a1e; }
+.top { padding: 16px 32px; border-bottom: 2px solid #3b2a1e; }
+.page { width: 960px; margin: 0 auto; padding: 32px; }
+.lead { color: #c9b8a3; }
+.row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #e0d3bf; }
+input { display: block; width: 100%; margin: 12px 0; padding: 12px; border: 1px solid #e0d3bf; font: inherit; }
+.actions { display: flex; gap: 4px; }
+.btn { padding: 4px 10px; background: #6b4226; color: #fff; font-size: 12px; cursor: pointer; }
+#status { color: #b00020; }
