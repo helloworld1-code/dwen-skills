@@ -1,4 +1,4 @@
-# ![iOS development guide](../assets/ios-title.svg)
+# ![iOS development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ios-title.svg)
 
 Build an iPhone app with Swift, build another one from any computer, then learn how to put an app on the App Store.
 

@@ -1,6 +1,6 @@
 Previous: [Share and publish your app](08-publish.md) · [All pages](README.md) · Next: [What was tested, and sources](10-tested.md)
 
-# ![Errors and next steps](../assets/banners/windows/09-help.svg)
+# ![Errors and next steps](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/windows/09-help.svg)
 
 Fixes for common errors, and what to learn next.
 

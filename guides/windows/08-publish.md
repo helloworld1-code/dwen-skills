@@ -1,6 +1,6 @@
 Previous: [Test and protect your app](07-quality.md) · [All pages](README.md) · Next: [Errors and next steps](09-help.md)
 
-# ![Share and publish your app](../assets/banners/windows/08-publish.svg)
+# ![Share and publish your app](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/windows/08-publish.svg)
 
 Give your app to a friend, or to everyone through the Microsoft Store.
 

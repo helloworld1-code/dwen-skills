@@ -1,6 +1,6 @@
 Previous: [Set up your computer](01-setup.md) · [All pages](README.md) · Next: [Project 1: your first app](03-first-app.md)
 
-# ![C# basics](../assets/banners/windows/02-csharp.svg)
+# ![C# basics](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/windows/02-csharp.svg)
 
 The parts of C# you need before your first app. This page works on Windows, Mac and Linux.
 

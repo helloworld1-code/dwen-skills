@@ -1,6 +1,6 @@
 Previous: [Swift basics](02-swift.md) · [All pages](README.md) · Next: [Project 2: an app from any computer](04-expo.md)
 
-# ![Project 1: your first app](../assets/banners/ios/03-first-app.svg)
+# ![Project 1: your first app](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ios/03-first-app.svg)
 
 Build a tip calculator with Swift and SwiftUI. Run it on a Mac without Xcode, or on an iPhone with Xcode.
 

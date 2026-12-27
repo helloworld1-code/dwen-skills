@@ -1,6 +1,6 @@
 Previous: [C# basics](02-csharp.md) · [All pages](README.md) · Next: [Project 2: a task list that remembers](04-task-list.md)
 
-# ![Project 1: your first app](../assets/banners/windows/03-first-app.svg)
+# ![Project 1: your first app](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/windows/03-first-app.svg)
 
 Build a tip calculator with C# and WinUI, and run it on Windows.
 

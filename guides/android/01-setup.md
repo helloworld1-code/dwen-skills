@@ -1,6 +1,6 @@
 [All pages](README.md) · Next: [Kotlin basics](02-kotlin.md)
 
-# ![Set up your computer](../assets/banners/android/01-setup.svg)
+# ![Set up your computer](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/android/01-setup.svg)
 
 Check what your computer can do, then download only what you need.
 

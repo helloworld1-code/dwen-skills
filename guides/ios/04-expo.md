@@ -1,6 +1,6 @@
 Previous: [Project 1: your first app](03-first-app.md) · [All pages](README.md) · Next: [SwiftUI ideas you need](05-swiftui.md)
 
-# ![Project 2: an app from any computer](../assets/banners/ios/04-expo.svg)
+# ![Project 2: an app from any computer](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ios/04-expo.svg)
 
 Run a task list on your iPhone from a Mac, Windows or Linux computer. No Xcode needed.
 

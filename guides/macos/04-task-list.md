@@ -1,6 +1,6 @@
 Previous: [Project 1: your first app](03-first-app.md) · [All pages](README.md) · Next: [SwiftUI ideas you need](05-swiftui.md)
 
-# ![Project 2: a task list that remembers](../assets/banners/macos/04-task-list.svg)
+# ![Project 2: a task list that remembers](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/macos/04-task-list.svg)
 
 Build a task list that saves to a database on your Mac and works without the internet.
 

@@ -1,6 +1,6 @@
 Previous: [SwiftUI ideas you need](05-swiftui.md) · [All pages](README.md) · Next: [Test and protect your app](07-quality.md)
 
-# ![Save and load data](../assets/banners/macos/06-data.svg)
+# ![Save and load data](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/macos/06-data.svg)
 
 Keep settings, files, records and secrets on the Mac, and load data from the internet.
 

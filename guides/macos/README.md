@@ -1,4 +1,4 @@
-# ![macOS development guide](../assets/macos-title.svg)
+# ![macOS development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/macos-title.svg)
 
 Build two Mac apps with Swift and SwiftUI, then learn how to share them and put them in the Mac App Store.
 

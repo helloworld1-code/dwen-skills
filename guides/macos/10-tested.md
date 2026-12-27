@@ -1,6 +1,6 @@
 Previous: [Errors and next steps](09-help.md) · [All pages](README.md)
 
-# ![What was tested, and sources](../assets/banners/macos/10-tested.svg)
+# ![What was tested, and sources](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/macos/10-tested.svg)
 
 What ran on a real Mac, what did not, and the official pages used.
 

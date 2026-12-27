@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/helloworld1-code/dwen-skills/main/skills/assets/security-skills.svg" alt="Security Skills">
+<img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/security-skills.svg" alt="Security Skills">
 
 Helps an AI coding tool find real security problems, fix them with proof, and keep your secrets out of its answers.
 

@@ -1,6 +1,6 @@
 Previous: [Project 1: your first page](03-first-page.md) · [All pages](README.md) · Next: [React ideas you need](05-react.md)
 
-# ![Project 2: a full web app](../assets/banners/04-task-app.svg)
+# ![Project 2: a full web app](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/04-task-app.svg)
 
 A task list that saves to a database. Run the finished version first, then read how it works. ![Run](../assets/icons/circle-check.svg)
 

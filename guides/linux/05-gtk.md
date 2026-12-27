@@ -1,6 +1,6 @@
 Previous: [Project 2: a task list that remembers](04-task-list.md) · [All pages](README.md) · Next: [Save and load data](06-data.md)
 
-# ![GTK ideas you need](../assets/banners/linux/05-gtk.svg)
+# ![GTK ideas you need](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/linux/05-gtk.svg)
 
 How widgets, menus, dialogs, files and slow work fit together in a GTK app.
 

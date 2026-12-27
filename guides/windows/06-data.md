@@ -1,6 +1,6 @@
 Previous: [WinUI ideas you need](05-winui.md) · [All pages](README.md) · Next: [Test and protect your app](07-quality.md)
 
-# ![Save and load data](../assets/banners/windows/06-data.svg)
+# ![Save and load data](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/windows/06-data.svg)
 
 Keep settings, records and secrets on the computer, and load data from the internet.
 

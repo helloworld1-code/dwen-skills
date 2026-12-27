@@ -1,6 +1,6 @@
 Previous: [Steam Deck](09-steam-deck.md) · [All pages](README.md) · Next: [Xbox](11-xbox.md)
 
-# ![PlayStation](../assets/banners/game/10-playstation.svg)
+# ![PlayStation](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/game/10-playstation.svg)
 
 You cannot simply export a game to a PlayStation 5. Sony must accept you first. This page shows what you can do now, and how to ask.
 

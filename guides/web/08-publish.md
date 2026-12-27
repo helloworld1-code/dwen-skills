@@ -1,6 +1,6 @@
 Previous: [Test, fix and protect your app](07-quality.md) · [All pages](README.md) · Next: [Errors and next steps](09-help.md)
 
-# ![Put it online](../assets/banners/08-publish.svg)
+# ![Put it online](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/08-publish.svg)
 
 ## ![](../assets/icons/logos/github.svg) First, save it to GitHub
 

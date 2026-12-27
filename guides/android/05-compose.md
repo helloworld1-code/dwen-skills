@@ -1,6 +1,6 @@
 Previous: [Project 2: a task list that remembers](04-task-list.md) · [All pages](README.md) · Next: [Save and load data](06-data.md)
 
-# ![Compose ideas you need](../assets/banners/android/05-compose.svg)
+# ![Compose ideas you need](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/android/05-compose.svg)
 
 How screens, state and movement between screens work in Jetpack Compose.
 

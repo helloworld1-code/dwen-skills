@@ -1,6 +1,6 @@
 Previous: [Project 1: your first app](03-first-app.md) · [All pages](README.md) · Next: [GTK ideas you need](05-gtk.md)
 
-# ![Project 2: a task list that remembers](../assets/banners/linux/04-task-list.svg)
+# ![Project 2: a task list that remembers](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/linux/04-task-list.svg)
 
 Build an app that saves its data in a database on the computer.
 

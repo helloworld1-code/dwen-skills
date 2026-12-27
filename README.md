@@ -4,31 +4,31 @@ Step-by-step development guides, with example projects you can run, and installa
 
 ## Guides
 
-<a href="guides/web/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="guides/assets/web-title-dark.svg"><img src="guides/assets/web-title.svg" alt="Web development guide"></picture></a>
+<a href="guides/web/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/web-title-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/web-title.svg" alt="Web development guide"></picture></a>
 
 **[Read the web development guide](guides/web/README.md).** It covers what to download, which languages to learn, how to set up your computer, two projects, testing, security and putting your work online. It also has a section for each kind of device, including Intel Macs and Macs with Apple silicon.
 
-[![iOS development guide](guides/assets/ios-title.svg)](guides/ios/README.md)
+[![iOS development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ios-title.svg)](guides/ios/README.md)
 
 **[Read the iOS development guide](guides/ios/README.md).** It covers Swift and SwiftUI on a Mac, Expo on any computer, two projects, saving data, testing, and the App Store with its costs and deadlines.
 
-[![Android development guide](guides/assets/android-title.svg)](guides/android/README.md)
+[![Android development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/android-title.svg)](guides/android/README.md)
 
 **[Read the Android development guide](guides/android/README.md).** It covers Kotlin and Jetpack Compose on Windows, Mac and Linux, two projects, saving data, testing, and Google Play with its costs, its 12-tester rule and coming deadlines.
 
-[![Windows development guide](guides/assets/windows-title.svg)](guides/windows/README.md)
+[![Windows development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/windows-title.svg)](guides/windows/README.md)
 
 **[Read the Windows development guide](guides/windows/README.md).** It covers C# and WinUI 3 on Windows PCs with Intel, AMD or Arm chips, two projects, saving data, testing, and sharing your app or putting it in the Microsoft Store. It is not affiliated with, authorized, sponsored or approved by Microsoft Corporation.
 
-[![macOS development guide](guides/assets/macos-title.svg)](guides/macos/README.md)
+[![macOS development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/macos-title.svg)](guides/macos/README.md)
 
 **[Read the macOS development guide](guides/macos/README.md).** It covers Swift and SwiftUI on Macs with Apple silicon or Intel, with or without Xcode, two projects, saving data, testing, and sharing your app or putting it in the Mac App Store. It is an independent guide and has not been authorized, sponsored, or otherwise approved by Apple Inc.
 
-[![Linux development guide](guides/assets/linux-title.svg)](guides/linux/README.md)
+[![Linux development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/linux-title.svg)](guides/linux/README.md)
 
 **[Read the Linux development guide](guides/linux/README.md).** It covers Python, GTK 4 and libadwaita on Ubuntu, Debian, Fedora and Arch, ways to get Linux on a Windows PC, Mac, Raspberry Pi or Chromebook, two projects, saving data, testing, and sharing your app as a Flatpak. It is an independent guide.
 
-[![Game development guide](guides/assets/game-title.svg)](guides/game/README.md)
+[![Game development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/game-title.svg)](guides/game/README.md)
 
 **[Read the game development guide](guides/game/README.md).** It covers Godot and how it compares with Unity, Unreal, Phaser and Babylon.js, two small games, and how to bring a game to browsers, phones, computers, Steam Deck, consoles and stores, with their costs and rules. It is an independent guide.
 
@@ -46,7 +46,7 @@ Each guide marks what was run on a real machine and what comes from official doc
 
 ## Skills
 
-[![Dwen Skills](skills/assets/dwen-skills.svg)](skills/README.md)
+[![Dwen Skills](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/dwen-skills.svg)](skills/README.md)
 
 **[See the skills and how to install them](skills/README.md).** A skill is a folder of instructions that an AI coding tool reads when a task fits. Each one works alone.
 

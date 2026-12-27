@@ -1,6 +1,6 @@
 Previous: [Project 2: a task list that remembers](04-task-list.md) · [All pages](README.md) · Next: [Save and load data](06-data.md)
 
-# ![SwiftUI ideas you need](../assets/banners/macos/05-swiftui.svg)
+# ![SwiftUI ideas you need](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/macos/05-swiftui.svg)
 
 How windows, menus, sidebars and state work in a Mac app.
 

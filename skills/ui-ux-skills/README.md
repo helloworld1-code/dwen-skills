@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/helloworld1-code/dwen-skills/main/skills/assets/ui-ux-skills.svg" alt="UI/UX Skills">
+<img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/ui-ux-skills.svg" alt="UI/UX Skills">
 
 Helps an AI coding tool design, build and review screens: web pages, apps, dashboards, forms and game menus.
 

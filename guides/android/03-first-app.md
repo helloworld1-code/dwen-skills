@@ -1,6 +1,6 @@
 Previous: [Kotlin basics](02-kotlin.md) · [All pages](README.md) · Next: [Project 2: a task list that remembers](04-task-list.md)
 
-# ![Project 1: your first app](../assets/banners/android/03-first-app.svg)
+# ![Project 1: your first app](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/android/03-first-app.svg)
 
 Build a tip calculator with Kotlin and Jetpack Compose, and run it on a phone.
 

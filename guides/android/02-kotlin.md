@@ -1,6 +1,6 @@
 Previous: [Set up your computer](01-setup.md) · [All pages](README.md) · Next: [Project 1: your first app](03-first-app.md)
 
-# ![Kotlin basics](../assets/banners/android/02-kotlin.svg)
+# ![Kotlin basics](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/android/02-kotlin.svg)
 
 The parts of Kotlin you need before your first app. You can run all of it in a browser, on any device.
 

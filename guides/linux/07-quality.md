@@ -1,6 +1,6 @@
 Previous: [Save and load data](06-data.md) · [All pages](README.md) · Next: [Share and publish your app](08-publish.md)
 
-# ![Test and protect your app](../assets/banners/linux/07-quality.svg)
+# ![Test and protect your app](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/linux/07-quality.svg)
 
 Find mistakes early, and make the app work for everyone.
 

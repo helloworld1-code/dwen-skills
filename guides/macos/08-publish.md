@@ -1,6 +1,6 @@
 Previous: [Test and protect your app](07-quality.md) · [All pages](README.md) · Next: [Errors and next steps](09-help.md)
 
-# ![Share and publish your app](../assets/banners/macos/08-publish.svg)
+# ![Share and publish your app](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/macos/08-publish.svg)
 
 Turn your code into an app, then share it yourself or through the Mac App Store.
 

@@ -1,6 +1,6 @@
 Previous: [Project 1: your first app](03-first-app.md) · [All pages](README.md) · Next: [Compose ideas you need](05-compose.md)
 
-# ![Project 2: a task list that remembers](../assets/banners/android/04-task-list.svg)
+# ![Project 2: a task list that remembers](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/android/04-task-list.svg)
 
 Build a task list that saves to a database on the phone and works without the internet.
 

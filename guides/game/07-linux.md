@@ -1,6 +1,6 @@
 Previous: [macOS](06-macos.md) · [All pages](README.md) · Next: [Browser games](08-browser.md)
 
-# ![Linux and Arch Linux](../assets/banners/game/07-linux.svg)
+# ![Linux and Arch Linux](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/game/07-linux.svg)
 
 Give your Godot game to Linux players, and learn what is different on Arch Linux.
 

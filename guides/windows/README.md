@@ -1,4 +1,4 @@
-# ![Windows development guide](../assets/windows-title.svg)
+# ![Windows development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/windows-title.svg)
 
 Build two Windows apps with C# and WinUI 3, then learn how to share them and put them in the Microsoft Store.
 

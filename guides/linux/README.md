@@ -1,4 +1,4 @@
-# ![Linux development guide](../assets/linux-title.svg)
+# ![Linux development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/linux-title.svg)
 
 Build two Linux® apps with Python, GTK 4 and libadwaita, then learn how to share them as a Flatpak.
 

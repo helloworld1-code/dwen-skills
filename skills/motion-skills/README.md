@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/helloworld1-code/dwen-skills/main/skills/assets/motion-skills.svg" alt="Motion Skills">
+<img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/motion-skills.svg" alt="Motion Skills">
 
 Helps an AI coding tool decide what should move, build it so that fast taps do not break it, and leave out the rest.
 

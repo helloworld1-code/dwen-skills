@@ -1,4 +1,4 @@
-# ![Game development guide](../assets/game-title.svg)
+# ![Game development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/game-title.svg)
 
 Make two small games with Godot, play them in a browser, and learn how to bring a game to phones, computers, consoles and stores.
 

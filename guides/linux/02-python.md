@@ -1,6 +1,6 @@
 Previous: [Set up your computer](01-setup.md) · [All pages](README.md) · Next: [Project 1: your first app](03-first-app.md)
 
-# ![Python basics](../assets/banners/linux/02-python.svg)
+# ![Python basics](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/linux/02-python.svg)
 
 The parts of Python you need before your first app. This page works on Linux, Windows and Mac.
 

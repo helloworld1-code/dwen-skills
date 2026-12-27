@@ -1,4 +1,4 @@
-# ![Android development guide](../assets/android-title.svg)
+# ![Android development guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/android-title.svg)
 
 Build two Android apps with Kotlin and Jetpack Compose, then learn how to put an app on Google Play.
 

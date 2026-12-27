@@ -1,6 +1,6 @@
 [All pages](README.md) · Next: [Web basics](02-basics.md)
 
-# ![Set up your computer](../assets/banners/01-setup.svg)
+# ![Set up your computer](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/01-setup.svg)
 
 Check your device, download the tools, and make sure they work.
 

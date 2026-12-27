@@ -1,6 +1,6 @@
 Previous: [Test and protect your app](07-quality.md) · [All pages](README.md) · Next: [Errors and next steps](09-help.md)
 
-# ![Put it on the App Store](../assets/banners/ios/08-publish.svg)
+# ![Put it on the App Store](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ios/08-publish.svg)
 
 What it costs, the steps, and the rules that catch people out.
 

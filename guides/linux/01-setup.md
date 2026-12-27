@@ -1,6 +1,6 @@
 [All pages](README.md) · Next: [Python basics](02-python.md)
 
-# ![Set up your computer](../assets/banners/linux/01-setup.svg)
+# ![Set up your computer](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/linux/01-setup.svg)
 
 Check what your computer can do, get Linux if you do not have it, then install only what you need.
 

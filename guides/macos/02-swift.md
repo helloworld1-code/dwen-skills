@@ -1,6 +1,6 @@
 Previous: [Set up your computer](01-setup.md) · [All pages](README.md) · Next: [Project 1: your first app](03-first-app.md)
 
-# ![Swift basics](../assets/banners/macos/02-swift.svg)
+# ![Swift basics](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/macos/02-swift.svg)
 
 The parts of Swift you need before your first app.
 

@@ -1,6 +1,6 @@
 Previous: [Swift basics](02-swift.md) · [All pages](README.md) · Next: [Project 2: a task list that remembers](04-task-list.md)
 
-# ![Project 1: your first app](../assets/banners/macos/03-first-app.svg)
+# ![Project 1: your first app](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/macos/03-first-app.svg)
 
 Build a tip calculator with SwiftUI, and run it on your Mac.
 

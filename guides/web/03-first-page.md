@@ -1,6 +1,6 @@
 Previous: [Web basics](02-basics.md) · [All pages](README.md) · Next: [Project 2: a full web app](04-task-app.md)
 
-# ![Project 1: your first page](../assets/banners/03-first-page.svg)
+# ![Project 1: your first page](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/03-first-page.svg)
 
 You will build a tip calculator. No installs are needed. ![Run](../assets/icons/circle-check.svg)
 

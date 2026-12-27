@@ -1,6 +1,6 @@
 [All pages](README.md) · Next: [Swift basics](02-swift.md)
 
-# ![Set up your computer](../assets/banners/ios/01-setup.svg)
+# ![Set up your computer](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ios/01-setup.svg)
 
 Check what your computer can do, then download only what you need.
 

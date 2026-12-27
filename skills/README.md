@@ -1,4 +1,4 @@
-<img src="assets/dwen-skills.svg" alt="Dwen Skills">
+<img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/dwen-skills.svg" alt="Dwen Skills">
 
 Useful skills for your vibe coding experience.
 

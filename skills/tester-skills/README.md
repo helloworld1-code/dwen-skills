@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/helloworld1-code/dwen-skills/main/skills/assets/tester-skills.svg" alt="Tester Skills">
+<img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/tester-skills.svg" alt="Tester Skills">
 
 Helps an AI coding tool test code, pages and apps, and report only what it really saw.
 

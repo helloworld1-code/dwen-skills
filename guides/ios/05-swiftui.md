@@ -1,6 +1,6 @@
 Previous: [Project 2: an app from any computer](04-expo.md) · [All pages](README.md) · Next: [Save and load data](06-data.md)
 
-# ![SwiftUI ideas you need](../assets/banners/ios/05-swiftui.svg)
+# ![SwiftUI ideas you need](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ios/05-swiftui.svg)
 
 How screens, state and movement between screens work in SwiftUI.
 
