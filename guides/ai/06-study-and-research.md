@@ -1,6 +1,6 @@
 Previous: [Build and fix software](05-software.md) · [All pages](README.md) · Next: [Creative and everyday work](07-creative-and-everyday.md)
 
-# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/06-study-and-research-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/06-study-and-research.svg" alt="Study and research"></picture>
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/06-study-and-research-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/06-study-and-research-light.svg" alt="Study and research"></picture>
 
 Use AI so that you can do more alone afterwards, and so that every source is real.
 

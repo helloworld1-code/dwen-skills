@@ -1,6 +1,6 @@
 Previous: [Start in five minutes](01-start.md) · [All pages](README.md) · Next: [Check the answer](03-check.md)
 
-# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/02-prompts-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/02-prompts.svg" alt="Write a useful prompt"></picture>
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/02-prompts-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/02-prompts-light.svg" alt="Write a useful prompt"></picture>
 
 Say what you need in one sentence, then add only what changes the result.
 

@@ -52,7 +52,7 @@ The command asks what it needs to know, such as where to install. Choose **Proje
 
 ## Guides
 
-<a href="guides/ai/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ai-title-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ai-title.svg" alt="AI guide"></picture></a>
+<a href="guides/ai/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ai-title-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ai-title-light.svg" alt="AI guide"></picture></a>
 
 **[Read the AI guide](guides/ai/README.md).** It covers how to ask, how to check an answer, what it costs in time and money, software, study, privacy, agents, and prompts to copy. You do not need to know any code. It is an independent guide.
 

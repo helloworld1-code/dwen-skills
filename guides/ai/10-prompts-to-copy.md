@@ -1,6 +1,6 @@
 Previous: [Choose a tool, repair a bad answer](09-tools-and-repairs.md) · [All pages](README.md) · Next: [Practice](11-practice.md)
 
-# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/10-prompts-to-copy-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/10-prompts-to-copy.svg" alt="Prompts to copy"></picture>
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/10-prompts-to-copy-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/10-prompts-to-copy-light.svg" alt="Prompts to copy"></picture>
 
 Fifteen requests, each for one common problem. Change the parts in brackets, and remove lines that do not help.
 
