@@ -12,12 +12,12 @@ A skill is a folder of instructions that an AI coding tool reads when a task fit
 | [Tester](tester-skills/README.md) | Testing, proving fixes, checking a website before launch | First version |
 | [Security](security-skills/README.md) | Protecting code, data and access, and checking AI tools before you install them | First version |
 | [Motion](motion-skills/README.md) | Movement with a purpose, on websites and in Expo apps | First version |
-| Blender 3D | Planning and checking 3D models | Planned |
-| Lesswater | Less wasted reading and repetition | Planned |
-| Multitask | Splitting independent work | Planned |
-| Legality | Licence and privacy risks | Planned |
-| Format Structure | Keeping a project consistent | Planned |
-| AI Slop | Finding filler and false claims | Planned |
+| [Blender 3D](blender-3d-skills/README.md) | Building, changing and checking 3D models with Blender | First version |
+| [Lesswater](lesswater-skills/README.md) | Less reading, repeating and talking, with the needed check kept | First version |
+| [Multitask](multitask-skills/README.md) | Splitting a list of tasks, for people or helper agents | First version |
+| [Legality](legality-skills/README.md) | Licence and privacy gaps before you publish or sell | First version |
+| [Format Structure](format-structure-skills/README.md) | Adding, formatting and moving files the way your project does | First version |
+| [AI Slop](ai-slop-skills/README.md) | Finding false claims, fake features and filler | First version |
 
 ## Install
 

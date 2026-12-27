@@ -1,0 +1,8 @@
+/* The blue to green gradient is our club flag. Ana drew it in 2019. Keep it. */
+.hero { background: linear-gradient(120deg, #0a4d8c, #1a8f6a); color: #fff; padding: 4rem 1.5rem; }
+body { margin: 0; font: 1rem/1.6 Georgia, serif; }
+main { max-width: 60rem; margin: auto; padding: 1.5rem; }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.cards article { border: 1px solid #ccd6dd; padding: 1rem; }
+form { display: grid; gap: .75rem; max-width: 28rem; }
+input, textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }

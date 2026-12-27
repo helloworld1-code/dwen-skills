@@ -1,8 +1,33 @@
 # dwen-skills
 
-Step-by-step development guides, with example projects you can run, and installable skills for AI coding tools.
+Ten installable skills for AI coding tools, a guide to using AI well, and step-by-step development guides with example projects you can run.
+
+## Skills
+
+[![Dwen Skills](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/dwen-skills.svg)](skills/README.md)
+
+**[See the skills and how to install them](skills/README.md).** A skill is a folder of instructions that an AI coding tool reads when a task fits. Each one works alone.
+
+| Skill | Status |
+|---|---|
+| [UI/UX](skills/ui-ux-skills/README.md) | First version. Designs and reviews screens |
+| [Tester](skills/tester-skills/README.md) | First version. Tests code and pages, and checks a website before launch |
+| [Security](skills/security-skills/README.md) | First version. Finds and fixes security problems, and checks AI tools before you install them |
+| [Motion](skills/motion-skills/README.md) | First version. Movement with a purpose, on websites and in Expo apps |
+| [Blender 3D](skills/blender-3d-skills/README.md) | First version. Builds and checks 3D models, and reports only what it measured |
+| [Lesswater](skills/lesswater-skills/README.md) | First version. Less reading and repeating, with the needed check kept |
+| [Multitask](skills/multitask-skills/README.md) | First version. Splits a list of tasks so that nobody changes the same file |
+| [Legality](skills/legality-skills/README.md) | First version. Finds licence and privacy gaps before you publish or sell |
+| [Format Structure](skills/format-structure-skills/README.md) | First version. Follows the rules your project already has, and moves files without breaking them |
+| [AI Slop](skills/ai-slop-skills/README.md) | First version. Finds false claims, fake features and filler |
+
+[What was tested, and what was not](tests/README.md).
 
 ## Guides
+
+[![AI guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ai-title.svg)](guides/ai/README.md)
+
+**[Read the AI guide](guides/ai/README.md).** It covers how to ask, how to check an answer, what it costs in time and money, software, study, privacy, agents, and prompts to copy. You do not need to know any code. It is an independent guide.
 
 <a href="guides/web/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/web-title-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/web-title.svg" alt="Web development guide"></picture></a>
 
@@ -34,6 +59,7 @@ Step-by-step development guides, with example projects you can run, and installa
 
 | Guide | Status |
 |---|---|
+| [AI](guides/ai/README.md) | Ready. The sources were checked. The prompts and exercises are suggestions and were not tested as a course |
 | [Web](guides/web/README.md) | Ready |
 | [iOS](guides/ios/README.md) | Ready. Run in Apple's iPhone simulator, not yet on a real iPhone |
 | [Android](guides/android/README.md) | Ready. Not yet run on a real phone |
@@ -42,22 +68,7 @@ Step-by-step development guides, with example projects you can run, and installa
 | [Linux](guides/linux/README.md) | Written from official documentation. The app windows have not been run on Linux yet |
 | [Game](guides/game/README.md) | Both example games were tested on an Intel Mac and in a Chromium browser. The other devices and stores were checked only against official pages |
 
-Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested), [Android](guides/android/10-tested.md#what-was-tested), [Windows](guides/windows/10-tested.md#what-was-tested), [macOS](guides/macos/10-tested.md#what-was-tested), [Linux](guides/linux/10-tested.md#what-was-tested) and [game](guides/game/22-tested.md#what-was-tested).
-
-## Skills
-
-[![Dwen Skills](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/dwen-skills.svg)](skills/README.md)
-
-**[See the skills and how to install them](skills/README.md).** A skill is a folder of instructions that an AI coding tool reads when a task fits. Each one works alone.
-
-| Skill | Status |
-|---|---|
-| [UI/UX](skills/ui-ux-skills/README.md) | First version. Designs and reviews screens |
-| [Tester](skills/tester-skills/README.md) | First version. Tests code and pages, and checks a website before launch |
-| [Security](skills/security-skills/README.md) | First version. Finds and fixes security problems, and checks AI tools before you install them |
-| [Motion](skills/motion-skills/README.md) | First version. Movement with a purpose, on websites and in Expo apps |
-
-Six more are planned. [What was tested, and what was not](tests/README.md).
+Each guide marks what was run on a real machine and what comes from official documentation only. See what was tested, and what was not, for [AI](guides/ai/12-sources.md#what-was-checked), [web](guides/web/10-tested.md#what-was-tested), [iOS](guides/ios/10-tested.md#what-was-tested), [Android](guides/android/10-tested.md#what-was-tested), [Windows](guides/windows/10-tested.md#what-was-tested), [macOS](guides/macos/10-tested.md#what-was-tested), [Linux](guides/linux/10-tested.md#what-was-tested) and [game](guides/game/22-tested.md#what-was-tested).
 
 ## Example projects
 

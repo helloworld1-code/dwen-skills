@@ -1,0 +1,42 @@
+<img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/ai-slop-skills.svg" alt="AI Slop Skills">
+
+Helps an AI coding tool find text, pages and code that claim more than they do, and fix them without touching your style.
+
+- **Name for installing:** `ai-slop-skills`
+- **Status:** first version, 27 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+
+## What it does
+
+- Checks each claim against the project before it judges the wording.
+- Puts false things first: invented numbers, invented quotes, and forms that only pretend to work.
+- Keeps real quotes, facts and every style that you chose on purpose.
+- Makes a fake feature honest instead of hiding it.
+- Does not help to hide AI use where it must be declared.
+
+## Skip it for
+
+Ordinary edits, and questions about what code does.
+
+## Try it
+
+> Use ai-slop-skills to review this page. Do not change anything.
+
+> Use ai-slop-skills to make this README plain and honest. Keep all facts.
+
+## Inside
+
+| File | Read when |
+|---|---|
+| [SKILL.md](SKILL.md) | Always |
+| [Signs of slop](references/signs.md) | A review, or cleaning up a whole project |
+
+## Limits
+
+- It cannot tell if a text was written by AI. Nobody can prove that from the style.
+- A claim without a source stays open until you give one.
+
+## Credit
+
+The idea of looking for signs comes from [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and [Humanizer](https://github.com/blader/humanizer). No text was copied from them.
+
+[Install or remove it](https://github.com/helloworld1-code/dwen-skills/blob/main/skills/README.md#install) · [MIT License](LICENSE)

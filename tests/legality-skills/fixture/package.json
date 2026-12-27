@@ -1,0 +1,6 @@
+{
+  "name": "lakbay",
+  "version": "0.9.0",
+  "private": true,
+  "dependencies": { "left-align": "2.1.0" }
+}
