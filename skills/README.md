@@ -75,4 +75,4 @@ See [the test page](../tests/README.md). It lists each case, the tool and versio
 
 ## Licence
 
-[MIT](../LICENSE). The banners contain icons from Lucide, under [their own licence](assets/LICENSE-lucide.txt), and letters drawn with the Geist typeface. The Motion skill contains text adapted from [Emil Kowalski's skills](https://github.com/emilkowalski/skills), under [his MIT licence](motion-skills/LICENSE-emil-kowalski.txt).
+[MIT](../LICENSE). The banners and the small skill icons use icons from Lucide, under [their own licence](assets/LICENSE-lucide.txt), and letters drawn with the Geist typeface. The Motion skill contains text adapted from [Emil Kowalski's skills](https://github.com/emilkowalski/skills), under [his MIT licence](motion-skills/LICENSE-emil-kowalski.txt).
