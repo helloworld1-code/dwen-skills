@@ -6,18 +6,21 @@ A skill is a folder of instructions that an AI coding tool reads when a task fit
 
 ## Skills
 
-| Skill | What it helps with |
-|---|---|
-| [UI/UX](ui-ux-skills/README.md) | Designing and reviewing screens |
-| [Tester](tester-skills/README.md) | Testing, proving fixes, checking a website before launch |
-| [Security](security-skills/README.md) | Protecting code, data and access, and checking AI tools before you install them |
-| [Motion](motion-skills/README.md) | Movement with a purpose, on websites and in Expo apps |
-| [Blender 3D](blender-3d-skills/README.md) | Building, changing and checking 3D models with Blender |
-| [Lesswater](lesswater-skills/README.md) | Less reading, repeating and talking, with the needed check kept |
-| [Multitask](multitask-skills/README.md) | Splitting a list of tasks, for people or helper agents |
-| [Legality](legality-skills/README.md) | Licence and privacy gaps before you publish or sell |
-| [Format Structure](format-structure-skills/README.md) | Adding, formatting and moving files the way your project does |
-| [AI Slop](ai-slop-skills/README.md) | Finding false claims, fake features and filler |
+<table>
+<thead><tr><th>Skill</th><th>What it helps with</th></tr></thead>
+<tbody>
+<tr><td nowrap><a href="ui-ux-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ui-ux-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ui-ux-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="ui-ux-skills/README.md">UI/UX</a></td><td>Designing and reviewing screens</td></tr>
+<tr><td nowrap><a href="tester-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/tester-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/tester-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="tester-skills/README.md">Tester</a></td><td>Testing, proving fixes, checking a website before launch</td></tr>
+<tr><td nowrap><a href="security-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/security-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/security-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="security-skills/README.md">Security</a></td><td>Protecting code, data and access, and checking AI tools before you install them</td></tr>
+<tr><td nowrap><a href="motion-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/motion-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/motion-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="motion-skills/README.md">Motion</a></td><td>Movement with a purpose, on websites and in Expo apps</td></tr>
+<tr><td nowrap><a href="blender-3d-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/blender-3d-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/blender-3d-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="blender-3d-skills/README.md">Blender 3D</a></td><td>Building, changing and checking 3D models with Blender</td></tr>
+<tr><td nowrap><a href="lesswater-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/lesswater-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/lesswater-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="lesswater-skills/README.md">Lesswater</a></td><td>Less reading, repeating and talking, with the needed check kept</td></tr>
+<tr><td nowrap><a href="multitask-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/multitask-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/multitask-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="multitask-skills/README.md">Multitask</a></td><td>Splitting a list of tasks, for people or helper agents</td></tr>
+<tr><td nowrap><a href="legality-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/legality-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/legality-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="legality-skills/README.md">Legality</a></td><td>Licence and privacy gaps before you publish or sell</td></tr>
+<tr><td><a href="format-structure-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/format-structure-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/format-structure-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="format-structure-skills/README.md">Format Structure</a></td><td>Adding, formatting and moving files the way your project does</td></tr>
+<tr><td nowrap><a href="ai-slop-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ai-slop-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ai-slop-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="ai-slop-skills/README.md">AI Slop</a></td><td>Finding false claims, fake features and filler</td></tr>
+</tbody>
+</table>
 
 ## Install
 
