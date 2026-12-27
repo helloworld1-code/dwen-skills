@@ -1,0 +1,43 @@
+<img src="https://raw.githubusercontent.com/helloworld1-code/dwen-skills/main/skills/assets/motion-skills.svg" alt="Motion Skills">
+
+Helps an AI coding tool decide what should move, build it so that fast taps do not break it, and leave out the rest.
+
+- **Name for installing:** `motion-skills`
+- **Status:** first version, 26 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+
+## What it does
+
+- Asks first how often people see the movement and what it is for.
+- Gives clear times and curves for websites, React Native and Expo.
+- Makes dialogs, tabs and swipes end in the right state when someone changes their mind.
+- Adds a version for people who turn on reduced motion, and another way to do every swipe.
+- Never calls something smooth that nobody has seen.
+
+## Skip it for
+
+Changes to text, colour or layout alone, and making videos.
+
+## Try it
+
+> Use motion-skills to review the animations on this page. Do not change anything.
+
+> Use motion-skills to make this dialog feel smoother. Keep the layout.
+
+## Inside
+
+| File | Read when |
+|---|---|
+| [SKILL.md](SKILL.md) | Always |
+| [Websites](references/web.md) | CSS and browser motion |
+| [React Native and Expo](references/expo.md) | Phone apps |
+
+## Limits
+
+- How movement feels must be judged by a person, on a real device.
+- The Expo advice was checked against the official documentation. It was not run on a phone.
+
+## Credit
+
+Parts are adapted from [Emil Kowalski's skills](https://github.com/emilkowalski/skills), under [his MIT licence](LICENSE-emil-kowalski.txt).
+
+[Install or remove it](https://github.com/helloworld1-code/dwen-skills/blob/main/skills/README.md#install) · [MIT License](LICENSE)

@@ -10,8 +10,8 @@ A skill is a folder of instructions that an AI coding tool reads when a task fit
 |---|---|---|
 | [UI/UX](ui-ux-skills/README.md) | Designing and reviewing screens | First version |
 | [Tester](tester-skills/README.md) | Testing, proving fixes, checking a website before launch | First version |
-| Security | Protecting code, data and access | Planned |
-| Motion | Movement with a purpose | Planned |
+| [Security](security-skills/README.md) | Protecting code, data and access, and checking AI tools before you install them | First version |
+| [Motion](motion-skills/README.md) | Movement with a purpose, on websites and in Expo apps | First version |
 | Blender 3D | Planning and checking 3D models | Planned |
 | Lesswater | Less wasted reading and repetition | Planned |
 | Multitask | Splitting independent work | Planned |
@@ -67,4 +67,4 @@ See [the test page](../tests/README.md). It lists each case, the tool and versio
 
 ## Licence
 
-[MIT](../LICENSE). The banners contain icons from Lucide, under [their own licence](assets/LICENSE-lucide.txt), and letters drawn with the Geist typeface.
+[MIT](../LICENSE). The banners contain icons from Lucide, under [their own licence](assets/LICENSE-lucide.txt), and letters drawn with the Geist typeface. The Motion skill contains text adapted from [Emil Kowalski's skills](https://github.com/emilkowalski/skills), under [his MIT licence](motion-skills/LICENSE-emil-kowalski.txt).

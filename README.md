@@ -54,8 +54,10 @@ Each guide marks what was run on a real machine and what comes from official doc
 |---|---|
 | [UI/UX](skills/ui-ux-skills/README.md) | First version. Designs and reviews screens |
 | [Tester](skills/tester-skills/README.md) | First version. Tests code and pages, and checks a website before launch |
+| [Security](skills/security-skills/README.md) | First version. Finds and fixes security problems, and checks AI tools before you install them |
+| [Motion](skills/motion-skills/README.md) | First version. Movement with a purpose, on websites and in Expo apps |
 
-Eight more are planned. [What was tested, and what was not](tests/README.md).
+Six more are planned. [What was tested, and what was not](tests/README.md).
 
 ## Example projects
 

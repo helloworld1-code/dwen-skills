@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="tabs"><button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="later">Later</button></nav>
+<main>
+  <section id="today"><h1>Today</h1><p>Send the invoice</p><button id="open">Edit task</button> <button id="save">Save list</button></section>
+  <section id="later" hidden><h1>Later</h1><p>Plan the trip</p></section>
+  <button id="more" aria-expanded="false" aria-controls="details">Details</button>
+  <div id="details" class="details"><p>Due on Friday. Ask Mia for the amount.</p></div>
+</main>
+<div id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+  <div class="panel"><h2 id="dialog-title">Edit task</h2><input id="task" aria-label="Task" value="Send the invoice"><button id="close">Close</button></div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
