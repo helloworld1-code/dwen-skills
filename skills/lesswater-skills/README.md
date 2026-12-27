@@ -2,8 +2,13 @@
 
 Helps an AI coding tool do the same work with less reading, less repeating and less talking.
 
-- **Name for installing:** `lesswater-skills`
-- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+**Install:** open a terminal in your project folder and run this. You need [Node.js](https://nodejs.org/) 22.20 or newer.
+
+```bash
+npx skills add helloworld1-code/dwen-skills --skill lesswater-skills
+```
+
+**Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
 
 ## See how it works
 

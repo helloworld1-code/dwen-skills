@@ -2,8 +2,13 @@
 
 Helps an AI coding tool find text, pages and code that claim more than they do, and fix them without touching your style.
 
-- **Name for installing:** `ai-slop-skills`
-- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+**Install:** open a terminal in your project folder and run this. You need [Node.js](https://nodejs.org/) 22.20 or newer.
+
+```bash
+npx skills add helloworld1-code/dwen-skills --skill ai-slop-skills
+```
+
+**Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
 
 ## See how it works
 

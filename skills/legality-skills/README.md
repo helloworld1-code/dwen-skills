@@ -2,8 +2,13 @@
 
 Helps an AI coding tool find out what your project uses, what the terms allow, and what is still unknown.
 
-- **Name for installing:** `legality-skills`
-- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+**Install:** open a terminal in your project folder and run this. You need [Node.js](https://nodejs.org/) 22.20 or newer.
+
+```bash
+npx skills add helloworld1-code/dwen-skills --skill legality-skills
+```
+
+**Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
 
 ## See how it works
 

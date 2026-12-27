@@ -2,8 +2,13 @@
 
 Helps an AI coding tool decide what should move, build it so that fast taps do not break it, and leave out the rest.
 
-- **Name for installing:** `motion-skills`
-- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+**Install:** open a terminal in your project folder and run this. You need [Node.js](https://nodejs.org/) 22.20 or newer.
+
+```bash
+npx skills add helloworld1-code/dwen-skills --skill motion-skills
+```
+
+**Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
 
 ## See how it works
 
