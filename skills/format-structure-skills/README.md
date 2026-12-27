@@ -3,7 +3,16 @@
 Helps an AI coding tool follow the rules that your project already has when it adds, formats, moves or reorganises files.
 
 - **Name for installing:** `format-structure-skills`
-- **Status:** first version, 27 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+
+## See how it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/format-structure-dark.svg">
+  <img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/format-structure-light.svg" alt="The file money.js moves from utils to lib. Five other files that point to it are repaired, also a script that builds the path while it runs.">
+</picture>
+
+This example comes from [the recorded tests](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
 
 ## What it does
 

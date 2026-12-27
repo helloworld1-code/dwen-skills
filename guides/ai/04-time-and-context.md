@@ -1,6 +1,6 @@
 Previous: [Check the answer](03-check.md) · [All pages](README.md) · Next: [Build and fix software](05-software.md)
 
-# ![Time, cost and long chats](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/04-time-and-context.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/04-time-and-context-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/04-time-and-context.svg" alt="Time, cost and long chats"></picture>
 
 Measure the time to a result you can use, and give the assistant only what it needs.
 

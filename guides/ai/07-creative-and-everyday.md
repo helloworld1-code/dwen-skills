@@ -1,6 +1,6 @@
 Previous: [Study and research](06-study-and-research.md) · [All pages](README.md) · Next: [Privacy and agents](08-privacy-and-agents.md)
 
-# ![Creative and everyday work](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/07-creative-and-everyday.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/07-creative-and-everyday-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/07-creative-and-everyday.svg" alt="Creative and everyday work"></picture>
 
 Turn taste into choices that another person can see, and keep notes from becoming promises.
 

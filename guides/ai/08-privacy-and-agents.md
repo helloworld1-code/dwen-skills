@@ -1,6 +1,6 @@
 Previous: [Creative and everyday work](07-creative-and-everyday.md) · [All pages](README.md) · Next: [Choose a tool, repair a bad answer](09-tools-and-repairs.md)
 
-# ![Privacy and agents](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/08-privacy-and-agents.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/08-privacy-and-agents-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/08-privacy-and-agents.svg" alt="Privacy and agents"></picture>
 
 Look before you paste, and give a tool only the access that the task needs.
 

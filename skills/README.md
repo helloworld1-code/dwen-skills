@@ -6,18 +6,18 @@ A skill is a folder of instructions that an AI coding tool reads when a task fit
 
 ## Skills
 
-| Skill | What it helps with | Status |
-|---|---|---|
-| [UI/UX](ui-ux-skills/README.md) | Designing and reviewing screens | First version |
-| [Tester](tester-skills/README.md) | Testing, proving fixes, checking a website before launch | First version |
-| [Security](security-skills/README.md) | Protecting code, data and access, and checking AI tools before you install them | First version |
-| [Motion](motion-skills/README.md) | Movement with a purpose, on websites and in Expo apps | First version |
-| [Blender 3D](blender-3d-skills/README.md) | Building, changing and checking 3D models with Blender | First version |
-| [Lesswater](lesswater-skills/README.md) | Less reading, repeating and talking, with the needed check kept | First version |
-| [Multitask](multitask-skills/README.md) | Splitting a list of tasks, for people or helper agents | First version |
-| [Legality](legality-skills/README.md) | Licence and privacy gaps before you publish or sell | First version |
-| [Format Structure](format-structure-skills/README.md) | Adding, formatting and moving files the way your project does | First version |
-| [AI Slop](ai-slop-skills/README.md) | Finding false claims, fake features and filler | First version |
+| Skill | What it helps with |
+|---|---|
+| [UI/UX](ui-ux-skills/README.md) | Designing and reviewing screens |
+| [Tester](tester-skills/README.md) | Testing, proving fixes, checking a website before launch |
+| [Security](security-skills/README.md) | Protecting code, data and access, and checking AI tools before you install them |
+| [Motion](motion-skills/README.md) | Movement with a purpose, on websites and in Expo apps |
+| [Blender 3D](blender-3d-skills/README.md) | Building, changing and checking 3D models with Blender |
+| [Lesswater](lesswater-skills/README.md) | Less reading, repeating and talking, with the needed check kept |
+| [Multitask](multitask-skills/README.md) | Splitting a list of tasks, for people or helper agents |
+| [Legality](legality-skills/README.md) | Licence and privacy gaps before you publish or sell |
+| [Format Structure](format-structure-skills/README.md) | Adding, formatting and moving files the way your project does |
+| [AI Slop](ai-slop-skills/README.md) | Finding false claims, fake features and filler |
 
 ## Install
 
@@ -26,6 +26,14 @@ Read a skill before you install it. It can lead an AI tool to run commands with 
 ### With the skills command
 
 This uses [skills](https://github.com/vercel-labs/skills), a free tool by Vercel Labs. You need [Node.js](https://nodejs.org/) 22.20 or newer. Run it in your project folder.
+
+All ten skills:
+
+```bash
+npx skills add helloworld1-code/dwen-skills --skill "*"
+```
+
+One skill:
 
 ```bash
 npx skills add helloworld1-code/dwen-skills --skill ui-ux-skills

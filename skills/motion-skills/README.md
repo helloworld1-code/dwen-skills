@@ -3,7 +3,16 @@
 Helps an AI coding tool decide what should move, build it so that fast taps do not break it, and leave out the rest.
 
 - **Name for installing:** `motion-skills`
-- **Status:** first version, 26 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+
+## See how it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/motion-dark.svg">
+  <img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/motion-light.svg" alt="A dialog is closed and quickly opened again. Before the fix it disappears. After the fix it stays open.">
+</picture>
+
+This example comes from [the recorded tests](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
 
 ## What it does
 

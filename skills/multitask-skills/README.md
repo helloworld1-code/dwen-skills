@@ -3,7 +3,16 @@
 Helps an AI coding tool split a list of tasks, so that two workers never change the same file.
 
 - **Name for installing:** `multitask-skills`
-- **Status:** first version, 27 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+
+## See how it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/multitask-dark.svg">
+  <img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/multitask-light.svg" alt="Six tasks are split. Person A gets tasks 1, 2 and 3, person B gets task 4, person C gets task 5, and task 6 waits for your yes.">
+</picture>
+
+This example comes from [the recorded tests](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
 
 ## What it does
 

@@ -1,6 +1,6 @@
 Previous: [Time, cost and long chats](04-time-and-context.md) · [All pages](README.md) · Next: [Study and research](06-study-and-research.md)
 
-# ![Build and fix software](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/05-software.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/05-software-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/05-software.svg" alt="Build and fix software"></picture>
 
 AI helps most with code when you can tell if the change is right.
 

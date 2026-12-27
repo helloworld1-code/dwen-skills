@@ -1,6 +1,6 @@
 Previous: [Privacy and agents](08-privacy-and-agents.md) · [All pages](README.md) · Next: [Prompts to copy](10-prompts-to-copy.md)
 
-# ![Choose a tool, repair a bad answer](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/09-tools-and-repairs.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/09-tools-and-repairs-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/09-tools-and-repairs.svg" alt="Choose a tool, repair a bad answer"></picture>
 
 Choose by the proof that your task needs, and change one thing at a time when it goes wrong.
 

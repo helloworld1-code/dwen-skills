@@ -1,6 +1,6 @@
 [All pages](README.md) · Next: [Write a useful prompt](02-prompts.md)
 
-# ![Start in five minutes](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/01-start.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/01-start-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/01-start.svg" alt="Start in five minutes"></picture>
 
 Try the whole method once on a small task, then learn what the tool is.
 

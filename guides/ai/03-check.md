@@ -1,6 +1,6 @@
 Previous: [Write a useful prompt](02-prompts.md) · [All pages](README.md) · Next: [Time, cost and long chats](04-time-and-context.md)
 
-# ![Check the answer](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/03-check.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/03-check-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/03-check.svg" alt="Check the answer"></picture>
 
 A friendly and confident answer can still be wrong. Check the parts that matter.
 

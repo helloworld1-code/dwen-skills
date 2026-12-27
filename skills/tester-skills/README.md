@@ -3,7 +3,16 @@
 Helps an AI coding tool test code, pages and apps, and report only what it really saw.
 
 - **Name for installing:** `tester-skills`
-- **Status:** first version, 26 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+
+## See how it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/tester-dark.svg">
+  <img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/tester-light.svg" alt="An order of exactly 1000. The check fails before the fix with 1080 and passes after it with 980.">
+</picture>
+
+This example comes from [the recorded tests](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
 
 ## What it does
 

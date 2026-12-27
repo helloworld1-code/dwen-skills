@@ -3,7 +3,16 @@
 Helps an AI coding tool find out what your project uses, what the terms allow, and what is still unknown.
 
 - **Name for installing:** `legality-skills`
-- **Status:** first version, 27 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+
+## See how it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/legality-dark.svg">
+  <img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/legality-light.svg" alt="A paid app is checked. The song and one package may not be used, three things are not cleared, and three can be used under a condition. The answer is: not yet.">
+</picture>
+
+This example comes from [the recorded tests](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
 
 ## What it does
 

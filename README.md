@@ -6,26 +6,53 @@ Ten installable skills for AI coding tools, a guide to using AI well, and step-b
 
 [![Dwen Skills](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/dwen-skills.svg)](skills/README.md)
 
-**[See the skills and how to install them](skills/README.md).** A skill is a folder of instructions that an AI coding tool reads when a task fits. Each one works alone.
+**[See the skills](skills/README.md).** A skill is a folder of instructions that an AI coding tool reads when a task fits. Each one works alone.
 
-| Skill | Status |
+| Skill | What it does |
 |---|---|
-| [UI/UX](skills/ui-ux-skills/README.md) | First version. Designs and reviews screens |
-| [Tester](skills/tester-skills/README.md) | First version. Tests code and pages, and checks a website before launch |
-| [Security](skills/security-skills/README.md) | First version. Finds and fixes security problems, and checks AI tools before you install them |
-| [Motion](skills/motion-skills/README.md) | First version. Movement with a purpose, on websites and in Expo apps |
-| [Blender 3D](skills/blender-3d-skills/README.md) | First version. Builds and checks 3D models, and reports only what it measured |
-| [Lesswater](skills/lesswater-skills/README.md) | First version. Less reading and repeating, with the needed check kept |
-| [Multitask](skills/multitask-skills/README.md) | First version. Splits a list of tasks so that nobody changes the same file |
-| [Legality](skills/legality-skills/README.md) | First version. Finds licence and privacy gaps before you publish or sell |
-| [Format Structure](skills/format-structure-skills/README.md) | First version. Follows the rules your project already has, and moves files without breaking them |
-| [AI Slop](skills/ai-slop-skills/README.md) | First version. Finds false claims, fake features and filler |
+| [UI/UX](skills/ui-ux-skills/README.md) | Designs and reviews screens |
+| [Tester](skills/tester-skills/README.md) | Tests code and pages, and checks a website before launch |
+| [Security](skills/security-skills/README.md) | Finds and fixes security problems, and checks AI tools before you install them |
+| [Motion](skills/motion-skills/README.md) | Movement with a purpose, on websites and in Expo apps |
+| [Blender 3D](skills/blender-3d-skills/README.md) | Builds and checks 3D models, and reports only what it measured |
+| [Lesswater](skills/lesswater-skills/README.md) | Less reading and repeating, with the needed check kept |
+| [Multitask](skills/multitask-skills/README.md) | Splits a list of tasks so that nobody changes the same file |
+| [Legality](skills/legality-skills/README.md) | Finds licence and privacy gaps before you publish or sell |
+| [Format Structure](skills/format-structure-skills/README.md) | Follows the rules your project already has, and moves files without breaking them |
+| [AI Slop](skills/ai-slop-skills/README.md) | Finds false claims, fake features and filler |
+
+### Install all ten skills
+
+You need [Node.js](https://nodejs.org/) 22.20 or newer. Open a terminal in your project folder and run:
+
+```bash
+npx skills add helloworld1-code/dwen-skills --skill "*"
+```
+
+### Install one skill
+
+Run only the line for the skill you want.
+
+| Skill | Command |
+|---|---|
+| [UI/UX](skills/ui-ux-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill ui-ux-skills` |
+| [Tester](skills/tester-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill tester-skills` |
+| [Security](skills/security-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill security-skills` |
+| [Motion](skills/motion-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill motion-skills` |
+| [Blender 3D](skills/blender-3d-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill blender-3d-skills` |
+| [Lesswater](skills/lesswater-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill lesswater-skills` |
+| [Multitask](skills/multitask-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill multitask-skills` |
+| [Legality](skills/legality-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill legality-skills` |
+| [Format Structure](skills/format-structure-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill format-structure-skills` |
+| [AI Slop](skills/ai-slop-skills/README.md) | `npx skills add helloworld1-code/dwen-skills --skill ai-slop-skills` |
+
+The command asks what it needs to know, such as where to install. Choose **Project** to use the skills in this folder only. Read a skill before you install it, because it can lead an AI tool to run commands with your permissions. [More about installing](skills/README.md#install): by hand, removing a skill, and turning off the installer's anonymous usage data.
 
 [What was tested, and what was not](tests/README.md).
 
 ## Guides
 
-[![AI guide](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ai-title.svg)](guides/ai/README.md)
+<a href="guides/ai/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ai-title-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/ai-title.svg" alt="AI guide"></picture></a>
 
 **[Read the AI guide](guides/ai/README.md).** It covers how to ask, how to check an answer, what it costs in time and money, software, study, privacy, agents, and prompts to copy. You do not need to know any code. It is an independent guide.
 
@@ -99,6 +126,10 @@ npm start
 ```
 
 Then open the address shown in the terminal.
+
+## Taking part
+
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) · [Accessibility](ACCESSIBILITY.md)
 
 ## License
 

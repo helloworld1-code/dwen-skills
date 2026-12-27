@@ -1,6 +1,6 @@
 Previous: [Prompts to copy](10-prompts-to-copy.md) · [All pages](README.md) · Next: [What was checked, and sources](12-sources.md)
 
-# ![Practice](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/11-practice.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/11-practice-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/11-practice.svg" alt="Practice"></picture>
 
 Seven short sessions, ten questions, and a checklist.
 

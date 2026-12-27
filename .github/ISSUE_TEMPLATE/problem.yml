@@ -1,0 +1,27 @@
+name: Problem
+description: Something is wrong, out of date or does not work
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which page or skill?
+      description: A link or a file name.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Paste the exact error if there is one. Remove passwords, keys and private data first.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system and tool versions
+      placeholder: macOS 15, Intel Mac, Node.js 24
+  - type: input
+    id: source
+    attributes:
+      label: Official page that shows the right answer, if you have one

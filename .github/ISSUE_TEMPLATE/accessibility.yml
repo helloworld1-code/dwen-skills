@@ -1,0 +1,21 @@
+name: Accessibility
+description: Something is hard to read or use
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which page?
+      description: A link or a file name.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you try to do, and what stopped you?
+      description: You do not have to say anything about your health.
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Browser, app or assistive tool, if you want to say

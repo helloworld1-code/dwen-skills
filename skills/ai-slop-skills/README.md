@@ -3,7 +3,16 @@
 Helps an AI coding tool find text, pages and code that claim more than they do, and fix them without touching your style.
 
 - **Name for installing:** `ai-slop-skills`
-- **Status:** first version, 27 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+
+## See how it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/ai-slop-dark.svg">
+  <img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/ai-slop-light.svg" alt="The page of a swimming club. The 10,000 swimmers and the quote from an Olympic swimmer are invented. The blue to green gradient is the club flag and stays.">
+</picture>
+
+This example comes from [the recorded tests](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
 
 ## What it does
 

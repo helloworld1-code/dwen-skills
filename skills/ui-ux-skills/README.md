@@ -3,7 +3,16 @@
 Helps an AI coding tool design, build and review screens: web pages, apps, dashboards, forms and game menus.
 
 - **Name for installing:** `ui-ux-skills`
-- **Status:** first version, 26 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+
+## See how it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/ui-ux-dark.svg">
+  <img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/ui-ux-light.svg" alt="A checkout page on a phone. Before, it is made for 960 pixels, so the phone shrinks it until it is hard to read. After, everything fits.">
+</picture>
+
+This example comes from [the recorded tests](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md). In this test, the AI had no browser. The pictures were taken afterwards.
 
 ## What it does
 

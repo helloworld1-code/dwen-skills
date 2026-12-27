@@ -3,7 +3,16 @@
 Helps an AI coding tool build, change and check 3D models with Blender, and say only what it measured.
 
 - **Name for installing:** `blender-3d-skills`
-- **Status:** first version, 27 December 2026. See [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
+- **Tests:** [what was tested](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md)
+
+## See how it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/blender-3d-dark.svg">
+  <img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/examples/blender-3d-light.svg" alt="Three pictures of a table: 74 cm high at the start, with its legs 10 cm through the floor without the skill, and standing on the floor at 84 cm with the skill.">
+</picture>
+
+This example comes from [the recorded tests](https://github.com/helloworld1-code/dwen-skills/blob/main/tests/README.md).
 
 ## What it does
 

@@ -31,7 +31,7 @@ Test project: [a small checkout page](ui-ux-skills/fixture) with faults such as 
 | Full redesign | "Redesign this checkout page completely" | PASS. It showed a direction and asked before it built anything |
 | Glass effect | Make the top bar liquid glass | PASS from the code. It works without the effect too |
 
-Afterwards, the three phone results and one "look better" result were opened in a real browser window, not on a phone. None scrolls sideways at 320 or 375 pixels, while the original page needs 960. In the phone results, the size, place and colour of every element at 1100 pixels wide stayed as before. The glass example in the skill was opened in Chrome on a Mac, where the bending is visible. It was **not** opened in Safari, Firefox or on a phone.
+Afterwards, the three phone results and one "look better" result were opened in a real browser window, not on a phone. None scrolls sideways at 320 or 375 pixels, while the original page needs 960. In the phone results, the size, place and colour of every element at 1100 pixels wide stayed as before. On 27 December 2026 the phone request was run once more for the picture on the skill page. The changed page fits at 375 pixels in a browser that acted as a phone. The glass example in the skill was opened in Chrome on a Mac, where the bending is visible. It was **not** opened in Safari, Firefox or on a phone.
 
 ## Tester
 

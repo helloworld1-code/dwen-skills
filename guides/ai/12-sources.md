@@ -1,6 +1,6 @@
 Previous: [Practice](11-practice.md) · [All pages](README.md)
 
-# ![What was checked, and sources](https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/12-sources.svg)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/12-sources-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/guides/assets/banners/ai/12-sources.svg" alt="What was checked, and sources"></picture>
 
 Which pages were opened, what they support, and what nobody has tested.
 
