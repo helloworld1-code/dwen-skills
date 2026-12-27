@@ -43,4 +43,4 @@ You can practise with any chat assistant. All examples use invented people and r
 
 ---
 
-This is an independent guide. It is not connected to or approved by the companies and institutions it names. Product names belong to their owners.
+This is an independent guide. It is not connected to or approved by the companies and institutions it names. Product names and logos belong to their owners. The banner shows the marks of Claude, ChatGPT and Gemini only to name the kind of tool.

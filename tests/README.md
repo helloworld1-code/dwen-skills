@@ -226,6 +226,6 @@ Tested with [skills](https://github.com/vercel-labs/skills) 1.12.2 on a Mac, fro
 
 The same was done with the six newest skills on 27 December 2026.
 
-After publishing, UI/UX and Tester were also installed from GitHub into a new project on the same Mac. The files matched this repository, and removing the skill worked. On 27 December 2026 the same was done for Security and Motion: all 12 files matched, and removing Security left Motion in place. The first try stopped because the connection was slow. With a longer time limit it worked. The six newest skills are **not tested** from GitHub yet.
+After publishing, UI/UX and Tester were also installed from GitHub into a new project on the same Mac. The files matched this repository, and removing the skill worked. On 27 December 2026 the same was done for Security and Motion: all 12 files matched, and removing Security left Motion in place. The first try stopped because the connection was slow. With a longer time limit it worked. On the same day it was done for the six newest skills: all 24 files matched, and removing Lesswater left the other five in place.
 
 Installing on Windows and Linux is **not tested**.
