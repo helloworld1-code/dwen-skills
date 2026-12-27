@@ -43,7 +43,7 @@ swift test -Xswiftc -F$F/Frameworks -Xlinker -F$F/Frameworks -Xlinker -rpath -Xl
 | Unable to install the CocoaPods CLI | Install [Homebrew](https://brew.sh), run `brew install cocoapods`, then try `npx expo run:ios` again |
 | Old code still shows | Stop the project and run `npx expo start --clear` |
 | A test says it took too long ![](../assets/icons/circle-check.svg) | React Native is slow to load the first time. This project allows 30 seconds |
-| `npm install` reports moderate problems ![](../assets/icons/circle-check.svg) | On the day of testing there were 3, all in one build tool. `npm audit fix --force` offered to install Expo 52, which would break this project. Wait for an Expo update |
+| `npm install` reports known problems ![](../assets/icons/circle-check.svg) | On 27 December 2026 this project had none. The `overrides` part of `package.json` asks for repaired versions of three tools that Expo and Jest use. New problems can be found later. Do not run `npm audit fix --force`: during our test it offered to install a much older Expo, which would break this project. Wait for an Expo update |
 
 ## Ask for help
 

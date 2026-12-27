@@ -52,7 +52,7 @@ cd dwen-skills/guides/ios/examples/02-task-app
 npm install
 ```
 
-You may see a few warnings about known problems in packages. **Do not run `npm audit fix --force`.** See [Errors and next steps](09-help.md#expo) for why.
+You may see warnings about known problems in packages that were found after this page was written. **Do not run `npm audit fix --force`.** See [Errors and next steps](09-help.md#expo) for why.
 
 ## Open it on your iPhone
 
