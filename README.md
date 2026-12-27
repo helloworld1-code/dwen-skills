@@ -11,9 +11,9 @@ Ten installable skills for AI coding tools, a guide to using AI well, and step-b
 To install a skill, you need [Node.js](https://nodejs.org/) 22.20 or newer. Open a terminal in your project folder and run the command below the skill you want. Each one has a copy button.
 
 <table>
-<thead><tr><th>Skill</th><th width="640">What it does, and how to install it</th></tr></thead>
+<thead><tr><th>Skill</th><th>What it does, and how to install it</th></tr></thead>
 <tbody><tr>
-<td><a href="skills/ui-ux-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ui-ux-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ui-ux-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/ui-ux-skills/README.md">UI/UX</a></td>
+<td nowrap><a href="skills/ui-ux-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ui-ux-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ui-ux-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/ui-ux-skills/README.md">UI/UX</a></td>
 <td>Designs and reviews screens
 
 ```bash
@@ -23,7 +23,7 @@ npx skills add helloworld1-code/dwen-skills --skill ui-ux-skills
 </td>
 </tr></tbody>
 <tbody><tr>
-<td><a href="skills/tester-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/tester-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/tester-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/tester-skills/README.md">Tester</a></td>
+<td nowrap><a href="skills/tester-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/tester-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/tester-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/tester-skills/README.md">Tester</a></td>
 <td>Tests code and pages, and checks a website before launch
 
 ```bash
@@ -33,7 +33,7 @@ npx skills add helloworld1-code/dwen-skills --skill tester-skills
 </td>
 </tr></tbody>
 <tbody><tr>
-<td><a href="skills/security-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/security-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/security-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/security-skills/README.md">Security</a></td>
+<td nowrap><a href="skills/security-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/security-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/security-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/security-skills/README.md">Security</a></td>
 <td>Finds and fixes security problems, and checks AI tools before you install them
 
 ```bash
@@ -43,7 +43,7 @@ npx skills add helloworld1-code/dwen-skills --skill security-skills
 </td>
 </tr></tbody>
 <tbody><tr>
-<td><a href="skills/motion-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/motion-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/motion-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/motion-skills/README.md">Motion</a></td>
+<td nowrap><a href="skills/motion-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/motion-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/motion-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/motion-skills/README.md">Motion</a></td>
 <td>Movement with a purpose, on websites and in Expo apps
 
 ```bash
@@ -53,7 +53,7 @@ npx skills add helloworld1-code/dwen-skills --skill motion-skills
 </td>
 </tr></tbody>
 <tbody><tr>
-<td><a href="skills/blender-3d-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/blender-3d-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/blender-3d-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/blender-3d-skills/README.md">Blender 3D</a></td>
+<td nowrap><a href="skills/blender-3d-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/blender-3d-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/blender-3d-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/blender-3d-skills/README.md">Blender<br>3D</a></td>
 <td>Builds and checks 3D models, and reports only what it measured
 
 ```bash
@@ -63,7 +63,7 @@ npx skills add helloworld1-code/dwen-skills --skill blender-3d-skills
 </td>
 </tr></tbody>
 <tbody><tr>
-<td><a href="skills/lesswater-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/lesswater-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/lesswater-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/lesswater-skills/README.md">Lesswater</a></td>
+<td nowrap><a href="skills/lesswater-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/lesswater-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/lesswater-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/lesswater-skills/README.md">Lesswater</a></td>
 <td>Less reading and repeating, with the needed check kept
 
 ```bash
@@ -73,7 +73,7 @@ npx skills add helloworld1-code/dwen-skills --skill lesswater-skills
 </td>
 </tr></tbody>
 <tbody><tr>
-<td><a href="skills/multitask-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/multitask-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/multitask-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/multitask-skills/README.md">Multitask</a></td>
+<td nowrap><a href="skills/multitask-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/multitask-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/multitask-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/multitask-skills/README.md">Multitask</a></td>
 <td>Splits a list of tasks so that nobody changes the same file
 
 ```bash
@@ -83,7 +83,7 @@ npx skills add helloworld1-code/dwen-skills --skill multitask-skills
 </td>
 </tr></tbody>
 <tbody><tr>
-<td><a href="skills/legality-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/legality-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/legality-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/legality-skills/README.md">Legality</a></td>
+<td nowrap><a href="skills/legality-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/legality-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/legality-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/legality-skills/README.md">Legality</a></td>
 <td>Finds licence and privacy gaps before you publish or sell
 
 ```bash
@@ -93,7 +93,7 @@ npx skills add helloworld1-code/dwen-skills --skill legality-skills
 </td>
 </tr></tbody>
 <tbody><tr>
-<td><a href="skills/format-structure-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/format-structure-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/format-structure-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/format-structure-skills/README.md">Format Structure</a></td>
+<td nowrap><a href="skills/format-structure-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/format-structure-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/format-structure-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/format-structure-skills/README.md">Format<br>Structure</a></td>
 <td>Follows the rules your project already has, and moves files without breaking them
 
 ```bash
@@ -103,7 +103,7 @@ npx skills add helloworld1-code/dwen-skills --skill format-structure-skills
 </td>
 </tr></tbody>
 <tbody><tr>
-<td><a href="skills/ai-slop-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ai-slop-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ai-slop-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/ai-slop-skills/README.md">AI Slop</a></td>
+<td nowrap><a href="skills/ai-slop-skills/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ai-slop-skills-dark.svg"><img src="https://cdn.jsdelivr.net/gh/helloworld1-code/dwen-skills@main/skills/assets/icons/ai-slop-skills-light.svg" width="18" height="18" align="absmiddle" alt=""></picture></a>&nbsp;<a href="skills/ai-slop-skills/README.md">AI Slop</a></td>
 <td>Finds false claims, fake features and filler
 
 ```bash
